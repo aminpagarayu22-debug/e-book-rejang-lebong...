@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Pendahuluan - Pengembangan Bahan Ajar Berbasis AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="2.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 2 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 1: <span class="gold-text">Pendahuluan</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Urgensi Integrasi AI dalam Pendidikan Bahasa Arab Berbasis Kearifan Lokal
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Memahami urgensi dan landasan teoretis integrasi Kecerdasan Buatan (AI) dalam pengembangan bahan ajar bahasa Arab.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Mengidentifikasi potensi kearifan lokal, khususnya kesenian Rejang Lebong, sebagai konteks autentik dalam pembelajaran bahasa.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Menganalisis tantangan dan peluang transformasi digital di lingkungan Program Pascasarjana IAIN Curup.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Materi Inti 1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">1.1 Transformasi Digital dalam Pendidikan Bahasa Arab</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Perkembangan Kecerdasan Buatan (AI) telah mengubah paradigma pendidikan global, termasuk dalam pembelajaran bahasa Arab. Integrasi AI, seperti <em>Natural Language Processing</em> (NLP) dan <em>Generative AI</em>, menawarkan personalisasi pembelajaran yang sebelumnya sulit dicapai. Namun, tantangan utama bukanlah pada adopsi teknologinya, melainkan pada bagaimana teknologi ini dapat diarahkan untuk memperkuat, bukan menggerus, identitas budaya lokal.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Di lingkungan IAIN Curup, kebutuhan akan bahan ajar yang tidak hanya linguistik-akurat tetapi juga kontekstual-budaya sangat mendesak. Bahan ajar berbasis AI harus mampu menjembatani kesenjangan antara teks klasik (turats) dengan realitas kekinian mahasiswa yang hidup di tengah kekayaan budaya Rejang Lebong.
+            </p>
+        </section>
+
+        <!-- Materi Inti 2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">1.2 Kesenian Rejang Lebong sebagai Konteks Autentik</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Rejang Lebong, di jantung Provinsi Bengkulu, memiliki warisan budaya yang kaya, seperti <em>Tari Andun</em>, <em>Kulintang</em>, dan tradisi <em>Seblang</em>. Mengintegrasikan elemen-elemen ini ke dalam bahan ajar bahasa Arab bukan sekadar strategi dekoratif. Ini adalah pendekatan <em>Culturally Responsive Teaching</em> (Pengajaran Tanggap Budaya). 
+            </p>
+            <div class="glass-card p-6 rounded-lg my-4">
+                <p class="text-luxury-goldLight italic font-serif text-lg text-center">
+                    "Ketika mahasiswa belajar kosa kata bahasa Arab melalui deskripsi gerak Tari Andun atau sejarah Kulintang, mereka tidak hanya menghafal bahasa, tetapi juga merawat identitas mereka sendiri."
+                </p>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                AI dapat digunakan untuk membuat simulasi percakapan, kuis interaktif, atau materi bacaan yang secara otomatis menyesuaikan tingkat kesulitan, dengan konten yang sepenuhnya berakar pada narasi kesenian lokal ini.
+            </p>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 1</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap materi Bab 1. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">1. Apa tujuan utama integrasi AI dalam pengembangan bahan ajar bahasa Arab berbasis kearifan lokal?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menggantikan peran dosen sepenuhnya dalam proses pembelajaran.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mempersonalisasi pembelajaran sambil memperkuat identitas budaya mahasiswa.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menghilangkan penggunaan bahasa Arab klasik (turats) secara total.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">2. Manakah di bawah ini yang merupakan contoh kesenian tradisional khas Rejang Lebong yang dapat dijadikan konteks bahan ajar?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Tari Saman dan Rumah Krong Bade</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Wayang Kulit dan Gamelan Jawa</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Tari Andun dan Musik Kulintang</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Pendekatan pembelajaran yang mengintegrasikan budaya lokal siswa ke dalam materi ajar dikenal sebagai:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Culturally Responsive Teaching</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Rote Learning Method</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Direct Instruction Model</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">4. Benar atau Salah: Penggunaan AI dalam bahan ajar menjamin keakuratan budaya tanpa memerlukan validasi dari ahli materi atau budayawan.</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Benar</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Salah</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">5. Mengapa IAIN Curup menjadi lokasi strategis untuk penelitian pengembangan bahan ajar berbasis kearifan lokal Rejang Lebong?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena terletak di pusat pemerintahan Provinsi Bengkulu.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena memiliki fasilitas teknologi tercanggih di Indonesia.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena berada di jantung Kabupaten Rejang Lebong yang kaya akan warisan budaya, relevan dengan misi pendidikan Islam yang kontekstual.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal (Hidden by default) -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 1.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Index
+            </a>
+            <a href="2.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 2
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        // Handle visual selection of radio buttons
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                // Remove selected class from all options in this question
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Anda telah menguasai materi Bab 1 dengan sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep dasarnya, namun ada beberapa detail yang perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 1 untuk memahami konsep dasarnya dengan lebih baik.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

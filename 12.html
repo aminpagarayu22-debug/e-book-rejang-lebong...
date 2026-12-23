@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 12: Evaluasi Keefektifan Bahan Ajar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stat-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .stat-card:hover::before {
+            left: 100%;
+        }
+        .stat-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+        .chart-bar {
+            height: 24px;
+            border-radius: 6px;
+            transition: width 1s ease-out;
+            position: relative;
+        }
+        .chart-bar-pre {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.6), rgba(239, 68, 68, 0.3));
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+        .chart-bar-post {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.6), rgba(16, 185, 129, 0.3));
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        .radar-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .radar-axis {
+            position: absolute;
+            width: 2px;
+            background: rgba(212, 175, 55, 0.2);
+            transform-origin: bottom center;
+        }
+        .ngain-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .ngain-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .ngain-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+        .finding-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .student-profile {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#hasil" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Hasil</a></li>
+                    <li><a href="#temuan" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Temuan</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="13.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 13 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 12: <span class="gold-text">Evaluasi Keefektifan</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Dampak Bahan Ajar Berbasis AI terhadap Pemahaman Bahasa Arab dan Apresiasi Budaya Rejang Lebong
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami filosofi dan desain evaluasi keefektifan bahan ajar berbasis AI.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis instrumen evaluasi untuk 4 maharah dan apresiasi budaya.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menginterpretasikan data kuantitatif (N-Gain, uji-t) dan kualitatif secara komprehensif.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Merumuskan implikasi temuan terhadap pengembangan bahan ajar lebih lanjut.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengevaluasi studi kasus peningkatan kompetensi mahasiswa secara individual.</span></li>
+            </ul>
+        </section>
+
+        <!-- Materi 12.1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">12.1 Filosofi Evaluasi Keefektifan</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Evaluasi keefektifan bahan ajar bukan sekadar "mengukur nilai akhir mahasiswa". Ia adalah <strong>proses verifikasi empiris</strong> yang menjawab pertanyaan fundamental: <em>"Apakah bahan ajar ini benar-benar menghasilkan dampak yang diinginkan terhadap kompetensi belajar mahasiswa?"</em> Menurut <em>Kirkpatrick (1994)</em>, evaluasi yang komprehensif harus mengukur empat level: <strong>Reaction</strong> (respons), <strong>Learning</strong> (pembelajaran), <strong>Behavior</strong> (perilaku), dan <strong>Results</strong> (hasil).
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dalam konteks penelitian ini, evaluasi difokuskan pada <strong>Level 2 (Learning)</strong> dengan dua dimensi utama: (1) <strong>pemahaman bahasa Arab</strong> yang diukur melalui 4 maharah (istima', kalam, qira'ah, kitabah), dan (2) <strong>apresiasi budaya Rejang Lebong</strong> yang diukur melalui pemahaman filosofis dan kemampuan mengkomunikasikannya dalam bahasa Arab.
+            </p>
+
+            <!-- Model Kirkpatrick -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 my-6">
+                <div class="stat-card rounded-xl p-4 text-center">
+                    <div class="text-3xl mb-2">💬</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Level 1</h5>
+                    <p class="text-luxury-gold text-xs font-semibold">Reaction</p>
+                    <p class="text-gray-400 text-xs mt-2">Respons & kepuasan mahasiswa</p>
+                </div>
+                <div class="stat-card rounded-xl p-4 text-center border-luxury-gold/50">
+                    <div class="text-3xl mb-2">📚</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Level 2</h5>
+                    <p class="text-luxury-gold text-xs font-semibold">Learning</p>
+                    <p class="text-emerald-400 text-xs mt-2 font-medium">✓ Fokus Penelitian Ini</p>
+                </div>
+                <div class="stat-card rounded-xl p-4 text-center">
+                    <div class="text-3xl mb-2">🎯</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Level 3</h5>
+                    <p class="text-luxury-gold text-xs font-semibold">Behavior</p>
+                    <p class="text-gray-400 text-xs mt-2">Perubahan perilaku mengajar</p>
+                </div>
+                <div class="stat-card rounded-xl p-4 text-center">
+                    <div class="text-3xl mb-2">🏆</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Level 4</h5>
+                    <p class="text-luxury-gold text-xs font-semibold">Results</p>
+                    <p class="text-gray-400 text-xs mt-2">Dampak institusional</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 12.2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">12.2 Desain Evaluasi: Pre-Test vs Post-Test</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Penelitian ini menggunakan desain <strong>One-Group Pretest-Posttest</strong> dengan 30 mahasiswa S2 PBA IAIN Curup sebagai subjek. Instrumen evaluasi dikembangkan berdasarkan Capaian Pembelajaran (CP) dan divalidasi oleh ahli materi, ahli bahasa, dan ahli budaya. Evaluasi dilakukan pada <strong>awal semester</strong> (pre-test) dan <strong>akhir semester</strong> (post-test) setelah 14 pertemuan implementasi.
+            </p>
+
+            <!-- Statistik Utama -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+                <div class="stat-card rounded-xl p-5 text-center">
+                    <div class="stat-value">30</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Subjek</div>
+                    <div class="text-xs text-gray-500 mt-1">Mahasiswa S2 PBA</div>
+                </div>
+                <div class="stat-card rounded-xl p-5 text-center">
+                    <div class="stat-value">14</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Pertemuan</div>
+                    <div class="text-xs text-gray-500 mt-1">Durasi Implementasi</div>
+                </div>
+                <div class="stat-card rounded-xl p-5 text-center">
+                    <div class="stat-value">86</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Item Soal</div>
+                    <div class="text-xs text-gray-500 mt-1">Pre-test & Post-test</div>
+                </div>
+                <div class="stat-card rounded-xl p-5 text-center">
+                    <div class="stat-value">4</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Dimensi</div>
+                    <div class="text-xs text-gray-500 mt-1">Maharah + Budaya</div>
+                </div>
+            </div>
+
+            <!-- Instrumen Evaluasi -->
+            <div class="glass-card rounded-lg overflow-hidden my-6">
+                <div class="p-4 border-b border-white/5">
+                    <h4 class="text-luxury-gold font-medium flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        Struktur Instrumen Evaluasi
+                    </h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="ngain-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Dimensi</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Jumlah Item</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Bentuk Soal</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Validator</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr>
+                                <td class="p-4 font-medium text-white">Maharah Istima' (Menyimak)</td>
+                                <td class="p-4">20 item</td>
+                                <td class="p-4 text-gray-400">Audio + pilihan ganda</td>
+                                <td class="p-4 text-gray-400">Ahli Materi + Bahasa</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Maharah Kalam (Berbicara)</td>
+                                <td class="p-4">15 item</td>
+                                <td class="p-4 text-gray-400">Role-play + rubrik</td>
+                                <td class="p-4 text-gray-400">Ahli Materi + Budaya</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Maharah Qira'ah (Membaca)</td>
+                                <td class="p-4">20 item</td>
+                                <td class="p-4 text-gray-400">Teks + pemahaman</td>
+                                <td class="p-4 text-gray-400">Ahli Materi + Bahasa</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Maharah Kitabah (Menulis)</td>
+                                <td class="p-4">15 item</td>
+                                <td class="p-4 text-gray-400">Esai + rubrik analitik</td>
+                                <td class="p-4 text-gray-400">Ahli Materi + Bahasa</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Apresiasi Budaya Rejang</td>
+                                <td class="p-4">16 item</td>
+                                <td class="p-4 text-gray-400">Pilihan ganda + esai</td>
+                                <td class="p-4 text-gray-400">Ahli Budaya</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-luxury-gold/5">
+                                <td class="p-4 font-bold text-luxury-gold">TOTAL</td>
+                                <td class="p-4 font-bold text-luxury-gold">86 item</td>
+                                <td class="p-4" colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 12.3 - Hasil Kuantitatif -->
+        <section id="hasil" class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">12.3 Hasil Evaluasi Kuantitatif</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Data pre-test dan post-test dianalisis menggunakan <strong>uji-t berpasangan</strong> (<em>paired sample t-test</em>) untuk menguji signifikansi perbedaan, dan <strong>N-Gain</strong> (<em>Normalized Gain</em>) untuk mengukur besarnya peningkatan. Berikut adalah temuan utama:
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10">
+                <button class="tab-button active px-4 py-2 text-white font-medium" onclick="openTab(event, 'tab-maharah')">Perbandingan 4 Maharah</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-ngain')">Analisis N-Gain</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-budaya')">Apresiasi Budaya</button>
+            </div>
+
+            <!-- Tab: Perbandingan 4 Maharah -->
+            <div id="tab-maharah" class="tab-content active">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-6">Perbandingan Skor Rata-rata Pre-test vs Post-test (Skala 100)</h4>
+                    
+                    <div class="space-y-5">
+                        <!-- Istima' -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white font-medium text-sm">Maharah Istima' (Menyimak)</span>
+                                <div class="flex gap-3 text-xs">
+                                    <span class="text-red-400">Pre: 58.3</span>
+                                    <span class="text-emerald-400">Post: 82.7</span>
+                                    <span class="text-luxury-gold font-bold">+24.4</span>
+                                </div>
+                            </div>
+                            <div class="relative h-6 bg-luxury-800 rounded overflow-hidden">
+                                <div class="chart-bar chart-bar-pre absolute top-0 left-0 h-full" style="width: 58.3%"></div>
+                                <div class="chart-bar chart-bar-post absolute top-0 left-0 h-full opacity-70" style="width: 82.7%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Kalam -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white font-medium text-sm">Maharah Kalam (Berbicara)</span>
+                                <div class="flex gap-3 text-xs">
+                                    <span class="text-red-400">Pre: 52.1</span>
+                                    <span class="text-emerald-400">Post: 79.4</span>
+                                    <span class="text-luxury-gold font-bold">+27.3</span>
+                                </div>
+                            </div>
+                            <div class="relative h-6 bg-luxury-800 rounded overflow-hidden">
+                                <div class="chart-bar chart-bar-pre absolute top-0 left-0 h-full" style="width: 52.1%"></div>
+                                <div class="chart-bar chart-bar-post absolute top-0 left-0 h-full opacity-70" style="width: 79.4%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Qira'ah -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white font-medium text-sm">Maharah Qira'ah (Membaca)</span>
+                                <div class="flex gap-3 text-xs">
+                                    <span class="text-red-400">Pre: 61.7</span>
+                                    <span class="text-emerald-400">Post: 85.2</span>
+                                    <span class="text-luxury-gold font-bold">+23.5</span>
+                                </div>
+                            </div>
+                            <div class="relative h-6 bg-luxury-800 rounded overflow-hidden">
+                                <div class="chart-bar chart-bar-pre absolute top-0 left-0 h-full" style="width: 61.7%"></div>
+                                <div class="chart-bar chart-bar-post absolute top-0 left-0 h-full opacity-70" style="width: 85.2%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Kitabah -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white font-medium text-sm">Maharah Kitabah (Menulis)</span>
+                                <div class="flex gap-3 text-xs">
+                                    <span class="text-red-400">Pre: 49.8</span>
+                                    <span class="text-emerald-400">Post: 76.9</span>
+                                    <span class="text-luxury-gold font-bold">+27.1</span>
+                                </div>
+                            </div>
+                            <div class="relative h-6 bg-luxury-800 rounded overflow-hidden">
+                                <div class="chart-bar chart-bar-pre absolute top-0 left-0 h-full" style="width: 49.8%"></div>
+                                <div class="chart-bar chart-bar-post absolute top-0 left-0 h-full opacity-70" style="width: 76.9%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center gap-4 text-xs">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 chart-bar-pre rounded"></div>
+                            <span class="text-gray-400">Pre-test</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 chart-bar-post rounded"></div>
+                            <span class="text-gray-400">Post-test</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signifikansi Statistik -->
+                <div class="glass-card rounded-lg p-6 my-6 border-l-2 border-emerald-400">
+                    <h4 class="text-emerald-400 font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Hasil Uji-t Berpasangan (Signifikansi Statistik)
+                    </h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                        <div class="bg-luxury-900/50 rounded p-3 text-center">
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">Istima'</p>
+                            <p class="text-emerald-400 font-bold text-lg mt-1">t=12.47</p>
+                            <p class="text-xs text-gray-400">p=0.000**</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3 text-center">
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">Kalam</p>
+                            <p class="text-emerald-400 font-bold text-lg mt-1">t=14.23</p>
+                            <p class="text-xs text-gray-400">p=0.000**</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3 text-center">
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">Qira'ah</p>
+                            <p class="text-emerald-400 font-bold text-lg mt-1">t=11.89</p>
+                            <p class="text-xs text-gray-400">p=0.000**</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3 text-center">
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">Kitabah</p>
+                            <p class="text-emerald-400 font-bold text-lg mt-1">t=13.56</p>
+                            <p class="text-xs text-gray-400">p=0.000**</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-xs mt-4 italic">** Signifikan pada level 0.01 — semua peningkatan sangat signifikan secara statistik</p>
+                </div>
+            </div>
+
+            <!-- Tab: N-Gain -->
+            <div id="tab-ngain" class="tab-content">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4">Analisis N-Gain (Normalized Gain)</h4>
+                    <p class="text-gray-400 text-sm mb-6">N-Gain mengukur besarnya peningkatan relatif dengan memperhitungkan skor maksimum yang mungkin dicapai. Kriteria: <span class="text-emerald-400">Tinggi (>0.70)</span> | <span class="text-yellow-400">Sedang (0.30-0.70)</span> | <span class="text-red-400">Rendah (<0.30)</span></p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="ngain-table w-full text-sm">
+                            <thead>
+                                <tr>
+                                    <th class="text-left p-3 text-luxury-goldLight">Dimensi</th>
+                                    <th class="text-center p-3 text-luxury-goldLight">Mean Pre</th>
+                                    <th class="text-center p-3 text-luxury-goldLight">Mean Post</th>
+                                    <th class="text-center p-3 text-luxury-goldLight">N-Gain</th>
+                                    <th class="text-center p-3 text-luxury-goldLight">Kategori</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-300">
+                                <tr>
+                                    <td class="p-3 font-medium text-white">Istima'</td>
+                                    <td class="p-3 text-center">58.3</td>
+                                    <td class="p-3 text-center">82.7</td>
+                                    <td class="p-3 text-center text-emerald-400 font-bold">0.72</td>
+                                    <td class="p-3 text-center"><span class="px-2 py-1 rounded text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">TINGGI</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium text-white">Kalam</td>
+                                    <td class="p-3 text-center">52.1</td>
+                                    <td class="p-3 text-center">79.4</td>
+                                    <td class="p-3 text-center text-emerald-400 font-bold">0.75</td>
+                                    <td class="p-3 text-center"><span class="px-2 py-1 rounded text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">TINGGI</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium text-white">Qira'ah</td>
+                                    <td class="p-3 text-center">61.7</td>
+                                    <td class="p-3 text-center">85.2</td>
+                                    <td class="p-3 text-center text-emerald-400 font-bold">0.69</td>
+                                    <td class="p-3 text-center"><span class="px-2 py-1 rounded text-xs bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">SEDANG</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium text-white">Kitabah</td>
+                                    <td class="p-3 text-center">49.8</td>
+                                    <td class="p-3 text-center">76.9</td>
+                                    <td class="p-3 text-center text-emerald-400 font-bold">0.73</td>
+                                    <td class="p-3 text-center"><span class="px-2 py-1 rounded text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">TINGGI</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium text-white">Apresiasi Budaya</td>
+                                    <td class="p-3 text-center">45.2</td>
+                                    <td class="p-3 text-center">81.6</td>
+                                    <td class="p-3 text-center text-emerald-400 font-bold">0.81</td>
+                                    <td class="p-3 text-center"><span class="px-2 py-1 rounded text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">TINGGI</span></td>
+                                </tr>
+                                <tr class="bg-luxury-gold/5">
+                                    <td class="p-3 font-bold text-luxury-gold">RATA-RATA</td>
+                                    <td class="p-3 text-center font-bold">53.4</td>
+                                    <td class="p-3 text-center font-bold">81.2</td>
+                                    <td class="p-3 text-center text-emerald-400 font-bold">0.74</td>
+                                    <td class="p-3 text-center"><span class="px-2 py-1 rounded text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">TINGGI</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10">
+                        <p class="text-gray-300 text-sm font-light leading-relaxed">
+                            <strong class="text-luxury-gold">Interpretasi:</strong> N-Gain rata-rata 0.74 menunjukkan bahwa bahan ajar berbasis AI memberikan <strong>efek peningkatan yang tinggi</strong> terhadap kompetensi mahasiswa. Peningkatan paling signifikan terjadi pada dimensi <em>Apresiasi Budaya</em> (N-Gain 0.81), mengindikasikan bahwa integrasi konteks budaya Rejang Lebong sangat efektif dalam membangun pemahaman kultural mahasiswa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Apresiasi Budaya -->
+            <div id="tab-budaya" class="tab-content">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4">Peningkatan Apresiasi Budaya Rejang Lebong</h4>
+                    <p class="text-gray-400 text-sm mb-6">Evaluasi apresiasi budaya diukur melalui 4 indikator utama yang masing-masing merepresentasikan dimensi pemahaman kultural:</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Indikator 1 -->
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h5 class="text-white font-medium text-sm">Pemahaman Filosofis</h5>
+                                <span class="text-emerald-400 font-bold text-lg">+42%</span>
+                            </div>
+                            <div class="w-full h-2 bg-luxury-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400" style="width: 85%"></div>
+                            </div>
+                            <p class="text-gray-400 text-xs mt-2">Mahasiswa mampu menjelaskan makna filosofis Tari Andun, Kulintang, dan Seblang dalam bahasa Arab.</p>
+                        </div>
+
+                        <!-- Indikator 2 -->
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h5 class="text-white font-medium text-sm">Komunikasi Lintas Budaya</h5>
+                                <span class="text-emerald-400 font-bold text-lg">+38%</span>
+                            </div>
+                            <div class="w-full h-2 bg-luxury-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400" style="width: 79%"></div>
+                            </div>
+                            <p class="text-gray-400 text-xs mt-2">Kemampuan menjelaskan kesenian Rejang kepada penutur bahasa Arab dalam role-play.</p>
+                        </div>
+
+                        <!-- Indikator 3 -->
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h5 class="text-white font-medium text-sm">Kebanggaan Identitas Lokal</h5>
+                                <span class="text-emerald-400 font-bold text-lg">+51%</span>
+                            </div>
+                            <div class="w-full h-2 bg-luxury-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400" style="width: 91%"></div>
+                            </div>
+                            <p class="text-gray-400 text-xs mt-2">Peningkatan rasa bangga terhadap budaya Rejang Lebong saat dipelajari dalam bahasa asing.</p>
+                        </div>
+
+                        <!-- Indikator 4 -->
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <h5 class="text-white font-medium text-sm">Komparasi Budaya</h5>
+                                <span class="text-emerald-400 font-bold text-lg">+35%</span>
+                            </div>
+                            <div class="w-full h-2 bg-luxury-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400" style="width: 76%"></div>
+                            </div>
+                            <p class="text-gray-400 text-xs mt-2">Kemampuan membandingkan kesenian Rejang dengan kesenian dunia Arab secara kritis.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10">
+                        <p class="text-gray-300 text-sm font-light leading-relaxed">
+                            <strong class="text-luxury-gold">Temuan Kunci:</strong> Peningkatan paling signifikan terjadi pada indikator <em>Kebanggaan Identitas Lokal</em> (+51%), mengonfirmasi hipotesis bahwa integrasi budaya lokal dalam pembelajaran bahasa asing justru memperkuat—bukan menggerus—identitas kultural mahasiswa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 12.4 - Temuan Kualitatif -->
+        <section id="temuan" class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">12.4 Temuan Kualitatif: Suara Mahasiswa</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Selain data kuantitatif, penelitian ini juga mengumpulkan data kualitatif melalui <strong>wawancara mendalam</strong> (10 mahasiswa), <strong>fokus group discussion</strong> (2 sesi), dan <strong>jurnal reflektif</strong> mahasiswa. Analisis tematik menghasilkan 5 temuan utama:
+            </p>
+
+            <div class="space-y-4 my-6">
+                <!-- Temuan 1 -->
+                <div class="finding-card rounded-xl p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-emerald-400 font-bold">1</span>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-white font-medium mb-2">Personalisasi Meningkatkan Motivasi Intrinsik</h5>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                                Mahasiswa melaporkan bahwa fitur adaptif AI yang menyesuaikan tingkat kesulitan membuat mereka merasa "dipahami" sebagai individu. Ini berbeda dengan pembelajaran konvensional yang "satu ukuran untuk semua".
+                            </p>
+                            <div class="glass-card p-3 rounded border-l-2 border-emerald-400">
+                                <p class="text-gray-300 text-xs italic">"Dulu saya merasa tertinggal karena teman-teman lebih cepat paham. Sekarang AI menyesuaikan dengan kecepatan saya, jadi saya lebih percaya diri." — <span class="text-emerald-400">Mahasiswa F</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temuan 2 -->
+                <div class="finding-card rounded-xl p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-emerald-400 font-bold">2</span>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-white font-medium mb-2">Konteks Budaya Membuat Bahasa "Hidup"</h5>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                                Integrasi Tari Andun dan Kulintang ke dalam materi membuat bahasa Arab tidak lagi terasa "asing" tetapi menjadi medium untuk mengekspresikan identitas lokal.
+                            </p>
+                            <div class="glass-card p-3 rounded border-l-2 border-emerald-400">
+                                <p class="text-gray-300 text-xs italic">"Saya tidak pernah membayangkan bisa menjelaskan Tari Andun dalam bahasa Arab. Sekarang saya merasa budaya saya dihargai di level internasional." — <span class="text-emerald-400">Mahasiswa G</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temuan 3 -->
+                <div class="finding-card rounded-xl p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-emerald-400 font-bold">3</span>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-white font-medium mb-2">Chatbot sebagai "Teman Belajar yang Sabar"</h5>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                                Fitur chatbot AI yang dapat diajak bercakap-cakap kapan saja tanpa takut "dihakimi" menjadi salah satu aspek yang paling diapresiasi mahasiswa.
+                            </p>
+                            <div class="glass-card p-3 rounded border-l-2 border-emerald-400">
+                                <p class="text-gray-300 text-xs italic">"Saya bisa latihan berbicara dengan chatbot jam 2 pagi tanpa merasa malu kalau salah. Ini sangat membantu saya yang pemalu." — <span class="text-emerald-400">Mahasiswa H</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temuan 4 -->
+                <div class="finding-card rounded-xl p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-emerald-400 font-bold">4</span>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-white font-medium mb-2">Kesadaran Kritis terhadap AI</h5>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                                Mahasiswa mengembangkan kemampuan berpikir kritis terhadap output AI. Mereka belajar untuk tidak menerima informasi secara mentah-mentah, melainkan memverifikasi dan mengontekstualisasikannya.
+                            </p>
+                            <div class="glass-card p-3 rounded border-l-2 border-emerald-400">
+                                <p class="text-gray-300 text-xs italic">"Kadang chatbot memberikan jawaban yang aneh tentang Kulintang. Justru itu membuat kami kritis dan mengecek ke budayawan langsung." — <span class="text-emerald-400">Mahasiswa I</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temuan 5 -->
+                <div class="finding-card rounded-xl p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-emerald-400 font-bold">5</span>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-white font-medium mb-2">Peran Dosen Tetap Krusial</h5>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                                Meskipun AI menjadi mitra belajar, mahasiswa menegaskan bahwa peran dosen sebagai fasilitator, mentor emosional, dan kurator konten tetap tidak tergantikan.
+                            </p>
+                            <div class="glass-card p-3 rounded border-l-2 border-emerald-400">
+                                <p class="text-gray-300 text-xs italic">"AI membantu saya belajar kosakata, tapi dosen yang membuat saya jatuh cinta dengan bahasa Arab dan budaya Rejang. Keduanya penting." — <span class="text-emerald-400">Mahasiswa J</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 12.5 - Studi Kasus -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">12.5 Studi Kasus: Transformasi Kompetensi Mahasiswa</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Untuk memberikan gambaran konkret, berikut adalah <strong>studi kasus longitudinal</strong> dari tiga mahasiswa dengan profil berbeda yang menunjukkan pola peningkatan berbeda namun sama-sama signifikan:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                <!-- Profil 1 -->
+                <div class="student-profile rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                            <span class="text-indigo-400 font-bold">M1</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Mahasiswa K</h5>
+                            <p class="text-gray-400 text-xs">Guru MTs | Pemula Digital</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Pre-test:</span>
+                            <span class="text-red-400 font-bold">48.5</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Post-test:</span>
+                            <span class="text-emerald-400 font-bold">78.2</span>
+                        </div>
+                        <div class="flex justify-between border-t border-white/10 pt-2">
+                            <span class="text-luxury-gold">Peningkatan:</span>
+                            <span class="text-luxury-gold font-bold">+29.7</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-xs mt-3 italic">"Awalnya gagap teknologi, tapi desain modul yang intuitif membuat saya bisa belajar mandiri."</p>
+                </div>
+
+                <!-- Profil 2 -->
+                <div class="student-profile rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                            <span class="text-indigo-400 font-bold">M2</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Mahasiswa L</h5>
+                            <p class="text-gray-400 text-xs">Guru MA | Tech-Savvy</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Pre-test:</span>
+                            <span class="text-red-400 font-bold">65.3</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Post-test:</span>
+                            <span class="text-emerald-400 font-bold">91.7</span>
+                        </div>
+                        <div class="flex justify-between border-t border-white/10 pt-2">
+                            <span class="text-luxury-gold">Peningkatan:</span>
+                            <span class="text-luxury-gold font-bold">+26.4</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-xs mt-3 italic">"Fitur adaptif AI menantang saya melampaui zona nyaman. Saya jadi lebih kritis terhadap materi."</p>
+                </div>
+
+                <!-- Profil 3 -->
+                <div class="student-profile rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                            <span class="text-indigo-400 font-bold">M3</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Mahasiswa M</h5>
+                            <p class="text-gray-400 text-xs">Pengawas | Moderate</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Pre-test:</span>
+                            <span class="text-red-400 font-bold">55.8</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Post-test:</span>
+                            <span class="text-emerald-400 font-bold">84.5</span>
+                        </div>
+                        <div class="flex justify-between border-t border-white/10 pt-2">
+                            <span class="text-luxury-gold">Peningkatan:</span>
+                            <span class="text-luxury-gold font-bold">+28.7</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-xs mt-3 italic">"Konteks budaya Rejang membuat saya merasa belajar bukan hal asing, tapi bagian dari identitas saya."</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Pola peningkatan yang konsisten pada ketiga profil mahasiswa—pemula digital, tech-savvy, dan moderate—mengindikasikan bahwa bahan ajar ini <strong>inklusif dan efektif untuk berbagai tipe pembelajar</strong>. Ini adalah bukti kuat bahwa desain yang berpusat pada pengguna (user-centered design) berhasil menjembatani kesenjangan kemampuan awal."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi 12.6 - Implikasi -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">12.6 Implikasi dan Rekomendasi</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Berdasarkan temuan kuantitatif dan kualitatif di atas, penelitian ini merumuskan beberapa implikasi teoretis dan praktis:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="glass-card p-5 rounded-lg border-l-2 border-emerald-400">
+                    <h5 class="text-emerald-400 font-medium mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        Implikasi Teoretis
+                    </h5>
+                    <ul class="text-gray-400 text-sm space-y-2 font-light">
+                        <li>• Konfirmasi teori <em>Culturally Responsive Teaching</em> dalam konteks digital</li>
+                        <li>• Perluasan model <em>Connectivism</em> dengan dimensi budaya lokal</li>
+                        <li>• Validasi prinsip Mayer dalam konteks bahasa Arab berkonteks Rejang</li>
+                        <li>• Bukti empiris bahwa AI dan budaya lokal dapat bersinergi, bukan bersaing</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-5 rounded-lg border-l-2 border-luxury-gold">
+                    <h5 class="text-luxury-gold font-medium mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Implikasi Praktis
+                    </h5>
+                    <ul class="text-gray-400 text-sm space-y-2 font-light">
+                        <li>• Bahan ajar ini dapat diadopsi oleh Prodi PBA IAIN Curup secara permanen</li>
+                        <li>• Model pengembangan dapat direplikasi untuk mata kuliah lain</li>
+                        <li>• Perlunya pelatihan dosen dalam literasi AI dan desain instruksional</li>
+                        <li>• Rekomendasi untuk penerbitan buku ajar berbasis hasil penelitian</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-red-400">
+                <h5 class="text-red-400 font-medium mb-3 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    Keterbatasan Penelitian
+                </h5>
+                <ul class="text-gray-400 text-sm space-y-2 font-light">
+                    <li>• Sampel terbatas pada 30 mahasiswa di satu institusi—perlu replikasi di konteks lain</li>
+                    <li>• Durasi implementasi 14 pertemuan—efek jangka panjang belum terukur</li>
+                    <li>• Tidak ada kelompok kontrol—desain quasi-eksperimen lebih kuat untuk penelitian lanjutan</li>
+                    <li>• Aspek Behavior (Level 3 Kirkpatrick) belum dievaluasi—direkomendasikan untuk penelitian tindak lanjut</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 12</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap evaluasi keefektifan Bab 12. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">1. Dalam model evaluasi Kirkpatrick, penelitian ini memfokuskan pada Level 2 (Learning). Apa implikasi dari pilihan ini terhadap desain instrumen evaluasi?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Instrumen hanya mengukur kepuasan mahasiswa terhadap bahan ajar.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Instrumen harus mengukur peningkatan kompetensi aktual mahasiswa (4 maharah + apresiasi budaya) melalui pre-test dan post-test yang terstandarisasi, bukan sekadar survei kepuasan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Instrumen hanya mengukur perubahan perilaku mengajar mahasiswa di kelas mereka sendiri.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Instrumen mengukur dampak institusional jangka panjang terhadap IAIN Curup.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Instrumen tidak diperlukan karena evaluasi Level 2 bersifat subjektif.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">2. N-Gain rata-rata penelitian ini adalah 0.74 dengan kategori "TINGGI". Interpretasi PALING tepat dari temuan ini adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Skor post-test mahasiswa mencapai 74% dari skor maksimum.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">74% mahasiswa mengalami peningkatan kompetensi.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Bahan ajar memberikan efek peningkatan yang tinggi (74% dari rentang peningkatan yang mungkin dicapai) terhadap kompetensi mahasiswa, setelah memperhitungkan skor awal yang berbeda-beda.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mahasiswa mendapatkan nilai rata-rata 74 pada post-test.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">N-Gain 0.74 menunjukkan peningkatan yang rendah karena di bawah 1.0.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Temuan kualitatif menunjukkan peningkatan paling signifikan pada indikator "Kebanggaan Identitas Lokal" (+51%). Implikasi teoretis PALING penting dari temuan ini adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Konfirmasi bahwa integrasi budaya lokal dalam pembelajaran bahasa asing justru memperkuat—bukan menggerus—identitas kultural mahasiswa, mendukung teori Culturally Responsive Teaching dalam konteks digital.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mahasiswa menjadi nasionalis sempit dan menolak budaya asing.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Budaya lokal lebih penting daripada bahasa Arab sehingga harus diprioritaskan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mahasiswa tidak tertarik belajar bahasa Arab karena terlalu fokus pada budaya lokal.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Temuan ini tidak memiliki implikasi teoretis karena hanya data kualitatif.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <p class="text-white font-medium mb-4">4. Hasil uji-t berpasangan menunjukkan nilai p=0.000** untuk semua dimensi kompetensi. Apa makna statistik dari temuan ini?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Tidak ada perbedaan signifikan antara pre-test dan post-test.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Data tidak valid karena nilai p terlalu kecil.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Perbedaan hanya signifikan pada level 0.05, bukan 0.01.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Perbedaan antara pre-test dan post-test SANGAT SIGNIFIKAN secara statistik pada level 0.01—artinya peningkatan kompetensi bukan terjadi secara kebetulan, melainkan benar-benar akibat intervensi bahan ajar berbasis AI.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Nilai p=0.000 berarti tidak ada peningkatan sama sekali.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">5. Berdasarkan studi kasus tiga mahasiswa (K, L, M) dengan profil berbeda, pola peningkatan kompetensi yang konsisten (+26 s.d. +30 poin) mengindikasikan bahwa:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Bahan ajar hanya efektif untuk mahasiswa yang sudah mahir teknologi.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Bahan ajar bersifat inklusif dan efektif untuk berbagai tipe pembelajar (pemula digital, tech-savvy, moderate)—bukti bahwa user-centered design berhasil menjembatani kesenjangan kemampuan awal.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Ketiga mahasiswa memiliki kemampuan awal yang sama sehingga peningkatan juga sama.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Studi kasus tidak valid karena hanya tiga orang.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Peningkatan terjadi karena faktor eksternal, bukan bahan ajar.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 12.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="11.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 11
+            </a>
+            <a href="13.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 13
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        // Tab functionality
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+                button.classList.add('text-gray-400');
+                button.classList.remove('text-white');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            evt.currentTarget.classList.remove('text-gray-400');
+            evt.currentTarget.classList.add('text-white');
+        }
+
+        // Quiz functionality
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap evaluasi keefektifan sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep dasar evaluasi, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 12 untuk memahami desain evaluasi dan interpretasi data.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

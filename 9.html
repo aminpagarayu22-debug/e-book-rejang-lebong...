@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 9: Validasi Ahli - Pengembangan Bahan Ajar Berbasis AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .validator-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .validator-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .validator-card:hover::before {
+            left: 100%;
+        }
+        .validator-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px -10px rgba(212, 175, 55, 0.25);
+        }
+        .validator-icon {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+        }
+        .validation-flow {
+            position: relative;
+            padding-left: 2.5rem;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 1.5rem;
+        }
+        .validation-flow:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .validation-flow::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+        }
+        .instrument-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .instrument-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .instrument-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+        .scale-badge {
+            display: inline-block;
+            padding: 0.15rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .scale-1 { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .scale-2 { background: rgba(251, 146, 60, 0.15); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.3); }
+        .scale-3 { background: rgba(250, 204, 21, 0.15); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.3); }
+        .scale-4 { background: rgba(134, 239, 172, 0.15); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.3); }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="10.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 10 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 9: <span class="gold-text">Validasi Ahli</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Menjamin Kualitas Muatan AI dan Akurasi Budaya Lokal dalam Bahan Ajar
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Memahami konsep, urgensi, dan filosofi validasi ahli dalam pengembangan bahan ajar berbasis AI.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Mengidentifikasi empat dimensi validasi multidimensi: ahli materi, ahli media/teknologi, ahli budaya, dan ahli bahasa Arab.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Merancang instrumen validasi yang sesuai dengan konteks bahan ajar berbasis AI berkonteks budaya Rejang Lebong.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Menganalisis hasil validasi dan merumuskan strategi revisi berbasis data kualitatif-kuantitatif.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Materi Inti 1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">9.1 Filosofi dan Urgensi Validasi Ahli</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Validasi ahli (<em>expert judgment</em>) merupakan tahap kritis dalam model pengembangan bahan ajar yang berfungsi sebagai <strong>mekanisme penjaminan mutu</strong> (<em>quality assurance</em>). Menurut <em>Akbar (2013)</em>, validasi adalah proses penilaian oleh para ahli terhadap kelayakan suatu produk sebelum diujicobakan kepada subjek yang sebenarnya. Dalam konteks bahan ajar berbasis AI berkonteks budaya, validasi bukan sekadar formalitas—ia adalah <strong>jembatan epistemologis</strong> antara teknologi, pedagogi, dan kearifan lokal.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Mengapa validasi menjadi sangat krusial dalam konteks ini? Karena bahan ajar berbasis AI memiliki <strong>tiga dimensi kompleksitas</strong> yang tidak dimiliki bahan ajar konvensional: (1) dimensi <em>linguistik</em> (akurasi bahasa Arab), (2) dimensi <em>teknologis</em> (kecanggihan algoritma AI), dan (3) dimensi <em>kultural</em> (keaslian dan kedalaman makna budaya Rejang Lebong). Ketiga dimensi ini harus divalidasi secara terpisah namun terintegrasi untuk menghasilkan produk yang holistik.
+            </p>
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Validasi ahli bukanlah upaya untuk 'menyalahkan' produk, melainkan upaya kolektif untuk 'menyempurnakan'—sebuah dialog akademik antara pengembang dan pakar demi kualitas tertinggi."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi Inti 2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">9.2 Empat Dimensi Validasi Multidimensi</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Model hybrid ADDIE-4D-AI yang dikembangkan pada Bab 4 memperkenalkan konsep <strong>Multi-Stage Validation</strong> yang melibatkan empat kategori ahli dengan fokus evaluasi yang berbeda namun saling melengkapi:
+            </p>
+
+            <!-- Validator Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                <!-- Validator 1 -->
+                <div class="validator-card rounded-xl p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="validator-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white mb-1">Ahli Materi</h4>
+                            <p class="text-luxury-gold text-sm font-medium">Dosen Pendidikan Bahasa Arab</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Memvalidasi ketepatan konten linguistik, kesesuaian dengan Capaian Pembelajaran (CP), kedalaman materi, dan koherensi antar modul.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Fokus Evaluasi:</p>
+                        <p class="text-gray-400 text-xs">Akurasi nahwu-sharaf, kesesuaian tingkat kesulitan, relevansi dengan kurikulum S2 PBA.</p>
+                    </div>
+                </div>
+
+                <!-- Validator 2 -->
+                <div class="validator-card rounded-xl p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="validator-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white mb-1">Ahli Media/Teknologi</h4>
+                            <p class="text-luxury-gold text-sm font-medium">Pakar Teknologi Pendidikan & AI</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Memvalidasi arsitektur teknis, performa algoritma AI, user experience (UX), dan kesesuaian dengan prinsip multimedia Mayer.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Fokus Evaluasi:</p>
+                        <p class="text-gray-400 text-xs">Kecepatan respons chatbot, akurasi NLP, stabilitas sistem, aksesibilitas mobile.</p>
+                    </div>
+                </div>
+
+                <!-- Validator 3 -->
+                <div class="validator-card rounded-xl p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="validator-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white mb-1">Ahli Budaya</h4>
+                            <p class="text-luxury-gold text-sm font-medium">Budayawan Rejang Lebong</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Memvalidasi keaslian (<em>authenticity</em>), kedalaman filosofis, dan penghormatan terhadap kesakralan kesenian Rejang Lebong yang ditampilkan.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Fokus Evaluasi:</p>
+                        <p class="text-gray-400 text-xs">Akurasi deskripsi Tari Andun, makna Kulintang, etika penyajian Seblang, narasi Bidadari Tenang.</p>
+                    </div>
+                </div>
+
+                <!-- Validator 4 -->
+                <div class="validator-card rounded-xl p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="validator-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white mb-1">Ahli Bahasa Arab</h4>
+                            <p class="text-luxury-gold text-sm font-medium">Linguis & Native Speaker</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Memvalidasi kualitas terjemahan, pelafalan audio, struktur kalimat, dan kesesuaian register bahasa Arab yang digunakan.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Fokus Evaluasi:</p>
+                        <p class="text-gray-400 text-xs">Fusha vs 'ammiyah, harakat, idiomatik, dan kesesuaian konteks budaya dalam terjemahan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Inti 3 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">9.3 Instrumen Validasi dan Skala Pengukuran</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Instrumen validasi yang digunakan dalam penelitian ini mengadopsi model <em> Likert Scale 4 poin</em> yang dimodifikasi untuk mengakomodasi kompleksitas bahan ajar berbasis AI. Skala ini dipilih untuk menghindari <em>central tendency bias</em> (kecenderungan memilih nilai tengah) yang sering terjadi pada skala 5 poin.
+            </p>
+
+            <!-- Scale Legend -->
+            <div class="glass-card p-5 rounded-lg my-4">
+                <h4 class="text-luxury-gold font-medium mb-3 text-sm uppercase tracking-wider">Skala Penilaian Validasi</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="scale-badge scale-1">1 = Tidak Valid</span>
+                    <span class="scale-badge scale-2">2 = Kurang Valid</span>
+                    <span class="scale-badge scale-3">3 = Cukup Valid</span>
+                    <span class="scale-badge scale-4">4 = Sangat Valid</span>
+                </div>
+                <p class="text-gray-400 text-xs mt-3">Kriteria kelulusan: rata-rata skor ≥ 3.00 untuk setiap aspek, dengan tidak ada satu pun aspek yang mendapat skor 1.</p>
+            </div>
+
+            <!-- Instrument Table -->
+            <div class="glass-card rounded-lg overflow-hidden my-6">
+                <div class="overflow-x-auto">
+                    <table class="instrument-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Aspek Validasi</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Validator</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Jumlah Item</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Contoh Indikator</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr>
+                                <td class="p-4 font-medium text-white">Kelayakan Isi</td>
+                                <td class="p-4">Ahli Materi</td>
+                                <td class="p-4">15 item</td>
+                                <td class="p-4 text-gray-400">Kesesuaian dengan CP, kedalaman materi, koherensi antar bab</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Kelayakan Penyajian</td>
+                                <td class="p-4">Ahli Materi</td>
+                                <td class="p-4">10 item</td>
+                                <td class="p-4 text-gray-400">Sistematika, alur logis, konsistensi narasi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Kelayakan Bahasa Arab</td>
+                                <td class="p-4">Ahli Bahasa</td>
+                                <td class="p-4">12 item</td>
+                                <td class="p-4 text-gray-400">Ketepatan nahwu-sharaf, fusha, harakat, pelafalan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Kualitas Teknologi AI</td>
+                                <td class="p-4">Ahli Media</td>
+                                <td class="p-4">18 item</td>
+                                <td class="p-4 text-gray-400">Respons chatbot, akurasi NLP, UX, aksesibilitas</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Prinsip Multimedia</td>
+                                <td class="p-4">Ahli Media</td>
+                                <td class="p-4">9 item</td>
+                                <td class="p-4 text-gray-400">Penerapan 9 prinsip Mayer, koherensi visual</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Keaslian Budaya</td>
+                                <td class="p-4">Ahli Budaya</td>
+                                <td class="p-4">14 item</td>
+                                <td class="p-4 text-gray-400">Akurasi Tari Andun, makna Kulintang, etika Seblang</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Etika Penyajian Budaya</td>
+                                <td class="p-4">Ahli Budaya</td>
+                                <td class="p-4">8 item</td>
+                                <td class="p-4 text-gray-400">Penghormatan kesakralan, tidak mendistorsi makna</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4 bg-luxury-gold/5 border-t border-luxury-gold/20">
+                    <p class="text-gray-400 text-xs"><strong class="text-luxury-gold">Total:</strong> 86 item validasi tersebar dalam 7 aspek, dinilai oleh 4 kategori ahli.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Inti 4 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">9.4 Alur Proses Validasi</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Proses validasi dalam penelitian ini tidak dilakukan secara simultan, melainkan <strong>berjenjang dan iteratif</strong>. Setiap tahapan validasi memiliki tujuan spesifik dan output yang menjadi masukan bagi tahapan berikutnya:
+            </p>
+
+            <div class="glass-card p-6 rounded-lg my-6">
+                <div class="space-y-1">
+                    <div class="validation-flow">
+                        <h5 class="text-white font-medium mb-1">Tahap 1: Validasi Internal Tim Pengembang</h5>
+                        <p class="text-gray-400 text-sm">Review internal oleh dosen pembimbing dan tim developer untuk identifikasi bug, inkonsistensi, dan kesalahan konten dasar. Output: prototipe versi 0.9.</p>
+                    </div>
+                    <div class="validation-flow">
+                        <h5 class="text-white font-medium mb-1">Tahap 2: Validasi Ahli Materi & Bahasa Arab</h5>
+                        <p class="text-gray-400 text-sm">Dua dosen pakar PBA dan satu ahli linguistik Arab mengevaluasi kelayakan konten linguistik dan pedagogis. Output: revisi konten dan terjemahan.</p>
+                    </div>
+                    <div class="validation-flow">
+                        <h5 class="text-white font-medium mb-1">Tahap 3: Validasi Ahli Media & Teknologi AI</h5>
+                        <p class="text-gray-400 text-sm">Pakar teknologi pendidikan mengevaluasi arsitektur AI, performa chatbot, dan prinsip multimedia. Output: optimalisasi algoritma dan UX.</p>
+                    </div>
+                    <div class="validation-flow">
+                        <h5 class="text-white font-medium mb-1">Tahap 4: Validasi Ahli Budaya Rejang Lebong</h5>
+                        <p class="text-gray-400 text-sm">Tiga budayawan lokal (pakar Tari Andun, Kulintang, dan tradisi lisan) memvalidasi keaslian dan etika penyajian konten budaya. Output: penyempurnaan narasi budaya.</p>
+                    </div>
+                    <div class="validation-flow">
+                        <h5 class="text-white font-medium mb-1">Tahap 5: Rekapitulasi & Analisis Lintas Validator</h5>
+                        <p class="text-gray-400 text-sm">Mengintegrasikan seluruh masukan, mengidentifikasi kontradiksi antar validator (jika ada), dan merumuskan prioritas revisi. Output: prototipe versi 1.0 siap uji coba.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Validasi multidimensi bukan tentang mencari kesempurnaan absolut—karena itu mustahil—melainkan tentang memastikan bahwa produk telah melalui <strong>proses penyempurnaan kolektif</strong> yang dapat dipertanggungjawabkan secara akademik dan etis."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi Inti 5 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">9.5 Strategi Analisis dan Revisi Berbasis Data Validasi</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Data validasi dianalisis menggunakan pendekatan <strong>mixed-method</strong>: kuantitatif untuk skor numerik (deskriptif persentase) dan kualitatif untuk saran/revisi terbuka. Teknik analisis yang digunakan:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="glass-card p-5 rounded-lg">
+                    <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                        <span class="text-luxury-gold font-bold">📊</span> Analisis Kuantitatif
+                    </h5>
+                    <ul class="text-gray-400 text-sm space-y-1 font-light">
+                        <li>• Menghitung rata-rata skor per aspek</li>
+                        <li>• Mengkonversi ke persentase kelayakan</li>
+                        <li>• Mengidentifikasi aspek dengan skor terendah</li>
+                        <li>• Membuat diagram radar per validator</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-5 rounded-lg">
+                    <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                        <span class="text-luxury-gold font-bold">📝</span> Analisis Kualitatif
+                    </h5>
+                    <ul class="text-gray-400 text-sm space-y-1 font-light">
+                        <li>• Reduksi data dari saran terbuka</li>
+                        <li>• Kategorisasi berdasarkan tema revisi</li>
+                        <li>• Triangulasi masukan antar validator</li>
+                        <li>• Penyusunan matriks prioritas revisi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Hasil analisis kemudian dituangkan dalam <strong>Matriks Revisi</strong> yang memetakan setiap masukan validator dengan tindakan konkret, penanggung jawab, dan status eksekusi. Matriks ini menjadi dokumen akuntabilitas yang memastikan tidak ada masukan ahli yang terabaikan.
+            </p>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 9</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap konsep validasi ahli Bab 9. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">1. Mengapa validasi dalam pengembangan bahan ajar berbasis AI berkonteks budaya memerlukan pendekatan multidimensi (melibatkan 4 kategori ahli)?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Agar terlihat lebih akademis dan memenuhi syarat administratif penelitian.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena bahan ajar memiliki tiga dimensi kompleksitas (linguistik, teknologi, kultural) yang masing-masing memerlukan keahlian spesifik untuk divalidasi secara akurat.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena satu orang ahli tidak mungkin memiliki waktu untuk menilai seluruh aspek.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Agar biaya penelitian menjadi lebih besar dan terlihat lebih bonafide.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena AI tidak dapat divalidasi oleh satu orang saja.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">2. Dalam penelitian ini, digunakan Skala Likert 4 poin (bukan 5 poin). Alasan metodologis paling tepat untuk pilihan ini adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Untuk mempersingkat kuesioner agar validator cepat selesai.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena skala 5 poin sudah tidak populer di kalangan akademis.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Untuk menghindari central tendency bias—memaksa validator mengambil posisi tegas tanpa opsi "netral" yang sering disalahgunakan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena skala 4 poin lebih mudah dihitung secara manual.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena dosen pembimbing lebih menyukai angka genap.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Seorang budayawan Rejang Lebong memberikan catatan: "Deskripsi Tari Andun di modul sudah cukup baik, tetapi filosofi 'syukur panen' belum tergali secara mendalam—masih terlalu permukaan." Tindakan paling tepat yang harus dilakukan pengembang adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Melakukan wawancara lanjutan dengan budayawan untuk menggali filosofi lebih dalam, kemudian merevisi konten narasi modul dengan masukan tersebut.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengabaikan masukan karena deskripsi sudah dianggap "cukup baik".</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengganti seluruh konten Tari Andun dengan kesenian lain yang lebih mudah dideskripsikan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menambahkan teks panjang tanpa konsultasi lebih lanjut agar terlihat lebih mendalam.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Meminta AI untuk mengarang filosofi baru yang terdengar mendalam.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <p class="text-white font-medium mb-4">4. Hasil validasi menunjukkan: Ahli Materi memberi skor 3.8 (sangat valid), Ahli Media memberi 3.5 (sangat valid), Ahli Bahasa memberi 3.9 (sangat valid), namun Ahli Budaya memberi 2.6 (kurang valid) pada aspek etika penyajian Seblang. Kesimpulan paling tepat adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Produk sudah layak diujicobakan karena rata-rata keseluruhan di atas 3.0.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Ahli budaya terlalu sensitif, sehingga masukannya dapat diabaikan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menghapus seluruh konten Seblang dari modul karena terlalu bermasalah.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Produk BELUM layak diujicobakan—aspek etika penyajian Seblang harus direvisi total dengan melibatkan budayawan sebagai co-creator sebelum melanjutkan ke tahap berikutnya.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengganti ahli budaya dengan yang lebih "setuju" terhadap desain saat ini.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">5. Apa fungsi utama dari "Matriks Revisi" yang disusun setelah proses validasi multidimensi?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Sebagai dokumen pelengkap skripsi yang tidak memiliki fungsi praktis.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Sebagai dokumen akuntabilitas yang memetakan setiap masukan validator dengan tindakan konkret, penanggung jawab, dan status eksekusi—memastikan tidak ada masukan yang terabaikan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Untuk menampilkan data kepada validator agar mereka merasa dihargai.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Sebagai alat untuk menyalahkan validator jika produk gagal di pasaran.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Untuk menggantikan proses validasi di tahap berikutnya.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 9.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="8.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke UTS (Bab 8)
+            </a>
+            <a href="10.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 10
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap konsep validasi ahli sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep dasar validasi, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 9 untuk memahami dimensi dan proses validasi multidimensi.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

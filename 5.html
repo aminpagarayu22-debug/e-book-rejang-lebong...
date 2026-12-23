@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 5: Eksplorasi Kesenian Rejang Lebong - Pengembangan Bahan Ajar Berbasis AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .art-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .art-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .art-card:hover::before {
+            left: 100%;
+        }
+        .art-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 15px 35px -10px rgba(212, 175, 55, 0.2);
+        }
+        .art-icon {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+        }
+        .mapping-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .mapping-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .mapping-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+        .vocab-chip {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            margin: 0.25rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: #F4E4BC;
+            transition: all 0.3s ease;
+        }
+        .vocab-chip:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="6.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 6 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 5: <span class="gold-text">Eksplorasi Kesenian</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Kesenian Rejang Lebong sebagai Konteks Autentik Pembelajaran Bahasa Arab
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Mengidentifikasi ragam kesenian tradisional khas Rejang Lebong beserta nilai filosofisnya.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Menganalisis potensi linguistik dan pedagogis setiap bentuk kesenian untuk pembelajaran bahasa Arab.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Merumuskan strategi integrasi kesenian lokal ke dalam materi ajar bahasa Arab yang autentik dan bermakna.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Mengaplikasikan pendekatan <em>Culturally Responsive Teaching</em> dalam konteks pembelajaran bahasa asing.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Materi Inti 1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">5.1 Panorama Kesenian Tradisional Rejang Lebong</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Kabupaten Rejang Lebong, yang terletak di jantung Provinsi Bengkulu, menyimpan warisan budaya yang luar biasa kaya. Kesenian tradisional di wilayah ini bukan sekadar ekspresi estetis, melainkan <strong>sistem pengetahuan</strong> yang merekam nilai-nilai filosofis, sejarah, dan identitas masyarakat Rejang selama berabad-abad. Dalam konteks pembelajaran bahasa Arab, kesenian-kesenian ini menawarkan <em>authentic content</em> yang dapat membuat mahasiswa merasa "berpijak di tanah sendiri" saat mempelajari bahasa asing.
+            </p>
+
+            <!-- Kartu Kesenian -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                <!-- Tari Andun -->
+                <div class="art-card rounded-xl p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="art-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white mb-1">Tari Andun</h4>
+                            <p class="text-luxury-gold text-sm font-medium">Tarian Ritual Panen Raya</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Tari Andun adalah tarian massal yang ditampilkan saat perayaan panen padi sebagai wujud syukur kepada Tuhan. Ditarikan secara berkelompok dengan formasi melingkar, tarian ini melambangkan <strong>persatuan, kebersamaan, dan harmoni</strong> masyarakat Rejang.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Nilai Filosofis:</p>
+                        <p class="text-gray-400 text-xs">Gotong royong, rasa syukur, kesetaraan, dan penghormatan terhadap alam.</p>
+                    </div>
+                </div>
+
+                <!-- Kulintang -->
+                <div class="art-card rounded-xl p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="art-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white mb-1">Musik Kulintang</h4>
+                            <p class="text-luxury-gold text-sm font-medium">Ansambel Gong Tradisional</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Kulintang Rejang adalah ansambel musik yang terdiri dari serangkaian gong kecil yang ditata secara horizontal. Dimainkan oleh sekelompok pemusik dengan koordinasi tinggi, menghasilkan melodi yang men accompanying upacara adat dan penyambutan tamu kehormatan.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Nilai Filosofis:</p>
+                        <p class="text-gray-400 text-xs">Ketelitian, kerja sama tim, disiplin, dan kehalusan budi pekerti.</p>
+                    </div>
+                </div>
+
+                <!-- Seblang -->
+                <div class="art-card rounded-xl p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="art-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white mb-1">Tradisi Seblang</h4>
+                            <p class="text-luxury-gold text-sm font-medium">Ritual Spiritual Warisan Leluhur</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Seblang merupakan ritual spiritual yang dilakukan untuk memohon kesuburan tanah dan keselamatan desa. Meskipun bernuansa mistis, tradisi ini sarat dengan nilai-nilai penghormatan terhadap leluhur dan keseimbangan antara manusia dengan alam.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Nilai Filosofis:</p>
+                        <p class="text-gray-400 text-xs">Penghormatan pada leluhur, keseimbangan kosmis, dan kesadaran ekologis.</p>
+                    </div>
+                </div>
+
+                <!-- Bidadari Tenang -->
+                <div class="art-card rounded-xl p-6">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="art-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white mb-1">Legenda Bidadari Tenang</h4>
+                            <p class="text-luxury-gold text-sm font-medium">Cerita Rakyat Penuh Hikmah</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Kisah tujuh bidadari yang turun dari kayangan dan menemukan ketenangan di Danau Tes. Legenda ini menjadi asal-usul nama kota Curup ("keramaian yang tenang") dan mengajarkan tentang kerendahan hati, kesabaran, dan pencarian makna hidup.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Nilai Filosofis:</p>
+                        <p class="text-gray-400 text-xs">Kerendahan hati, kesabaran, dan keseimbangan antara keramaian dan ketenangan jiwa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Inti 2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">5.2 Potensi Linguistik dan Pedagogis Kesenian Lokal</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Setiap bentuk kesenian Rejang Lebong memiliki <strong>potensi linguistik</strong> yang kaya untuk pembelajaran bahasa Arab. Kesenian tidak hanya menyediakan <em>vocabulary</em> baru, tetapi juga konteks pragmatis yang membuat penggunaan bahasa menjadi bermakna. Berikut adalah pemetaan potensi pedagogis kesenian lokal terhadap kompetensi bahasa Arab:
+            </p>
+
+            <!-- Tabel Pemetaan -->
+            <div class="glass-card rounded-lg overflow-hidden my-6">
+                <div class="overflow-x-auto">
+                    <table class="mapping-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Kesenian</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Kompetensi Bahasa Arab</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Contoh Aktivitas</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr>
+                                <td class="p-4 font-medium text-white">Tari Andun</td>
+                                <td class="p-4">Maharah Kalam (Berbicara) & Kitabah (Menulis)</td>
+                                <td class="p-4 text-gray-400">Mendeskripsikan gerakan tari, menulis narasi sejarah tari dalam bahasa Arab</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Kulintang</td>
+                                <td class="p-4">Maharah Istima' (Menyimak) & Qira'ah (Membaca)</td>
+                                <td class="p-4 text-gray-400">Menyimak instruksi musik dalam bahasa Arab, membaca teks tentang instrumen</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Seblang</td>
+                                <td class="p-4">Tsaqafah (Pemahaman Budaya) & Mufradat (Kosakata)</td>
+                                <td class="p-4 text-gray-400">Mempelajari kosakata ritual, membandingkan tradisi Rejang dengan budaya Arab</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Legenda Bidadari</td>
+                                <td class="p-4">Maharah Qira'ah (Membaca) & Kitabah (Menulis)</td>
+                                <td class="p-4 text-gray-400">Membaca cerita rakyat versi Arab, menulis ulang cerita dengan gaya sendiri</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Contoh Kosakata -->
+            <div class="glass-card p-6 rounded-lg my-6 border-l-2 border-luxury-gold">
+                <h4 class="text-luxury-gold font-medium mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
+                    Contoh Kosakata Tematik dari Kesenian Rejang Lebong
+                </h4>
+                <div class="space-y-3">
+                    <div>
+                        <p class="text-xs text-gray-500 mb-2 uppercase tracking-wider">Tari & Gerakan</p>
+                        <div>
+                            <span class="vocab-chip"><span class="font-arabic">رَقْصَةٌ تَقْلِيدِيَّةٌ</span> (Tarian Tradisional)</span>
+                            <span class="vocab-chip"><span class="font-arabic">حَرَكَةٌ إِيقَاعِيَّةٌ</span> (Gerakan Irama)</span>
+                            <span class="vocab-chip"><span class="font-arabic">دَائِرَةٌ</span> (Lingkaran)</span>
+                            <span class="vocab-chip"><span class="font-arabic">تَعَاوُنٌ</span> (Kerja Sama)</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 mb-2 uppercase tracking-wider">Musik & Instrumen</p>
+                        <div>
+                            <span class="vocab-chip"><span class="font-arabic">آلَةٌ مُوسِيقِيَّةٌ</span> (Alat Musik)</span>
+                            <span class="vocab-chip"><span class="font-arabic">جَرَسٌ</span> (Gong)</span>
+                            <span class="vocab-chip"><span class="font-arabic">لَحْنٌ</span> (Melodi)</span>
+                            <span class="vocab-chip"><span class="font-arabic">إِيقَاعٌ</span> (Irama)</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 mb-2 uppercase tracking-wider">Nilai & Filosofi</p>
+                        <div>
+                            <span class="vocab-chip"><span class="font-arabic">تَوَاحُدٌ</span> (Persatuan)</span>
+                            <span class="vocab-chip"><span class="font-arabic">شُكْرٌ</span> (Rasa Syukur)</span>
+                            <span class="vocab-chip"><span class="font-arabic">تَوَاضُعٌ</span> (Kerendahan Hati)</span>
+                            <span class="vocab-chip"><span class="font-arabic">تَرَاثٌ</span> (Warisan)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Inti 3 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">5.3 Strategi Integrasi ke dalam Bahan Ajar Bahasa Arab</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Mengintegrasikan kesenian lokal ke dalam bahan ajar bahasa Arab bukanlah proses dekoratif, melainkan proses <strong>transformasi pedagogis</strong> yang memerlukan strategi sistematis. Berikut adalah empat strategi utama yang dapat diterapkan:
+            </p>
+
+            <div class="space-y-4 my-6">
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">1</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-2">Kontekstualisasi Materi (Contextualization)</h5>
+                        <p class="text-gray-400 text-sm font-light">Mengganti contoh-contoh budaya Timur Tengah yang asing dengan konteks Rejang Lebong. Misalnya, teks <em>qira'ah</em> tentang "pasar di Kairo" diganti dengan "pasar di Curup" atau "up panen padi di Rejang Lebong".</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">2</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-2">Komparasi Budaya (Cultural Comparison)</h5>
+                        <p class="text-gray-400 text-sm font-light">Membandingkan kesenian Rejang Lebong dengan kesenian dunia Arab. Misalnya, membandingkan <em>Kulintang Rejang</em> dengan <em>Oud Arab</em>, atau <em>Tari Andun</em> dengan <em>Dabke Levantine</em>. Ini membangun jembatan kognitif yang memperkuat pemahaman lintas budaya.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">3</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-2">Proyek Berbasis Kearifan Lokal (Project-Based Learning)</h5>
+                        <p class="text-gray-400 text-sm font-light">Mahasiswa ditugaskan membuat konten bahasa Arab tentang kesenian lokal: video dokumenter mini, podcast, atau infografis digital. Dengan bantuan AI, mereka dapat menerjemahkan, menyunting, dan mempublikasikan karya mereka.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">4</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-2">Simulasi dan Role-Play (Experiential Learning)</h5>
+                        <p class="text-gray-400 text-sm font-light">Mensimulasikan situasi budaya dalam bahasa Arab: menjadi pemandu wisata yang menjelaskan Tari Andun kepada turis Arab, atau menjadi pewarta yang meliput festival Kulintang. Pendekatan ini membangun kompetensi komunikatif yang autentik.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Ketika mahasiswa belajar kosa kata bahasa Arab melalui deskripsi gerak Tari Andun atau sejarah Kulintang, mereka tidak hanya menghafal bahasa—mereka merawat identitas mereka sendiri, sekaligus membuka jendela peradaban baru."
+                </p>
+                <p class="text-gray-500 text-sm mt-3 text-right">— Filosofi Culturally Responsive Language Teaching</p>
+            </div>
+
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dengan keempat strategi ini, kesenian Rejang Lebong tidak lagi menjadi "objek museum" yang statis, melainkan <strong>medium pembelajaran yang hidup</strong>—menghubungkan masa lalu dengan masa depan, lokal dengan global, dan tradisi dengan teknologi. Di sinilah letak kekuatan sejati dari bahan ajar berbasis AI yang berakar pada kearifan lokal.
+            </p>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 5</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap eksplorasi kesenian Rejang Lebong Bab 5. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">1. Manakah di bawah ini yang merupakan kesenian tradisional khas Rejang Lebong yang berfungsi sebagai wujud syukur saat panen raya?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Tari Saman dari Aceh</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Tari Andun</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Wayang Kulit dari Jawa</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">2. Nilai filosofis utama yang dapat dipelajari dari permainan Musik Kulintang Rejang Lebong untuk diintegrasikan ke dalam pembelajaran adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Individualisme dan kompetisi antar pemain.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Kebebasan berekspresi tanpa aturan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Ketelitian, kerja sama tim, dan kehalusan budi pekerti.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Dalam pemetaan pedagogis, kesenian "Legenda Bidadari Tenang" paling tepat digunakan untuk mengembangkan kompetensi:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Maharah Qira'ah (membaca) dan Kitabah (menulis) melalui cerita rakyat.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Maharah Kalam (berbicara) melalui debat politik.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Maharah Istima' (menyimak) melalui berita ekonomi.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">4. Manakah istilah bahasa Arab yang tepat untuk menerjemahkan konsep "kerja sama" yang menjadi nilai utama Tari Andun?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300"><span class="font-arabic">مُنَافَسَةٌ</span> (Persaingan)</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300"><span class="font-arabic">تَعَاوُنٌ</span> (Kerja Sama)</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300"><span class="font-arabic">عُزْلَةٌ</span> (Pengasingan)</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">5. Strategi integrasi kesenian lokal ke dalam bahan ajar bahasa Arab yang melibatkan mahasiswa membuat video dokumenter mini tentang Tari Andun dalam bahasa Arab disebut:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Kontekstualisasi Materi (Contextualization)</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Komparasi Budaya (Cultural Comparison)</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Proyek Berbasis Kearifan Lokal (Project-Based Learning)</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 5.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="4.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 4
+            </a>
+            <a href="6.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 6
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Anda memahami kekayaan kesenian Rejang Lebong dan potensi pedagogisnya dengan sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda telah memahami sebagian besar kesenian lokal, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 5 untuk memahami potensi kesenian Rejang Lebong dalam pembelajaran bahasa Arab.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

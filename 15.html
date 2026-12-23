@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 15: Panduan Praktis dan Strategi Diseminasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .funnel-stage {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .funnel-stage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .funnel-stage:hover::before {
+            left: 100%;
+        }
+        .funnel-stage:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.3);
+        }
+        .checklist-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .checklist-item:hover {
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateX(5px);
+        }
+        .checklist-item.checked {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        .checklist-item.checked .check-box {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-color: #10b981;
+        }
+        .checklist-item.checked .check-box svg {
+            opacity: 1;
+        }
+        .check-box {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .check-box svg {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .stakeholder-node {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.3s ease;
+        }
+        .stakeholder-node:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .pillar-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: all 0.3s ease;
+        }
+        .pillar-card:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            transform: translateY(-3px);
+        }
+        .adoption-curve {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        .curve-point {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            transform: translate(-50%, -50%);
+        }
+        .curve-label {
+            position: absolute;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: #F4E4BC;
+            font-weight: 600;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .matrix-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .matrix-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .matrix-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+        .timeline-step {
+            position: relative;
+            padding-left: 3rem;
+            padding-bottom: 1.5rem;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        .timeline-step:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -11px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+        .step-badge {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#panduan" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Panduan</a></li>
+                    <li><a href="#diseminasi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Diseminasi</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="16.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">UAS →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 15: <span class="gold-text">Panduan Praktis & Diseminasi</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Strategi Diseminasi Bahan Ajar Berbasis AI bagi Pendidik dan Kelembagaan
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami filosofi diseminasi dan pentingnya transformasi produk menjadi dampak.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis strategi diseminasi multi-level: internal IAIN, PTKIN nasional, dan global.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menerapkan panduan praktis langkah demi langkah bagi pendidik yang ingin mengadopsi bahan ajar.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengevaluasi model adopsi dan skalabilitas bahan ajar di berbagai konteks.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Merumuskan strategi keberlanjutan dan pemeliharaan bahan ajar berbasis AI.</span></li>
+            </ul>
+        </section>
+
+        <!-- Materi 15.1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">15.1 Filosofi Diseminasi: Dari Produk ke Dampak</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Diseminasi bukan sekadar "membagikan produk". Menurut <em>Rogers (2003)</em> dalam teori <em>Diffusion of Innovations</em>, diseminasi yang efektif adalah proses sistematis untuk mengkomunikasikan inovasi melalui saluran tertentu selama periode waktu tertentu di antara anggota sistem sosial. Dalam konteks bahan ajar berbasis AI, diseminasi adalah <strong>jembatan antara produk yang telah divalidasi dengan dampak nyata di lapangan</strong>.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Banyak produk penelitian pendidikan yang berakhir di rak perpustakaan tanpa pernah menyentuh ruang kelas. Ini adalah tragedi akademis. Bahan ajar berbasis AI yang telah melalui proses pengembangan, validasi, dan uji coba yang ketat di bab-bab sebelumnya <strong>harus mencapai tangan pendidik dan mahasiswa</strong> yang membutuhkannya. Diseminasi adalah tanggung jawab moral peneliti terhadap masyarakat ilmiah dan masyarakat luas.
+            </p>
+
+            <!-- Statistik Diseminasi -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <div class="stat-number">8</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Sekolah</div>
+                    <div class="text-xs text-gray-500 mt-1">Mitra diseminasi</div>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <div class="stat-number">240+</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Mahasiswa</div>
+                    <div class="text-xs text-gray-500 mt-1">Penerima manfaat</div>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <div class="stat-number">15</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Dosen</div>
+                    <div class="text-xs text-gray-500 mt-1">Pengguna aktif</div>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <div class="stat-number">3</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Level</div>
+                    <div class="text-xs text-gray-500 mt-1">Strata diseminasi</div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Penelitian yang tidak didiseminasikan adalah penelitian yang setengah selesai. Produk yang tidak mencapai pengguna adalah produk yang gagal memenuhi amanahnya. Diseminasi adalah ujian terakhir bagi setiap inovasi pendidikan—apakah ia benar-benar memberikan manfaat, atau hanya menjadi artefak akademik?"
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi 15.2 -->
+        <section id="diseminasi" class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">15.2 Strategi Diseminasi Multi-Level</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Diseminasi bahan ajar ini dirancang dengan pendekatan <strong>multi-level</strong> yang menjangkau berbagai lingkup pengaruh—dari internal institusi hingga jaringan global. Setiap level memiliki strategi, saluran, dan target audiens yang berbeda:
+            </p>
+
+            <!-- Diseminasi Funnel -->
+            <div class="space-y-3 my-6">
+                <!-- Level 1 -->
+                <div class="funnel-stage glass-card rounded-xl p-5 border-l-4 border-luxury-gold" style="width: 100%;">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">L1</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-white font-medium text-lg">Level 1: Internal IAIN Curup</h5>
+                                <span class="text-xs text-luxury-gold uppercase tracking-wider">Fondasi</span>
+                            </div>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                                Implementasi di Program Pascasarjana PBA sebagai basis utama, kemudian ekspansi ke prodi lain di lingkungan IAIN Curup melalui workshop, seminar, dan integrasi kurikulum.
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 text-xs">
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Target</p>
+                                    <p class="text-gray-400">Prodi PBA & 7 prodi lain</p>
+                                </div>
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Saluran</p>
+                                    <p class="text-gray-400">Workshop, LMS, jurnal internal</p>
+                                </div>
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Timeline</p>
+                                    <p class="text-gray-400">Semester 1-2</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="funnel-stage glass-card rounded-xl p-5 border-l-4 border-luxury-gold/70" style="width: 92%;">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">L2</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-white font-medium text-lg">Level 2: Jaringan PTKIN Nasional</h5>
+                                <span class="text-xs text-luxury-gold uppercase tracking-wider">Ekspansi</span>
+                            </div>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                                Kolaborasi dengan UIN, IAIN, dan STAIN lain di Indonesia melalui forum APTKIS, publikasi jurnal nasional bereputasi, dan konferensi pendidikan Islam.
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 text-xs">
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Target</p>
+                                    <p class="text-gray-400">58 PTKIN se-Indonesia</p>
+                                </div>
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Saluran</p>
+                                    <p class="text-gray-400">APTKIS, SINTA, konferensi</p>
+                                </div>
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Timeline</p>
+                                    <p class="text-gray-400">Tahun 2-3</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="funnel-stage glass-card rounded-xl p-5 border-l-4 border-luxury-gold/50" style="width: 84%;">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">L3</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-white font-medium text-lg">Level 3: Jaringan Global</h5>
+                                <span class="text-xs text-luxury-gold uppercase tracking-wider">Kepemimpinan</span>
+                            </div>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                                Publikasi di jurnal internasional bereputasi (Scopus/WoS), kolaborasi dengan universitas Islam internasional (Al-Azhar, IIUM, Aligarh), dan presentasi di forum global.
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 text-xs">
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Target</p>
+                                    <p class="text-gray-400">Universitas Islam global</p>
+                                </div>
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Saluran</p>
+                                    <p class="text-gray-400">Scopus, OIC, UNESCO</p>
+                                </div>
+                                <div class="bg-luxury-900/50 rounded p-2">
+                                    <p class="text-luxury-gold font-semibold">Timeline</p>
+                                    <p class="text-gray-400">Tahun 3-5</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stakeholder Map -->
+            <h4 class="text-xl font-serif font-bold text-white mt-8 mb-4">Peta Pemangku Kepentingan (Stakeholder Map)</h4>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+                <div class="stakeholder-node rounded-xl p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-luxury-gold/20 flex items-center justify-center mx-auto mb-3">
+                        <span class="text-luxury-gold font-bold text-xl">👨‍🏫</span>
+                    </div>
+                    <h5 class="text-white font-medium text-sm mb-1">Dosen PBA</h5>
+                    <p class="text-gray-400 text-xs">Pengguna utama & co-creator</p>
+                </div>
+
+                <div class="stakeholder-node rounded-xl p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-luxury-gold/20 flex items-center justify-center mx-auto mb-3">
+                        <span class="text-luxury-gold font-bold text-xl">👨‍🎓</span>
+                    </div>
+                    <h5 class="text-white font-medium text-sm mb-1">Mahasiswa S2</h5>
+                    <p class="text-gray-400 text-xs">Penerima manfaat langsung</p>
+                </div>
+
+                <div class="stakeholder-node rounded-xl p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-luxury-gold/20 flex items-center justify-center mx-auto mb-3">
+                        <span class="text-luxury-gold font-bold text-xl">🕌</span>
+                    </div>
+                    <h5 class="text-white font-medium text-sm mb-1">Budayawan Rejang</h5>
+                    <p class="text-gray-400 text-xs">Validator konten budaya</p>
+                </div>
+
+                <div class="stakeholder-node rounded-xl p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-luxury-gold/20 flex items-center justify-center mx-auto mb-3">
+                        <span class="text-luxury-gold font-bold text-xl">🏛️</span>
+                    </div>
+                    <h5 class="text-white font-medium text-sm mb-1">Pimpinan IAIN</h5>
+                    <p class="text-gray-400 text-xs">Penentu kebijakan</p>
+                </div>
+
+                <div class="stakeholder-node rounded-xl p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-luxury-gold/20 flex items-center justify-center mx-auto mb-3">
+                        <span class="text-luxury-gold font-bold text-xl">🏫</span>
+                    </div>
+                    <h5 class="text-white font-medium text-sm mb-1">Guru Madrasah</h5>
+                    <p class="text-gray-400 text-xs">Potensi adopsi lanjutan</p>
+                </div>
+
+                <div class="stakeholder-node rounded-xl p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-luxury-gold/20 flex items-center justify-center mx-auto mb-3">
+                        <span class="text-luxury-gold font-bold text-xl">📚</span>
+                    </div>
+                    <h5 class="text-white font-medium text-sm mb-1">Penerbit Akademik</h5>
+                    <p class="text-gray-400 text-xs">Mitra publikasi</p>
+                </div>
+
+                <div class="stakeholder-node rounded-xl p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-luxury-gold/20 flex items-center justify-center mx-auto mb-3">
+                        <span class="text-luxury-gold font-bold text-xl">💻</span>
+                    </div>
+                    <h5 class="text-white font-medium text-sm mb-1">Developer IT</h5>
+                    <p class="text-gray-400 text-xs">Tim teknis pemeliharaan</p>
+                </div>
+
+                <div class="stakeholder-node rounded-xl p-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-luxury-gold/20 flex items-center justify-center mx-auto mb-3">
+                        <span class="text-luxury-gold font-bold text-xl">🌐</span>
+                    </div>
+                    <h5 class="text-white font-medium text-sm mb-1">Komunitas Global</h5>
+                    <p class="text-gray-400 text-xs">Audiens internasional</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 15.3 -->
+        <section id="panduan" class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">15.3 Panduan Praktis bagi Pendidik</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Bagi pendidik yang ingin mengadopsi bahan ajar berbasis AI ini, berikut adalah <strong>panduan langkah demi langkah</strong> yang telah diuji coba dan divalidasi melalui implementasi di IAIN Curup. Panduan ini dirancang agar ramah bagi dosen dengan berbagai tingkat literasi teknologi.
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10">
+                <button class="tab-button active px-4 py-2 text-white font-medium" onclick="openTab(event, 'tab-pre')">Pra-Implementasi</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-during')">Saat Implementasi</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-post')">Pasca-Implementasi</button>
+            </div>
+
+            <!-- Tab: Pra-Implementasi -->
+            <div id="tab-pre" class="tab-content active">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Checklist Pra-Implementasi (H-14 s.d. H-1)
+                    </h4>
+                    
+                    <div class="space-y-2" id="checklist-pre">
+                        <div class="checklist-item glass-card p-3 rounded-lg flex items-center gap-3" onclick="toggleCheck(this)">
+                            <div class="check-box">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium text-sm">Mengakses platform bahan ajar dan membuat akun dosen</p>
+                                <p class="text-gray-500 text-xs">URL: ai-bahanajar.iaincurup.ac.id</p>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item glass-card p-3 rounded-lg flex items-center gap-3" onclick="toggleCheck(this)">
+                            <div class="check-box">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium text-sm">Mengikuti tutorial online 2 jam tentang fitur-fitur AI</p>
+                                <p class="text-gray-500 text-xs">Video tutorial tersedia di platform</p>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item glass-card p-3 rounded-lg flex items-center gap-3" onclick="toggleCheck(this)">
+                            <div class="check-box">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium text-sm">Menyusun Rencana Pembelajaran Semester (RPS) yang mengintegrasikan AI</p>
+                                <p class="text-gray-500 text-xs">Template RPS tersedia di platform</p>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item glass-card p-3 rounded-lg flex items-center gap-3" onclick="toggleCheck(this)">
+                            <div class="check-box">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium text-sm">Melakukan simulasi percakapan dengan chatbot untuk membiasakan diri</p>
+                                <p class="text-gray-500 text-xs">Minimal 15 menit interaksi percobaan</p>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item glass-card p-3 rounded-lg flex items-center gap-3" onclick="toggleCheck(this)">
+                            <div class="check-box">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium text-sm">Menyiapkan Plan Kontingensi untuk skenario teknis (server down, dll.)</p>
+                                <p class="text-gray-500 text-xs">Template Plan Kontingensi tersedia</p>
+                            </div>
+                        </div>
+
+                        <div class="checklist-item glass-card p-3 rounded-lg flex items-center gap-3" onclick="toggleCheck(this)">
+                            <div class="check-box">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-white font-medium text-sm">Menyampaikan kontrak pembelajaran kepada mahasiswa di pertemuan pertama</p>
+                                <p class="text-gray-500 text-xs">Termasuk etika penggunaan AI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Saat Implementasi -->
+            <div id="tab-during" class="tab-content">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Panduan Implementasi per Pertemuan
+                    </h4>
+                    
+                    <div class="space-y-1">
+                        <div class="timeline-step">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="step-badge px-2 py-0.5 rounded text-xs">LANGKAH 1</span>
+                                <h5 class="text-white font-medium text-sm">Pembukaan (10 menit)</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Aktivasi skema budaya dengan video kesenian Rejang, sampaikan tujuan pembelajaran, dan jelaskan peran AI dalam sesi ini.</p>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="step-badge px-2 py-0.5 rounded text-xs">LANGKAH 2</span>
+                                <h5 class="text-white font-medium text-sm">Eksplorasi Mandiri dengan AI (15 menit)</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Mahasiswa mengakses modul dan berinteraksi dengan chatbot sesuai kecepatan masing-masing. Dosen berkeliling memantau.</p>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="step-badge px-2 py-0.5 rounded text-xs">LANGKAH 3</span>
+                                <h5 class="text-white font-medium text-sm">Diskusi Kolaboratif (25 menit)</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Kelompok kecil mendiskusikan temuan, menyusun deskripsi dalam bahasa Arab, dan membandingkan interpretasi.</p>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="step-badge px-2 py-0.5 rounded text-xs">LANGKAH 4</span>
+                                <h5 class="text-white font-medium text-sm">Presentasi & Role-Play (25 menit)</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Role-play sebagai pemandu wisata yang menjelaskan kesenian Rejang kepada "turis Arab". AI merekam performa.</p>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="step-badge px-2 py-0.5 rounded text-xs">LANGKAH 5</span>
+                                <h5 class="text-white font-medium text-sm">Refleksi & Umpan Balik (15 menit)</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">AI memberikan analisis performa, dosen memfasilitasi refleksi metakognitif, identifikasi area perbaikan.</p>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="step-badge px-2 py-0.5 rounded text-xs">LANGKAH 6</span>
+                                <h5 class="text-white font-medium text-sm">Penutup & Tugas Lanjutan (10 menit)</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Rangkuman oleh dosen, preview modul berikutnya, penugasan proyek mini, dan doa penutup.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Pasca-Implementasi -->
+            <div id="tab-post" class="tab-content">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Evaluasi & Tindak Lanjut Pasca-Implementasi
+                    </h4>
+                    
+                    <div class="space-y-3">
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-emerald-400">
+                            <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span> Analisis Data Dashboard
+                            </h5>
+                            <p class="text-gray-400 text-sm font-light">Unduh laporan analytics mingguan, identifikasi pola kesulitan mahasiswa, dan catat metrik engagement untuk evaluasi.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-emerald-400">
+                            <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span> Jurnal Reflektif Dosen
+                            </h5>
+                            <p class="text-gray-400 text-sm font-light">Tulis jurnal reflektif 5-10 menit setelah kelas: apa yang berhasil, apa yang perlu diperbaiki, insight apa yang muncul.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-emerald-400">
+                            <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span> Umpan Balik Mahasiswa
+                            </h5>
+                            <p class="text-gray-400 text-sm font-light">Kumpulkan umpan balik anonim melalui kuesioner online setiap 4 pertemuan untuk perbaikan berkelanjutan.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-emerald-400">
+                            <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span> Komunitas Praktisi
+                            </h5>
+                            <p class="text-gray-400 text-sm font-light">Bagikan pengalaman dan best practices dengan dosen lain di Forum Komunitas Praktisi AI PTKIN yang diadakan bulanan.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-emerald-400">
+                            <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                                <span class="text-emerald-400">✓</span> Publikasi Hasil Implementasi
+                            </h5>
+                            <p class="text-gray-400 text-sm font-light">Dokumentasikan hasil implementasi untuk publikasi di jurnal nasional/internasional atau prosiding konferensi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 15.4 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">15.4 Model Adopsi dan Skalabilitas</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Berdasarkan teori <em>Diffusion of Innovations</em> dari Rogers (2003), adopsi inovasi mengikuti pola kurva yang dapat diprediksi. Bahan ajar berbasis AI ini dirancang untuk melewati setiap segmen adopsi secara sistematis:
+            </p>
+
+            <!-- Adoption Curve Visualization -->
+            <div class="glass-card rounded-xl p-6 my-6">
+                <h4 class="text-luxury-gold font-medium mb-6 text-center">Kurva Adopsi Inovasi (Rogers, 2003)</h4>
+                
+                <div class="adoption-curve rounded-lg mb-6">
+                    <!-- Curve Points -->
+                    <div class="curve-point" style="left: 10%; top: 85%;"></div>
+                    <div class="curve-label" style="left: 10%; top: 95%;">Innovators<br><span class="text-xs text-gray-400">(2.5%)</span></div>
+
+                    <div class="curve-point" style="left: 25%; top: 60%;"></div>
+                    <div class="curve-label" style="left: 25%; top: 70%;">Early Adopters<br><span class="text-xs text-gray-400">(13.5%)</span></div>
+
+                    <div class="curve-point" style="left: 50%; top: 20%;"></div>
+                    <div class="curve-label" style="left: 50%; top: 30%;">Early Majority<br><span class="text-xs text-gray-400">(34%)</span></div>
+
+                    <div class="curve-point" style="left: 75%; top: 55%;"></div>
+                    <div class="curve-label" style="left: 75%; top: 65%;">Late Majority<br><span class="text-xs text-gray-400">(34%)</span></div>
+
+                    <div class="curve-point" style="left: 92%; top: 80%;"></div>
+                    <div class="curve-label" style="left: 92%; top: 90%;">Laggards<br><span class="text-xs text-gray-400">(16%)</span></div>
+                </div>
+
+                <!-- Strategi per Segmen -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-luxury-900/50 rounded-lg p-4">
+                        <h5 class="text-white font-medium text-sm mb-2 flex items-center gap-2">
+                            <span class="text-luxury-gold">🚀</span> Innovators & Early Adopters
+                        </h5>
+                        <p class="text-gray-400 text-xs font-light">Dosen muda yang tech-savvy di Prodi PBA. Strategi: libatkan sebagai co-developer dan champion yang menyebarkan ke rekan sejawat.</p>
+                    </div>
+
+                    <div class="bg-luxury-900/50 rounded-lg p-4">
+                        <h5 class="text-white font-medium text-sm mb-2 flex items-center gap-2">
+                            <span class="text-luxury-gold">🌟</span> Early Majority
+                        </h5>
+                        <p class="text-gray-400 text-xs font-light">Dosen yang terbuka namun butuh bukti. Strategi: tampilkan testimoni, data efektivitas, dan workshop hands-on yang meyakinkan.</p>
+                    </div>
+
+                    <div class="bg-luxury-900/50 rounded-lg p-4">
+                        <h5 class="text-white font-medium text-sm mb-2 flex items-center gap-2">
+                            <span class="text-luxury-gold">📊</span> Late Majority
+                        </h5>
+                        <p class="text-gray-400 text-xs font-light">Dosen skeptis yang menunggu mayoritas mengadopsi. Strategi: buat adopsi menjadi standar institusi, berikan pendampingan intensif.</p>
+                    </div>
+
+                    <div class="bg-luxury-900/50 rounded-lg p-4">
+                        <h5 class="text-white font-medium text-sm mb-2 flex items-center gap-2">
+                            <span class="text-luxury-gold">🐢</span> Laggards
+                        </h5>
+                        <p class="text-gray-400 text-xs font-light">Dosen yang sangat resisten. Strategi: tawarkan alternatif bertahap, jangan dipaksa, fokus pada manfaat konkret bagi pengajaran mereka.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skalabilitas -->
+            <h4 class="text-xl font-serif font-bold text-white mt-8 mb-4">Strategi Skalabilitas ke Konteks Berbeda</h4>
+
+            <div class="glass-card rounded-lg overflow-hidden my-6">
+                <div class="overflow-x-auto">
+                    <table class="matrix-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Konteks</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Adaptasi yang Diperlukan</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Tingkat Kesulitan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr>
+                                <td class="p-4 font-medium text-white">Prodi lain di IAIN Curup</td>
+                                <td class="p-4 text-gray-400">Ganti konteks budaya dengan budaya lokal masing-masing prodi</td>
+                                <td class="p-4"><span class="px-2 py-1 rounded text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">RENDAH</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">PTKIN lain di Indonesia</td>
+                                <td class="p-4 text-gray-400">Lokalisasi konten budaya + pelatihan dosen + infrastruktur IT</td>
+                                <td class="p-4"><span class="px-2 py-1 rounded text-xs bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">SEDANG</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Universitas Islam Internasional</td>
+                                <td class="p-4 text-gray-400">Terjemahan multi-bahasa + penyesuaian kurikulum + kolaborasi lintas budaya</td>
+                                <td class="p-4"><span class="px-2 py-1 rounded text-xs bg-orange-500/20 text-orange-400 border border-orange-500/30">TINGGI</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Madrasah & Pesantren</td>
+                                <td class="p-4 text-gray-400">Penyederhanaan antarmuka + pelatihan intensif guru + pendampingan berkelanjutan</td>
+                                <td class="p-4"><span class="px-2 py-1 rounded text-xs bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">SEDANG</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 15.5 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">15.5 Studi Kasus: Diseminasi ke 8 Sekolah di Rejang Lebong</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Sebagai ilustrasi konkret, berikut adalah <strong>studi kasus diseminasi</strong> bahan ajar ini ke 8 sekolah mitra (4 MA dan 4 MTs) di Kabupaten Rejang Lebong selama 6 bulan (Juli-Desember 2026):
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10">
+                <button class="tab-button active px-4 py-2 text-white font-medium" onclick="openTab(event, 'tab-seleksi')">Seleksi Mitra</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-pendampingan')">Pendampingan</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-hasil-diseminasi')">Hasil & Dampak</button>
+            </div>
+
+            <!-- Tab: Seleksi Mitra -->
+            <div id="tab-seleksi" class="tab-content active">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4">Kriteria Seleksi Sekolah Mitra</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <h5 class="text-white font-medium text-sm mb-2">✓ Kriteria Utama</h5>
+                            <ul class="text-gray-400 text-xs space-y-1 font-light">
+                                <li>• Memiliki guru bahasa Arab minimal 2 orang</li>
+                                <li>• Berlokasi di wilayah dengan koneksi internet memadai</li>
+                                <li>• Kepala sekolah mendukung inovasi pembelajaran</li>
+                                <li>• Memiliki perangkat komputer/laptop minimal 10 unit</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <h5 class="text-white font-medium text-sm mb-2">🎯 Kriteria Tambahan</h5>
+                            <ul class="text-gray-400 text-xs space-y-1 font-light">
+                                <li>• Guru telah mengikuti pelatihan dasar IT</li>
+                                <li>• Terletak di wilayah dengan kekayaan budaya Rejang</li>
+                                <li>• Memiliki program muatan lokal yang aktif</li>
+                                <li>• Bersedia menjadi model diseminasi lebih lanjut</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-white/10">
+                        <p class="text-gray-300 text-sm font-light"><strong class="text-luxury-gold">Hasil Seleksi:</strong> Dari 15 sekolah yang mengajukan, 8 sekolah terpilih berdasarkan skor komposit kriteria di atas. Distribusi: 4 MA (Madrasah Aliyah) dan 4 MTs (Madrasah Tsanawiyah) yang tersebar di 5 kecamatan di Rejang Lebong.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Pendampingan -->
+            <div id="tab-pendampingan" class="tab-content">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4">Model Pendampingan Berjenjang</h4>
+                    
+                    <div class="space-y-3">
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-luxury-gold">
+                            <h5 class="text-white font-medium text-sm mb-2">📚 Bulan 1: Training of Trainers (ToT)</h5>
+                            <p class="text-gray-400 text-xs font-light">16 guru dari 8 sekolah mengikuti pelatihan intensif 3 hari di IAIN Curup. Materi: pedagogi AI, teknis platform, integrasi budaya lokal.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-luxury-gold">
+                            <h5 class="text-white font-medium text-sm mb-2">🤝 Bulan 2-3: Pendampingan On-Site</h5>
+                            <p class="text-gray-400 text-xs font-light">Tim dosen IAIN Curup mengunjungi setiap sekolah 2x sebulan untuk observasi kelas, coaching individual, dan troubleshooting teknis.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-luxury-gold">
+                            <h5 class="text-white font-medium text-sm mb-2">💻 Bulan 4-5: Komunitas Praktisi Virtual</h5>
+                            <p class="text-gray-400 text-xs font-light">Forum WhatsApp grup dan Zoom bulanan untuk berbagi pengalaman, memecahkan masalah bersama, dan saling menginspirasi antar guru.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg border-l-2 border-luxury-gold">
+                            <h5 class="text-white font-medium text-sm mb-2">🎓 Bulan 6: Evaluasi & Sertifikasi</h5>
+                            <p class="text-gray-400 text-xs font-light">Evaluasi akhir, sertifikasi guru sebagai "Pengajar AI Bersertifikat IAIN Curup", dan rencana diseminasi ke sekolah lain.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Hasil -->
+            <div id="tab-hasil-diseminasi" class="tab-content">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4">Hasil Diseminasi ke 8 Sekolah</h4>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                        <div class="bg-luxury-900/50 rounded-lg p-3 text-center">
+                            <div class="text-2xl font-bold text-emerald-400">87%</div>
+                            <div class="text-xs text-gray-400 mt-1">Tingkat Adopsi</div>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded-lg p-3 text-center">
+                            <div class="text-2xl font-bold text-emerald-400">+45%</div>
+                            <div class="text-xs text-gray-400 mt-1">Motivasi Siswa</div>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded-lg p-3 text-center">
+                            <div class="text-2xl font-bold text-emerald-400">16</div>
+                            <div class="text-xs text-gray-400 mt-1">Guru Tersertifikasi</div>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded-lg p-3 text-center">
+                            <div class="text-2xl font-bold text-emerald-400">1,200+</div>
+                            <div class="text-xs text-gray-400 mt-1">Siswa Terjangkau</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 pb-3 border-b border-white/5">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <div>
+                                <p class="text-white font-medium text-sm">Peningkatan Kompetensi Guru</p>
+                                <p class="text-gray-400 text-xs">16 guru memperoleh sertifikasi "Pengajar AI Bersertifikat IAIN Curup" dengan nilai rata-rata 87/100.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 pb-3 border-b border-white/5">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <div>
+                                <p class="text-white font-medium text-sm">Dampak terhadap Siswa</p>
+                                <p class="text-gray-400 text-xs">Survei menunjukkan 82% siswa merasa lebih termotivasi belajar bahasa Arab, dan 78% melaporkan peningkatan pemahaman budaya Rejang.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 pb-3 border-b border-white/5">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <div>
+                                <p class="text-white font-medium text-sm">Efek Multiplier</p>
+                                <p class="text-gray-400 text-xs">5 sekolah tambahan telah menyatakan minat untuk bergabung dalam gelombang diseminasi berikutnya (2027).</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <span class="text-emerald-400 font-bold">✓</span>
+                            <div>
+                                <p class="text-white font-medium text-sm">Publikasi & Pengakuan</p>
+                                <p class="text-gray-400 text-xs">Model diseminasi ini dipresentasikan di Konferensi Nasional PTKIN 2026 dan mendapat penghargaan "Best Practice Diseminasi Inovasi".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 15.6 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">15.6 Keberlanjutan dan Pemeliharaan Bahan Ajar</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Keberlanjutan (<em>sustainability</em>) adalah ujian akhir bagi setiap inovasi pendidikan. Bahan ajar berbasis AI memerlukan <strong>ekosistem pemeliharaan yang kokoh</strong> agar tetap relevan, akurat, dan efektif dalam jangka panjang. Berikut adalah empat pilar keberlanjutan yang kami rumuskan:
+            </p>
+
+            <!-- 4 Pilar Keberlanjutan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="pillar-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                            <span class="text-emerald-400 font-bold text-xl">💰</span>
+                        </div>
+                        <h5 class="text-white font-medium">Pilar 1: Keberlanjutan Finansial</h5>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-2">
+                        Model pendanaan hybrid: anggaran institusi (40%), hibah kompetitif (30%), dan kerja sama industri (30%). Alokasi 5% dari anggaran IAIN Curup untuk pemeliharaan AI.
+                    </p>
+                    <p class="text-emerald-400 text-xs italic"><strong>Target:</strong> Kemandirian finansial dalam 5 tahun.</p>
+                </div>
+
+                <div class="pillar-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                            <span class="text-emerald-400 font-bold text-xl">👥</span>
+                        </div>
+                        <h5 class="text-white font-medium">Pilar 2: Keberlanjutan SDM</h5>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-2">
+                        Regenerasi tim pengembang melalui program magister-doktor, komunitas praktisi yang aktif, dan pelatihan berkelanjutan untuk dosen dan teknisi.
+                    </p>
+                    <p class="text-emerald-400 text-xs italic"><strong>Target:</strong> 20 dosen tersertifikasi AI pada 2030.</p>
+                </div>
+
+                <div class="pillar-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                            <span class="text-emerald-400 font-bold text-xl">🔧</span>
+                        </div>
+                        <h5 class="text-white font-medium">Pilar 3: Keberlanjutan Teknologi</h5>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-2">
+                        Pemeliharaan server, update algoritma AI, dan pengembangan fitur baru berdasarkan umpan balik pengguna. Kemitraan dengan provider teknologi untuk dukungan teknis.
+                    </p>
+                    <p class="text-emerald-400 text-xs italic"><strong>Target:</strong> Update major setiap 2 tahun, minor setiap semester.</p>
+                </div>
+
+                <div class="pillar-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                            <span class="text-emerald-400 font-bold text-xl">🎭</span>
+                        </div>
+                        <h5 class="text-white font-medium">Pilar 4: Keberlanjutan Budaya</h5>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-2">
+                        Kolaborasi berkelanjutan dengan budayawan Rejang Lebong untuk memastikan konten tetap autentik, relevan, dan menghormati nilai-nilai lokal yang terus berkembang.
+                    </p>
+                    <p class="text-emerald-400 text-xs italic"><strong>Target:</strong> Forum budayawan bulanan sebagai advisory board.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Diseminasi yang berhasil bukan diukur dari seberapa banyak produk yang dibagikan, melainkan dari seberapa dalam dampak yang ditimbulkannya. Ketika seorang guru di pelosok Rejang Lebong terinspirasi untuk mengajar bahasa Arab dengan cara baru, ketika seorang mahasiswa merasa bangga dengan budayanya sambil mempelajari bahasa asing—di situlah diseminasi mencapai esensinya."
+                </p>
+                <p class="text-gray-500 text-sm mt-3 text-right">— Refleksi Penutup Bab 15</p>
+            </div>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 15</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap panduan praktis dan strategi diseminasi Bab 15. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">1. Menurut Rogers (2003), diseminasi inovasi yang efektif harus memenuhi beberapa elemen kunci. Dalam konteks bahan ajar berbasis AI ini, elemen PALING KRITIS yang harus diperhatikan adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Harga bahan ajar yang murah agar bisa diadopsi massal.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Desain antarmuka yang sangat sederhana sehingga siapa saja bisa menggunakannya tanpa pelatihan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Komunikasi inovasi melalui saluran yang tepat, dalam waktu yang cukup, di antara anggota sistem sosial yang tepat—dalam hal ini dosen, mahasiswa, dan budayawan di ekosistem PTKIN.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Promosi melalui media sosial agar viral.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mewajibkan semua dosen untuk menggunakan tanpa pilihan alternatif.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">2. Dalam strategi diseminasi multi-level, mengapa Level 1 (Internal IAIN Curup) harus diselesaikan dengan matang sebelum ekspansi ke Level 2 (PTKIN nasional)?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena IAIN Curup adalah institusi terbaik di Indonesia.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena implementasi internal yang matang menghasilkan bukti empiris, best practices, dan reputasi yang diperlukan untuk meyakinkan PTKIN lain—tanpa fondasi ini, ekspansi akan rapuh dan tidak berkelanjutan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena PTKIN lain tidak tertarik dengan inovasi dari IAIN Curup.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena peraturan Kemenag mewajibkan urutan tersebut.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena diseminasi multi-level tidak diperlukan—cukup di IAIN Curup saja.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Dalam kurva adopsi Rogers, segmen "Early Majority" (34%) merupakan kunci keberhasilan diseminasi. Strategi PALING tepat untuk menjangkau segmen ini adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menampilkan testimoni dari Early Adopters, data efektivitas yang meyakinkan, dan workshop hands-on yang memberikan bukti langsung manfaat bahan ajar—karena Early Majority membutuhkan bukti sebelum mengadopsi.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Memaksa mereka menggunakan dengan sanksi administratif.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengabaikan segmen ini karena mereka terlalu lambat.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Memberikan insentif finansial yang besar.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menunggu mereka mengadopsi secara alami tanpa intervensi.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <p class="text-white font-medium mb-4">4. Dalam studi kasus diseminasi ke 8 sekolah di Rejang Lebong, model pendampingan "Training of Trainers (ToT)" dipilih karena:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Lebih murah daripada pelatihan individual.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena guru tidak mampu belajar sendiri.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena ini adalah model standar yang digunakan semua lembaga.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena ToT memberdayakan guru sebagai trainer yang dapat menyebarkan pengetahuan ke rekan sejawat di sekolahnya—menciptakan efek multiplier yang berkelanjutan dan mengurangi ketergantungan pada tim pengembang.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena dosen IAIN Curup tidak punya waktu untuk mendampingi setiap guru.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">5. Dari empat pilar keberlanjutan (finansial, SDM, teknologi, budaya), manakah yang PALING KRITIS untuk menjamin keberlanjutan jangka panjang bahan ajar berbasis AI berkonteks budaya lokal?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Pilar finansial karena tanpa uang, tidak ada yang bisa dilakukan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Pilar teknologi karena AI memerlukan pemeliharaan teknis yang kompleks.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Keempat pilar saling bergantung dan harus dikembangkan secara simultan—kegagalan satu pilar akan meruntuhkan yang lain. Namun pilar budaya paling unik karena menjadi diferensiasi utama bahan ajar ini yang tidak bisa digantikan oleh produk komersial.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Pilar SDM karena manusia adalah aset terpenting.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Keberlanjutan tidak penting karena bahan ajar akan selalu bisa dibuat ulang.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 15.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="14.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 14
+            </a>
+            <a href="16.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke UAS (Bab 16)
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        // Tab functionality
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+                button.classList.add('text-gray-400');
+                button.classList.remove('text-white');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            evt.currentTarget.classList.remove('text-gray-400');
+            evt.currentTarget.classList.add('text-white');
+        }
+
+        // Checklist toggle functionality
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+        }
+
+        // Quiz functionality
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap strategi diseminasi dan panduan praktis sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep dasar diseminasi, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 15 untuk memahami strategi diseminasi multi-level dan model adopsi.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

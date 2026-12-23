@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS - Pengembangan Bahan Ajar Berbasis AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .question-nav-btn {
+            transition: all 0.2s ease;
+        }
+        .question-nav-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.05);
+        }
+        .question-nav-btn.answered {
+            background: rgba(212, 175, 55, 0.3);
+            border-color: #D4AF37;
+            color: #F4E4BC;
+        }
+        .question-nav-btn.current {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            border-color: #D4AF37;
+            font-weight: 700;
+        }
+        .case-narrative {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+        }
+        .timer-display {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease;
+        }
+        .question-slide {
+            display: none;
+        }
+        .question-slide.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .badge-uts {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .essay-textarea {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #e5e5e5;
+            transition: all 0.3s ease;
+        }
+        .essay-textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        .hots-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#pg-section" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Pilihan Ganda</a></li>
+                    <li><a href="#essay-section" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Essay</a></li>
+                    <li><a href="9.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 9 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-8 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-4 py-1.5 rounded-full badge-uts text-xs mb-6">
+            UJIAN TENGAH SEMESTER (UTS)
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Evaluasi <span class="gold-text">Bab 1 – 7</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Pengembangan Bahan Ajar Berbasis AI dengan Tema Budaya Pengembangan Lokal Kesenian Rejang Lebong
+        </h2>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab IAIN Curup</span>
+        </div>
+
+        <!-- Exam Info Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 max-w-3xl mx-auto">
+            <div class="glass-card rounded-lg p-3 text-center">
+                <div class="text-xs text-gray-500 uppercase tracking-wider">Waktu</div>
+                <div class="text-luxury-gold font-bold text-lg timer-display" id="timer">90:00</div>
+            </div>
+            <div class="glass-card rounded-lg p-3 text-center">
+                <div class="text-xs text-gray-500 uppercase tracking-wider">PG</div>
+                <div class="text-white font-bold text-lg">20 Soal</div>
+            </div>
+            <div class="glass-card rounded-lg p-3 text-center">
+                <div class="text-xs text-gray-500 uppercase tracking-wider">Essay</div>
+                <div class="text-white font-bold text-lg">5 Soal</div>
+            </div>
+            <div class="glass-card rounded-lg p-3 text-center">
+                <div class="text-xs text-gray-500 uppercase tracking-wider">Level</div>
+                <div class="text-red-400 font-bold text-lg">HOTS</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-6 max-w-2xl mx-auto">
+            <div class="flex justify-between text-xs text-gray-500 mb-2">
+                <span>Progress Pengerjaan PG</span>
+                <span id="progressText">0/20 dijawab</span>
+            </div>
+            <div class="w-full h-2 bg-luxury-800 rounded-full overflow-hidden">
+                <div id="progressBar" class="progress-bar-fill h-full bg-gradient-to-r from-luxury-gold to-yellow-600" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+
+        <!-- Instructions -->
+        <section class="glass-card rounded-xl p-6 border-l-4 border-luxury-gold">
+            <h3 class="text-xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Petunjuk Pengerjaan
+            </h3>
+            <ol class="space-y-2 text-gray-300 font-light text-sm list-decimal list-inside">
+                <li>Ujian terdiri dari <strong>20 soal Pilihan Ganda</strong> (HOTS) dan <strong>5 soal Essay</strong> analitis.</li>
+                <li>Setiap soal PG dilengkapi <strong>narasi kasus/teori</strong> sebagai stimulus berpikir.</li>
+                <li>Pilih satu jawaban paling tepat dari 5 opsi (A-E) pada soal PG.</li>
+                <li>Gunakan <strong>navigasi nomor soal</strong> di bawah untuk berpindah antar soal dengan mudah.</li>
+                <li>Jawaban PG akan <strong>dinilai otomatis</strong>. Essay dinilai manual oleh dosen.</li>
+                <li>Waktu pengerjaan: <strong>90 menit</strong>. Timer akan berjalan otomatis.</li>
+            </ol>
+        </section>
+
+        <!-- Question Navigation -->
+        <section class="glass-card rounded-xl p-4">
+            <h4 class="text-sm text-gray-400 uppercase tracking-wider mb-3 text-center">Navigasi Soal Pilihan Ganda</h4>
+            <div class="grid grid-cols-10 gap-2" id="questionNav">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- PG Section -->
+        <section id="pg-section" class="space-y-6">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-2xl font-serif font-bold gold-text text-center">BAGIAN I: PILIHAN GANDA (HOTS)</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+
+            <div id="questionsContainer" class="space-y-6">
+                <!-- Questions will be generated by JS -->
+            </div>
+
+            <!-- Question Navigation Buttons -->
+            <div class="flex justify-between items-center pt-6">
+                <button onclick="prevQuestion()" id="prevBtn" class="px-6 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                    ← Soal Sebelumnya
+                </button>
+                <span class="text-gray-400 text-sm">Soal <span id="currentQ">1</span> dari 20</span>
+                <button onclick="nextQuestion()" id="nextBtn" class="px-6 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-all">
+                    Soal Selanjutnya →
+                </button>
+            </div>
+        </section>
+
+        <!-- Essay Section -->
+        <section id="essay-section" class="pt-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-2xl font-serif font-bold gold-text text-center">BAGIAN II: ESSAY ANALITIS</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light text-sm">Jawablah pertanyaan berikut dengan analisis mendalam, argumentasi teoretis, dan contoh konkret. Minimal 200 kata per jawaban.</p>
+
+            <div id="essayContainer" class="space-y-6">
+                <!-- Essay questions will be generated by JS -->
+            </div>
+        </section>
+
+        <!-- Submit Section -->
+        <section class="pt-8">
+            <div class="glass-card rounded-xl p-6 text-center border-2 border-luxury-gold/30">
+                <h4 class="text-xl font-serif font-bold text-white mb-2">Selesai Mengerjakan?</h4>
+                <p class="text-gray-400 text-sm mb-6">Pastikan Anda telah menjawab semua soal PG dan mengisi jawaban essay sebelum mengirim.</p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="submitExam()" class="px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1">
+                        ✓ Kirim Jawaban Ujian
+                    </button>
+                    <button onclick="saveEssay()" class="px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 transition-all">
+                        💾 Simpan Draft Essay
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="7.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 7
+            </a>
+            <a href="9.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 9
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in overflow-y-auto">
+        <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-2xl w-full border border-luxury-gold/30 shadow-2xl my-8">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Ujian Tengah Semester</h3>
+                <p class="text-gray-400 text-sm">Evaluasi otomatis bagian Pilihan Ganda</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="glass-card p-4 rounded-lg text-center">
+                    <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Skor PG</div>
+                    <div class="text-4xl font-bold gold-text" id="finalScore">0/20</div>
+                </div>
+                <div class="glass-card p-4 rounded-lg text-center">
+                    <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">Nilai PG</div>
+                    <div class="text-4xl font-bold text-emerald-400" id="finalGrade">0</div>
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-lg mb-6">
+                <h4 class="text-luxury-gold font-medium mb-3 text-sm">Rincian Jawaban:</h4>
+                <div id="answerSummary" class="grid grid-cols-5 gap-2 text-xs">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-lg mb-6 border-l-2 border-yellow-500">
+                <p class="text-yellow-200 text-sm">
+                    <strong>⚠️ Catatan Penting:</strong> Bagian Essay (5 soal) akan dinilai manual oleh dosen pembimbing. Silakan screenshot atau simpan jawaban essay Anda sebagai bukti pengerjaan.
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tutup</button>
+                <button onclick="reviewAnswers()" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Tinjau Jawaban</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Data & Logic -->
+    <script>
+        // ============ DATA SOAL PG (20 SOAL HOTS) ============
+        const questions = [
+            // BAB 1 - Pendahuluan (3 soal)
+            {
+                chapter: "Bab 1",
+                narrative: "Seorang dosen Pendidikan Bahasa Arab di IAIN Curup mengamati bahwa mahasiswa S2 lebih cepat memahami kosakata bahasa Arab ketika materi dikaitkan dengan Tari Andun yang mereka saksikan sejak kecil. Namun, ketika menggunakan buku teks standar dari Timur Tengah, motivasi belajar mereka menurun drastis. Fenomena ini mengindikasikan adanya kesenjangan antara materi ajar dengan konteks kultural mahasiswa.",
+                question: "Berdasarkan kasus di atas, analisis manakah yang PALING tepat mengenai urgensi pengembangan bahan ajar berbasis AI dengan konteks budaya lokal?",
+                options: [
+                    "AI hanya diperlukan untuk menerjemahkan buku teks Timur Tengah ke dalam bahasa Indonesia agar lebih mudah dipahami.",
+                    "Integrasi AI dan budaya lokal berfungsi untuk mempersonalisasi pembelajaran sekaligus memperkuat identitas budaya mahasiswa sebagai modal kognitif.",
+                    "Buku teks dari Timur Tengah harus dilarang digunakan karena tidak relevan dengan konteks Indonesia.",
+                    "Mahasiswa seharusnya dilatih untuk melupakan budaya lokal agar lebih mudah menyerap budaya Arab.",
+                    "AI tidak memiliki peran signifikan dalam pembelajaran bahasa karena bahasa adalah keterampilan alami."
+                ],
+                correct: 1,
+                hots: "C5 (Mengevaluasi)"
+            },
+            {
+                chapter: "Bab 1",
+                narrative: "Transformasi digital dalam pendidikan bahasa Arab telah membawa paradigma baru. Namun, banyak lembaga pendidikan Islam di Indonesia yang masih menghadapi dilema: di satu sisi harus mengadopsi teknologi AI untuk tetap kompetitif, di sisi lain harus menjaga nilai-nilai keislaman dan kearifan lokal agar tidak tergerus oleh globalisasi teknologi.",
+                question: "Sikap paling bijak yang harus diambil oleh Program Pascasarjana IAIN Curup dalam menghadapi dilema tersebut adalah:",
+                options: [
+                    "Menolak sepenuhnya teknologi AI untuk menjaga kemurnian nilai-nilai tradisional.",
+                    "Mengadopsi seluruh teknologi AI tanpa filter karena kemajuan tidak bisa dihambat.",
+                    "Menjadikan AI sebagai wasilah (perantara) yang memperkuat nilai keislaman dan konteks lokal, bukan sebagai entitas yang mendehumanisasi pembelajaran.",
+                    "Menyerahkan sepenuhnya kepada mahasiswa untuk memutuskan sendiri tanpa panduan institusional.",
+                    "Hanya menggunakan AI untuk urusan administratif, bukan untuk proses pembelajaran."
+                ],
+                correct: 2,
+                hots: "C5 (Mengevaluasi)"
+            },
+            {
+                chapter: "Bab 1",
+                narrative: "Dalam sebuah penelitian pendahuluan, ditemukan bahwa 78% mahasiswa S2 PBA IAIN Curup merasa bahan ajar bahasa Arab yang mereka gunakan 'asing' dari realitas kehidupan mereka. Mereka kesulitan membangun koneksi emosional dengan materi karena konteks budaya yang disajikan (pasar di Kairo, gurun pasir, unta) sangat berbeda dengan pengalaman hidup mereka di Rejang Lebong.",
+                question: "Solusi paling strategis berdasarkan data tersebut adalah:",
+                options: [
+                    "Memaksa mahasiswa untuk beradaptasi dengan budaya Arab karena bahasa tidak bisa dipisahkan dari budayanya.",
+                    "Mengganti seluruh kurikulum dengan kurikulum budaya lokal dan menghilangkan bahasa Arab.",
+                    "Mengembangkan bahan ajar yang menjembatani budaya Arab dengan realitas Rejang Lebong melalui pendekatan Culturally Responsive Teaching berbasis AI.",
+                    "Memberikan beasiswa kepada mahasiswa untuk belajar langsung di Timur Tengah.",
+                    "Menggunakan hanya media sosial sebagai pengganti bahan ajar formal."
+                ],
+                correct: 2,
+                hots: "C6 (Mencipta)"
+            },
+
+            // BAB 2 - Landasan Teoretis (3 soal)
+            {
+                chapter: "Bab 2",
+                narrative: "Teori Connectivism dari George Siemens menyatakan bahwa pembelajaran di era digital terjadi melalui pembentukan jaringan informasi. Seorang pengembang bahan ajar merancang sistem AI yang menghubungkan mahasiswa dengan berbagai sumber belajar: video Tari Andun, chatbot bahasa Arab, forum diskusi dengan budayawan, dan database kosakata kontekstual.",
+                question: "Jika dianalisis melalui lensa Connectivism, kekuatan utama dari desain bahan ajar tersebut terletak pada:",
+                options: [
+                    "Kemampuannya menggantikan peran dosen sepenuhnya dalam proses pembelajaran.",
+                    "Kemampuannya membentuk jaringan informasi multimodal yang memperkaya node kognitif mahasiswa.",
+                    "Kemampuannya menyajikan materi secara linear dan terstruktur seperti buku teks konvensional.",
+                    "Kemampuannya menghilangkan kebutuhan akan interaksi sosial dalam pembelajaran.",
+                    "Kemampuannya memfokuskan pembelajaran hanya pada satu sumber tunggal yang terverifikasi."
+                ],
+                correct: 1,
+                hots: "C4 (Menganalisis)"
+            },
+            {
+                chapter: "Bab 2",
+                narrative: "Musik Kulintang Rejang Lebong mengajarkan nilai harmoni, kerja sama, dan ketelitian melalui koordinasi antar pemain yang harus menghasilkan melodi yang indah. Seorang desainer bahan ajar ingin mengintegrasikan nilai-nilai ini ke dalam modul bahasa Arab berbasis AI.",
+                question: "Integrasi yang PALING autentik dan pedagogis adalah:",
+                options: [
+                    "Menampilkan gambar Kulintang sebagai ilustrasi dekoratif di setiap halaman modul.",
+                    "Merancang aktivitas kolaboratif di chatbot AI di mana sekelompok mahasiswa harus 'bermain' menyusun kalimat Arab secara bergiliran seperti pemain Kulintang.",
+                    "Mengganti semua materi bahasa Arab dengan materi tentang musik tradisional.",
+                    "Meminta mahasiswa menghafal nama-nama alat musik Kulintang dalam bahasa Arab.",
+                    "Menggunakan suara Kulintang sebagai latar belakang audio terus-menerus selama pembelajaran."
+                ],
+                correct: 1,
+                hots: "C6 (Mencipta)"
+            },
+            {
+                chapter: "Bab 2",
+                narrative: "Konsep 'Culturally Responsive AI' menuntut agar algoritma dan konten digital dirancang dengan mempertimbangkan konteks budaya pengguna. Namun, seorang kritikus berpendapat bahwa pendekatan ini berisiko menciptakan 'gelembung budaya' (cultural bubble) yang mengisolasi mahasiswa dari perspektif global.",
+                question: "Respons paling tepat terhadap kritik tersebut dalam konteks pengembangan bahan ajar di IAIN Curup adalah:",
+                options: [
+                    "Mengabaikan kritik karena budaya lokal harus dipertahankan dengan segala konsekuensinya.",
+                    "Meninggalkan konsep Culturally Responsive AI dan kembali ke pendekatan universal.",
+                    "Merancang bahan ajar yang berakar pada budaya Rejang Lebong sebagai fondasi, namun secara sistematis membuka jendela komparasi dengan budaya Arab dan global untuk membangun perspektif multikultural.",
+                    "Hanya menggunakan budaya Arab sebagai satu-satunya konteks pembelajaran.",
+                    "Membuat dua versi bahan ajar: satu untuk mahasiswa lokal dan satu untuk mahasiswa internasional."
+                ],
+                correct: 2,
+                hots: "C5 (Mengevaluasi)"
+            },
+
+            // BAB 3 - Analisis Kebutuhan (3 soal)
+            {
+                chapter: "Bab 3",
+                narrative: "Hasil analisis kebutuhan di Program Pascasarjana IAIN Curup menunjukkan bahwa mayoritas mahasiswa S2 PBA adalah guru bahasa Arab aktif berusia 25-45 tahun yang mengajar di madrasah dan pesantren. Mereka memiliki keterbatasan waktu karena bekerja penuh waktu, namun membawa kekayaan pengalaman mengajar ke dalam kelas.",
+                question: "Implikasi desain bahan ajar yang PALING tepat dari temuan tersebut adalah:",
+                options: [
+                    "Merancang bahan ajar dengan jadwal pembelajaran tetap dan ketat seperti kelas konvensional.",
+                    "Mengembangkan bahan ajar digital berbasis AI yang fleksibel (anytime, anywhere), menggunakan pendekatan andragogi, dan memfasilitasi refleksi kritis atas pengalaman mengajar mereka.",
+                    "Membuat bahan ajar yang sangat sederhana karena mahasiswa sudah tua dan sulit belajar teknologi.",
+                    "Mengabaikan pengalaman mengajar mereka karena dianggap tidak relevan dengan teori akademis.",
+                    "Mewajibkan kuliah tatap muka 100% karena mahasiswa dewasa tidak bisa belajar mandiri."
+                ],
+                correct: 1,
+                hots: "C5 (Mengevaluasi)"
+            },
+            {
+                chapter: "Bab 3",
+                narrative: "Dalam analisis kebutuhan menggunakan pendekatan mixed-method, seorang peneliti menemukan kontradiksi: secara kuantitatif, 85% mahasiswa menginginkan bahan ajar berbasis AI; namun secara kualitatif, beberapa budayawan lokal khawatir AI akan 'mendangkalkan' makna filosofis kesenian Rejang Lebong.",
+                question: "Tindakan paling tepat yang harus dilakukan peneliti untuk menjembatani kontradiksi ini adalah:",
+                options: [
+                    "Mengabaikan kekhawatiran budayawan karena data kuantitatif lebih valid.",
+                    "Membatalkan proyek pengembangan bahan ajar berbasis AI.",
+                    "Melibatkan budayawan sebagai validator konten dalam proses pengembangan untuk memastikan kedalaman filosofis tetap terjaga dalam materi AI.",
+                    "Hanya menggunakan data kuantitatif karena lebih objektif.",
+                    "Mengubah seluruh konsep menjadi bahan ajar konvensional tanpa AI."
+                ],
+                correct: 2,
+                hots: "C6 (Mencipta)"
+            },
+            {
+                chapter: "Bab 3",
+                narrative: "Seorang mahasiswa S2 melakukan analisis kebutuhan dengan hanya menyebarkan kuesioner online kepada 15 orang temannya seangkatan. Ia menyimpulkan bahwa bahan ajar berbasis AI tidak diperlukan karena mayoritas respondennya lebih suka belajar dengan buku cetak.",
+                question: "Kritik paling mendasar terhadap metodologi analisis kebutuhan mahasiswa tersebut adalah:",
+                options: [
+                    "Kuesioner online tidak valid untuk penelitian akademis.",
+                    "Sampel tidak representatif (hanya teman seangkatan), ukuran sampel terlalu kecil, dan tidak menggunakan triangulasi metode (mixed-method).",
+                    "Mahasiswa tersebut seharusnya tidak melakukan penelitian sama sekali.",
+                    "Buku cetak memang lebih baik daripada bahan ajar digital.",
+                    "Analisis kebutuhan tidak perlu dilakukan karena sudah ada bahan ajar yang beredar."
+                ],
+                correct: 1,
+                hots: "C5 (Mengevaluasi)"
+            },
+
+            // BAB 4 - Model Pengembangan (3 soal)
+            {
+                chapter: "Bab 4",
+                narrative: "Seorang pengembang bahan ajar memilih menggunakan model ADDIE daripada 4D karena pengembangan bahan ajar berbasis AI memerlukan iterasi cepat dan evaluasi berkelanjutan di setiap tahapan. AI sebagai teknologi dinamis memerlukan penyesuaian algoritma berdasarkan umpan balik real-time dari mahasiswa.",
+                question: "Analisis manakah yang PALING tepat mengenai pertimbangan pemilihan model tersebut?",
+                options: [
+                    "Model 4D lebih baik karena lebih sederhana dan cepat selesai.",
+                    "Model ADDIE dipilih karena sifatnya yang iteratif dan memiliki evaluasi formatif di setiap tahapan, memungkinkan penyesuaian algoritma AI secara cepat berdasarkan data pembelajaran.",
+                    "Model ADDIE dipilih karena lebih populer dan banyak dikutip dalam penelitian.",
+                    "Model 4D tidak cocok untuk penelitian tingkat pascasarjana.",
+                    "Pemilihan model tidak berpengaruh signifikan terhadap kualitas produk akhir."
+                ],
+                correct: 1,
+                hots: "C4 (Menganalisis)"
+            },
+            {
+                chapter: "Bab 4",
+                narrative: "Model hybrid ADDIE-4D-AI yang dimodifikasi untuk konteks Rejang Lebong menambahkan tahapan 'Multi-Stage Validation' yang melibatkan ahli materi bahasa Arab, ahli teknologi AI, budayawan Rejang Lebong, dan mahasiswa pengguna. Seorang rekan peneliti mempertanyakan apakah validasi sebanyak ini tidak akan memperlambat proses pengembangan.",
+                question: "Argumentasi paling kuat untuk mempertahankan desain validasi multidimensi tersebut adalah:",
+                options: [
+                    "Validasi multidimensi tidak diperlukan karena AI sudah otomatis akurat.",
+                    "Validasi multidimensi menjamin akurasi linguistik, kecanggihan teknologi, DAN keaslian budaya secara simultan—tiga dimensi yang tidak bisa dikompromikan dalam bahan ajar berbasis AI berkonteks lokal.",
+                    "Validasi multidimensi hanya formalitas untuk memenuhi syarat akademik.",
+                    "Semakin banyak validator, semakin baik, tanpa mempertimbangkan efisiensi.",
+                    "Budayawan tidak perlu dilibatkan karena bukan ahli pendidikan."
+                ],
+                correct: 1,
+                hots: "C5 (Mengevaluasi)"
+            },
+            {
+                chapter: "Bab 4",
+                narrative: "Dalam model hybrid ADDIE-4D-AI, tahap 'Iterative Implementation' memungkinkan setiap minggu dilakukan evaluasi formatif dan penyesuaian algoritma AI berdasarkan data pembelajaran. Seorang dosen tradisional berpendapat bahwa pendekatan ini 'tidak stabil' karena materi terus berubah.",
+                question: "Respons paling tepat terhadap kritik dosen tersebut adalah:",
+                options: [
+                    "Mengubah model menjadi linear seperti model konvensional.",
+                    "Menjelaskan bahwa dalam era AI, 'stabilitas' bukan lagi nilai utama—yang terpenting adalah 'adaptabilitas' terhadap kebutuhan belajar mahasiswa yang dinamis, dan perubahan berbasis data justru merupakan kekuatan, bukan kelemahan.",
+                    "Mengabaikan kritik karena dosen tersebut tidak memahami teknologi.",
+                    "Menghentikan implementasi dan kembali ke bahan ajar cetak.",
+                    "Memperpanjang durasi setiap tahap agar materi tidak sering berubah."
+                ],
+                correct: 1,
+                hots: "C5 (Mengevaluasi)"
+            },
+
+            // BAB 5 - Eksplorasi Kesenian (3 soal)
+            {
+                chapter: "Bab 5",
+                narrative: "Tari Andun ditarikan secara berkelompok dengan formasi melingkar sebagai wujud syukur saat panen raya. Seorang desainer bahan ajar ingin menggunakan tarian ini sebagai konteks untuk mengajarkan maharah kalam (keterampilan berbicara) dalam bahasa Arab.",
+                question: "Aktivitas pembelajaran yang PALING efektif dan autentik untuk mencapai tujuan tersebut adalah:",
+                options: [
+                    "Mahasiswa menghafal teks deskripsi Tari Andun dalam bahasa Arab tanpa konteks.",
+                    "Mahasiswa melakukan role-play sebagai pemandu wisata yang menjelaskan Tari Andun kepada turis Arab, menggunakan kosakata dan struktur kalimat yang dipelajari.",
+                    "Mahasiswa menonton video Tari Andun dan menjawab soal pilihan ganda.",
+                    "Mahasiswa menerjemahkan lirik lagu daerah Rejang ke dalam bahasa Arab.",
+                    "Mahasiswa menulis esai tentang Tari Andun dalam bahasa Indonesia."
+                ],
+                correct: 1,
+                hots: "C6 (Mencipta)"
+            },
+            {
+                chapter: "Bab 5",
+                narrative: "Legenda Bidadari Tenang mengajarkan nilai kerendahan hati dan keseimbangan antara keramaian dan ketenangan jiwa. Seorang pengembang bahan ajar ingin mengintegrasikan legenda ini ke dalam modul qira'ah (membaca) bahasa Arab.",
+                question: "Strategi integrasi yang PALING pedagogis adalah:",
+                options: [
+                    "Menyajikan legenda dalam bahasa Arab sebagai teks bacaan, kemudian meminta mahasiswa membandingkan nilai-nilainya dengan cerita serupa dalam tradisi Arab (seperti kisah-kisah dalam Alf Lailah wa Lailah) untuk membangun jembatan kognitif lintas budaya.",
+                    "Hanya menyajikan legenda dalam bahasa Indonesia karena terlalu sulit jika dalam bahasa Arab.",
+                    "Menghilangkan legenda karena tidak relevan dengan pembelajaran bahasa.",
+                    "Meminta mahasiswa menghafal legenda kata per kata dalam bahasa Arab.",
+                    "Menggunakan legenda hanya sebagai ilustrasi gambar tanpa teks."
+                ],
+                correct: 0,
+                hots: "C6 (Mencipta)"
+            },
+            {
+                chapter: "Bab 5",
+                narrative: "Seorang budayawan Rejang Lebong menolak keras ketika dimintai bantuan untuk mengembangkan bahan ajar bahasa Arab berbasis kesenian lokal. Ia berargumen: 'Kesenian kami sakral, tidak boleh dikomersialkan untuk pembelajaran bahasa asing.'",
+                question: "Pendekatan paling etis dan persuasif untuk menjembatani penolakan tersebut adalah:",
+                options: [
+                    "Memaksa budayawan dengan alasan akademik dan institusional.",
+                    "Meninggalkan kesenian tersebut dan mencari kesenian lain yang lebih 'open'.",
+                    "Melakukan dialog kultural yang menghormati kekhawatiran budayawan, menjelaskan tujuan pelestarian melalui digitalisasi, melibatkan budayawan sebagai co-creator (bukan sekadar objek), dan menjamin bahwa konten akan disajikan dengan penuh hormat dan akurat.",
+                    "Menggunakan kesenian tersebut tanpa izin karena termasuk fair use untuk pendidikan.",
+                    "Menawarkan kompensasi finansial yang besar agar budayawan setuju."
+                ],
+                correct: 2,
+                hots: "C6 (Mencipta)"
+            },
+
+            // BAB 6 - Desain Instruksional (3 soal)
+            {
+                chapter: "Bab 6",
+                narrative: "Seorang desainer modul membuat halaman yang sangat 'ramai': video Tari Andun berputar di latar belakang, musik Kulintang berbunyi terus-menerus, teks Arab berjalan di layar, dan animasi ornamen Rejang bermunculan. Ia berargumen bahwa desain ini 'menarik' dan 'kaya budaya'.",
+                question: "Evaluasi paling tepat terhadap desain modul tersebut berdasarkan prinsip Mayer adalah:",
+                options: [
+                    "Desain sangat baik karena kaya akan elemen budaya yang memotivasi belajar.",
+                    "Desain melanggar Prinsip Koherensi dan Prinsip Redundansi—terlalu banyak elemen bersaing memperebutkan perhatian, menyebabkan cognitive overload yang justru menghambat pembelajaran.",
+                    "Desain perlu ditambahkan lebih banyak elemen agar lebih menarik.",
+                    "Prinsip Mayer tidak relevan untuk konteks budaya lokal.",
+                    "Desain sudah sempurna karena menggunakan teknologi mutakhir."
+                ],
+                correct: 1,
+                hots: "C5 (Mengevaluasi)"
+            },
+            {
+                chapter: "Bab 6",
+                narrative: "Dalam blueprint modul digital, blok 'Pre-assessment Adaptif' menggunakan AI untuk mendeteksi level kemampuan awal mahasiswa. Seorang mahasiswa yang sudah mahir kosakata dasar langsung diarahkan ke materi lanjutan, sementara yang masih pemula diarahkan ke materi pengayaan dasar.",
+                question: "Manfaat utama dari desain adaptif ini dalam konteks pembelajaran bahasa Arab adalah:",
+                options: [
+                    "Menghemat waktu dosen dalam mengajar.",
+                    "Mencegah mahasiswa mahir merasa bosan dan mahasiswa pemula merasa frustrasi—keduanya mendapatkan jalur belajar yang sesuai dengan zona perkembangan proksimal mereka.",
+                    "Mengurangi beban kerja AI karena tidak perlu memproses semua mahasiswa.",
+                    "Membuat mahasiswa bersaing satu sama lain untuk mendapatkan level tertinggi.",
+                    "Menghilangkan kebutuhan akan evaluasi akhir karena semua sudah diukur di awal."
+                ],
+                correct: 1,
+                hots: "C4 (Menganalisis)"
+            },
+            {
+                chapter: "Bab 6",
+                narrative: "Prinsip Personalisasi Mayer menyarankan penggunaan gaya bahasa percakapan dan sapaan langsung. Seorang desainer modul mengubah kalimat formal 'Mahasiswa diharapkan memahami kosakata Tari Andun' menjadi 'Anda akan menjelajahi keindahan kosakata Tari Andun bersama kami'.",
+                question: "Mengapa perubahan ini penting dalam konteks pembelajaran bahasa Arab di IAIN Curup?",
+                options: [
+                    "Perubahan tidak signifikan karena maknanya sama.",
+                    "Perubahan membangun kehadiran sosial (social presence) yang meningkatkan motivasi dan keterikatan emosional mahasiswa—terutama penting karena mahasiswa S2 adalah pembelajar dewasa yang memerlukan rasa dihargai.",
+                    "Perubahan hanya kosmetik untuk membuat modul terlihat lebih modern.",
+                    "Perubahan justru membuat modul terlihat tidak akademis.",
+                    "Perubahan hanya berlaku untuk modul bahasa Inggris, bukan bahasa Arab."
+                ],
+                correct: 1,
+                hots: "C4 (Menganalisis)"
+            },
+
+            // BAB 7 - Pengembangan Prototipe (2 soal)
+            {
+                chapter: "Bab 7",
+                narrative: "Dalam pengembangan prototipe, tim pengembang menghadapi tantangan: rekaman audio narasi lisan dari budayawan Rejang Lebong sangat panjang (2 jam) dan mengandung banyak dialek lokal yang sulit dipahami oleh model NLP standar.",
+                question: "Solusi teknis PALING tepat untuk mengatasi tantangan tersebut adalah:",
+                options: [
+                    "Membatalkan penggunaan audio narasi karena terlalu rumit.",
+                    "Meminta budayawan untuk berbicara lebih singkat dan menggunakan bahasa Indonesia.",
+                    "Melakukan segmentasi audio menjadi bagian-bagian kecil, melakukan transliterasi manual dengan bantuan budayawan, kemudian melatih model NLP khusus dengan dataset dialek Rejang untuk akurasi yang lebih tinggi.",
+                    "Menggunakan Google Translate untuk menerjemahkan otomatis tanpa validasi.",
+                    "Mengabaikan dialek lokal dan menggunakan bahasa Arab standar saja."
+                ],
+                correct: 2,
+                hots: "C6 (Mencipta)"
+            },
+            {
+                chapter: "Bab 7",
+                narrative: "Prototipe modul 'Tari Andun dalam Bahasa Arab' telah selesai dikembangkan dan akan diuji coba. Seorang mahasiswa uji coba melaporkan: 'Chatbot AI sering memberikan jawaban yang secara tata bahasa benar, tetapi secara kultural tidak tepat—misalnya menyarankan gerakan tari yang tidak sesuai dengan pakem Tari Andun.'",
+                question: "Tindakan paling tepat yang harus dilakukan tim pengembang berdasarkan temuan tersebut adalah:",
+                options: [
+                    "Mengabaikan temuan karena yang penting tata bahasanya benar.",
+                    "Menonaktifkan fitur chatbot karena terlalu bermasalah.",
+                    "Melakukan fine-tuning chatbot dengan dataset budaya yang lebih kaya dan melibatkan budayawan untuk validasi konten kultural sebelum merilis versi berikutnya—ini adalah iterasi yang dijamin oleh model pengembangan hybrid.",
+                    "Menyalahkan mahasiswa karena tidak memahami cara menggunakan chatbot.",
+                    "Mengganti seluruh algoritma AI dengan yang baru."
+                ],
+                correct: 2,
+                hots: "C6 (Mencipta)"
+            }
+        ];
+
+        // ============ DATA SOAL ESSAY (5 SOAL) ============
+        const essayQuestions = [
+            {
+                number: 1,
+                chapter: "Lintas Bab 1-3",
+                question: "Analisislah mengapa integrasi AI dan kearifan lokal Rejang Lebong menjadi urgensi strategis bagi Program Pascasarjana IAIN Curup. Gunakan perspektif teoretis dari Bab 1 (transformasi digital), Bab 2 (landasan filosofis), dan Bab 3 (analisis kebutuhan) untuk membangun argumentasi Anda. Sertakan minimal 3 bukti empiris atau teoretis yang mendukung analisis Anda.",
+                points: 20
+            },
+            {
+                number: 2,
+                chapter: "Lintas Bab 4-5",
+                question: "Bandingkan model pengembangan ADDIE dan 4D, lalu rumuskan modifikasi model hybrid yang paling tepat untuk pengembangan bahan ajar bahasa Arab berbasis AI dengan konteks kesenian Rejang Lebong. Jelaskan mengapa modifikasi Anda lebih unggul dibandingkan model aslinya, dan berikan contoh konkret bagaimana salah satu kesenian Rejang (Tari Andun/Kulintang/Seblang/Legenda Bidadari) diintegrasikan ke dalam model yang Anda rancang.",
+                points: 20
+            },
+            {
+                number: 3,
+                chapter: "Bab 6",
+                question: "Evaluasilah penerapan 9 Prinsip Multimedia Learning Mayer dalam desain modul digital berwawasan budaya. Pilih 3 prinsip yang menurut Anda PALING KRITIS untuk konteks bahan ajar bahasa Arab berbasis budaya Rejang Lebong, berikan justifikasi teoretis, dan rancang contoh konkret penerapannya dalam satu halaman modul tentang 'Tari Andun dalam Bahasa Arab'.",
+                points: 20
+            },
+            {
+                number: 4,
+                chapter: "Bab 7",
+                question: "Sebagai seorang pengembang bahan ajar, Anda ditantang untuk mendigitalisasi kesenian Seblang (ritual spiritual Rejang Lebong) ke dalam modul bahasa Arab berbasis AI. Rancanglah arsitektur teknis prototipe yang menghormati kesakralan tradisi ini sekaligus memenuhi prinsip pedagogis modern. Identifikasi minimal 3 tantangan etis yang mungkin muncul dan rumuskan strategi mitigasinya.",
+                points: 20
+            },
+            {
+                number: 5,
+                chapter: "Sintesis Bab 1-7",
+                question: "Bayangkan Anda adalah ketua tim pengembang bahan ajar ini. Rumuskan VISI jangka panjang (5-10 tahun) untuk ekosistem pembelajaran bahasa Arab berbasis AI berkonteks budaya lokal di IAIN Curup. Visi Anda harus mencakup: (a) aspek pedagogis, (b) aspek teknologi, (c) aspek pelestarian budaya, dan (d) aspek keberlanjutan. Sertakan roadmap implementasi dan indikator keberhasilan yang terukur.",
+                points: 20
+            }
+        ];
+
+        // ============ STATE MANAGEMENT ============
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let essayAnswers = new Array(essayQuestions.length).fill('');
+        let timerInterval;
+        let timeLeft = 90 * 60; // 90 minutes in seconds
+
+        // ============ INITIALIZATION ============
+        function init() {
+            renderQuestions();
+            renderEssayQuestions();
+            renderQuestionNav();
+            showQuestion(0);
+            startTimer();
+            loadSavedEssay();
+        }
+
+        // ============ TIMER ============
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Waktu ujian telah habis! Jawaban akan otomatis dikirim.');
+                    submitExam();
+                }
+                
+                if (timeLeft === 300) {
+                    alert('⚠️ Peringatan: Sisa waktu 5 menit!');
+                }
+            }, 1000);
+        }
+
+        // ============ RENDER QUESTIONS ============
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = questions.map((q, idx) => `
+                <div class="question-slide glass-card rounded-xl p-6 ${idx === 0 ? 'active' : ''}" data-index="${idx}">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">${idx + 1}</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-luxury-gold uppercase tracking-wider">${q.chapter}</span>
+                                <div class="text-xs text-gray-500 mt-1">Level Kognitif: ${q.hots}</div>
+                            </div>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        ${q.narrative}
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">${q.question}</p>
+                    
+                    <div class="space-y-3">
+                        ${q.options.map((opt, optIdx) => `
+                            <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                                <input type="radio" name="q${idx}" value="${optIdx}" class="hidden" onchange="selectAnswer(${idx}, ${optIdx})">
+                                <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">${String.fromCharCode(65 + optIdx)}</span>
+                                <span class="text-gray-300 text-sm">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+            `).join('');
+        }
+
+        // ============ RENDER ESSAY ============
+        function renderEssayQuestions() {
+            const container = document.getElementById('essayContainer');
+            container.innerHTML = essayQuestions.map((q, idx) => `
+                <div class="glass-card rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">E${q.number}</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-luxury-gold uppercase tracking-wider">${q.chapter}</span>
+                                <div class="text-xs text-gray-500 mt-1">Bobot: ${q.points} poin</div>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 rounded bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">ESSAY</span>
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4 leading-relaxed">${q.question}</p>
+                    
+                    <textarea 
+                        class="essay-textarea w-full rounded-lg p-4 text-sm font-light leading-relaxed" 
+                        rows="8" 
+                        placeholder="Tulis jawaban Anda di sini... (minimal 200 kata)"
+                        oninput="saveEssayAnswer(${idx}, this.value)"
+                        id="essay-${idx}"
+                    ></textarea>
+                    
+                    <div class="flex justify-between items-center mt-2 text-xs text-gray-500">
+                        <span>Character count: <span id="charCount-${idx}">0</span></span>
+                        <span id="wordCount-${idx}">0 kata</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============ RENDER NAVIGATION ============
+        function renderQuestionNav() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = questions.map((_, idx) => `
+                <button class="question-nav-btn w-full aspect-square rounded-lg border border-white/10 text-sm font-medium text-gray-400" 
+                        onclick="showQuestion(${idx})" 
+                        id="nav-${idx}">
+                    ${idx + 1}
+                </button>
+            `).join('');
+        }
+
+        // ============ NAVIGATION FUNCTIONS ============
+        function showQuestion(idx) {
+            currentQuestionIndex = idx;
+            document.querySelectorAll('.question-slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.querySelectorAll('.question-slide')[idx].classList.add('active');
+            
+            document.querySelectorAll('.question-nav-btn').forEach(btn => {
+                btn.classList.remove('current');
+            });
+            document.getElementById(`nav-${idx}`).classList.add('current');
+            
+            document.getElementById('currentQ').textContent = idx + 1;
+            document.getElementById('prevBtn').disabled = idx === 0;
+            document.getElementById('nextBtn').textContent = idx === questions.length - 1 ? 'Ke Essay →' : 'Soal Selanjutnya →';
+            
+            window.scrollTo({ top: document.getElementById('pg-section').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                showQuestion(currentQuestionIndex + 1);
+            } else {
+                document.getElementById('essay-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                showQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        // ============ ANSWER SELECTION ============
+        function selectAnswer(qIdx, optIdx) {
+            userAnswers[qIdx] = optIdx;
+            updateProgress();
+            updateNavButton(qIdx);
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const percent = (answered / questions.length) * 100;
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = `${answered}/${questions.length} dijawab`;
+        }
+
+        function updateNavButton(idx) {
+            const btn = document.getElementById(`nav-${idx}`);
+            if (userAnswers[idx] !== null) {
+                btn.classList.add('answered');
+            }
+        }
+
+        // ============ ESSAY FUNCTIONS ============
+        function saveEssayAnswer(idx, value) {
+            essayAnswers[idx] = value;
+            const charCount = value.length;
+            const wordCount = value.trim() ? value.trim().split(/\s+/).length : 0;
+            document.getElementById(`charCount-${idx}`).textContent = charCount;
+            document.getElementById(`wordCount-${idx}`).textContent = `${wordCount} kata`;
+            
+            // Auto-save to localStorage
+            localStorage.setItem('essayAnswers', JSON.stringify(essayAnswers));
+        }
+
+        function saveEssay() {
+            localStorage.setItem('essayAnswers', JSON.stringify(essayAnswers));
+            alert('✓ Draft essay berhasil disimpan di browser Anda.');
+        }
+
+        function loadSavedEssay() {
+            const saved = localStorage.getItem('essayAnswers');
+            if (saved) {
+                essayAnswers = JSON.parse(saved);
+                essayAnswers.forEach((ans, idx) => {
+                    const textarea = document.getElementById(`essay-${idx}`);
+                    if (textarea && ans) {
+                        textarea.value = ans;
+                        saveEssayAnswer(idx, ans);
+                    }
+                });
+            }
+        }
+
+        // ============ SUBMIT EXAM ============
+        function submitExam() {
+            // Check if all PG answered
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (!confirm(`Masih ada ${unanswered} soal PG yang belum dijawab. Tetap kirim jawaban?`)) {
+                    return;
+                }
+            }
+
+            // Calculate score
+            let score = 0;
+            const summary = [];
+            
+            questions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correct;
+                if (isCorrect) score++;
+                summary.push({
+                    number: idx + 1,
+                    correct: isCorrect,
+                    userAnswer: userAnswers[idx],
+                    correctAnswer: q.correct
+                });
+            });
+
+            // Display results
+            document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
+            document.getElementById('finalGrade').textContent = Math.round((score / questions.length) * 100);
+            
+            const summaryContainer = document.getElementById('answerSummary');
+            summaryContainer.innerHTML = summary.map(s => `
+                <div class="aspect-square rounded flex items-center justify-center text-xs font-bold ${
+                    s.correct ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 
+                    s.userAnswer === null ? 'bg-gray-500/20 text-gray-400 border border-gray-500/30' :
+                    'bg-red-500/20 text-red-400 border border-red-500/30'
+                }">
+                    ${s.number}
+                </div>
+            `).join('');
+
+            document.getElementById('resultModal').classList.remove('hidden');
+            clearInterval(timerInterval);
+        }
+
+        function reviewAnswers() {
+            closeModal();
+            // Show all questions with feedback
+            document.querySelectorAll('.question-slide').forEach((slide, idx) => {
+                slide.classList.add('active');
+                const q = questions[idx];
+                const userAnswer = userAnswers[idx];
+                const options = slide.querySelectorAll('.quiz-option');
+                const feedbackDiv = slide.querySelector('.feedback');
+                
+                options.forEach((opt, optIdx) => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (optIdx === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (optIdx === userAnswer && userAnswer !== q.correct) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+                
+                if (userAnswer === q.correct) {
+                    feedbackDiv.textContent = "✓ Benar!";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400";
+                } else if (userAnswer === null) {
+                    feedbackDiv.textContent = "⚠️ Tidak dijawab. Jawaban benar: " + String.fromCharCode(65 + q.correct);
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-400";
+                } else {
+                    feedbackDiv.textContent = "✗ Salah. Jawaban benar: " + String.fromCharCode(65 + q.correct);
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+            
+            document.getElementById('pg-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

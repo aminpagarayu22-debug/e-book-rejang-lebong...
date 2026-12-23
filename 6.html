@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 6: Desain Instruksional - Pengembangan Bahan Ajar Berbasis AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .principle-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.06) 0%, rgba(212, 175, 55, 0.01) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .principle-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .blueprint-wireframe {
+            background: 
+                linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+        .module-block {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+        .module-block:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .connector-line {
+            position: relative;
+        }
+        .connector-line::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            width: 2px;
+            height: 12px;
+            background: #D4AF37;
+            transform: translateX(-50%);
+        }
+        .connector-line:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#blueprint" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Blueprint</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="7.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 7 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 6: <span class="gold-text">Desain Instruksional</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Merancang Modul Digital Interaktif Berwawasan Budaya dengan Pendekatan Multimedia Learning
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Memahami konsep dasar desain instruksional untuk bahan ajar digital berbasis AI.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Menerapkan prinsip-prinsip <em>Multimedia Learning</em> dari Richard E. Mayer dalam perancangan modul.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Mengintegrasikan elemen budaya Rejang Lebong ke dalam arsitektur modul digital secara sistematis.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Merancang blueprint modul digital interaktif yang adaptif dan kontekstual.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Materi Inti 1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">6.1 Konsep Desain Instruksional untuk Bahan Ajar Digital</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Desain instruksional (<em>instructional design</em>) adalah proses sistematis untuk menerjemahkan prinsip-prinsip pembelajaran ke dalam spesifikasi materi ajar. Menurut <em>Dick, Carey, dan Carey (2015)</em>, desain instruksional yang efektif harus memperhatikan tiga komponen utama: <strong>siswa</strong> (karakteristik dan kebutuhan), <strong>tujuan pembelajaran</strong> (kompetensi yang ingin dicapai), dan <strong>konteks</strong> (lingkungan dan sumber daya yang tersedia).
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dalam konteks bahan ajar digital berbasis AI, desain instruksional tidak lagi bersifat linear, melainkan <strong>adaptif dan dinamis</strong>. AI memungkinkan modul untuk menyesuaikan konten, tingkat kesulitan, dan jalur pembelajaran secara <em>real-time</em> berdasarkan respons dan performa setiap mahasiswa. Ini adalah pergeseran paradigma dari <em>"one-size-fits-all"</em> menuju <em>"personalized learning experience"</em>.
+            </p>
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Desain instruksional di era AI bukan lagi tentang menyusun materi yang statis, melainkan tentang merancang ekosistem pembelajaran yang hidup—yang tumbuh dan beradaptasi bersama pembelajar."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi Inti 2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">6.2 Prinsip Multimedia Learning Mayer</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dalam merancang modul digital, prinsip-prinsip <em>Multimedia Learning</em> dari <strong>Richard E. Mayer</strong> menjadi fondasi yang tak tergantikan. Mayer merumuskan bahwa manusia memproses informasi melalui dua saluran terpisah (visual dan auditori) dengan kapasitas terbatas. Oleh karena itu, desain multimedia harus mengoptimalkan beban kognitif (<em>cognitive load</em>) agar tidak melebihi kapasitas tersebut.
+            </p>
+
+            <!-- Prinsip-prinsip Mayer -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="principle-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold">1</span>
+                        </div>
+                        <h5 class="text-white font-medium">Prinsip Koherensi</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Hapus semua elemen yang tidak relevan. Kata-kata, gambar, dan suara yang tidak mendukung tujuan pembelajaran harus dihilangkan untuk mengurangi beban kognitif eksternal.</p>
+                </div>
+
+                <div class="principle-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold">2</span>
+                        </div>
+                        <h5 class="text-white font-medium">Prinsip Kontiguitas Spasial</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Tempatkan kata-kata dan gambar yang saling terkait secara berdekatan dalam layar. Misalnya, label kosakata Arab harus berada tepat di samping gambar objek yang dimaksud.</p>
+                </div>
+
+                <div class="principle-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold">3</span>
+                        </div>
+                        <h5 class="text-white font-medium">Prinsip Modalitas</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Gunakan narasi suara (audio) untuk menjelaskan animasi atau visual, bukan teks tertulis. Ini memanfaatkan saluran auditori secara optimal tanpa membebani saluran visual.</p>
+                </div>
+
+                <div class="principle-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold">4</span>
+                        </div>
+                        <h5 class="text-white font-medium">Prinsip Personalisasi</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Gunakan gaya bahasa percakapan (<em>conversational style</em>) dan sapaan langsung seperti "Anda" untuk membangun kehadiran sosial dan meningkatkan motivasi belajar.</p>
+                </div>
+
+                <div class="principle-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold">5</span>
+                        </div>
+                        <h5 class="text-white font-medium">Prinsip Pre-training</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Berikan pengetahuan awal tentang konsep kunci sebelum masuk ke materi kompleks. Misalnya, perkenalkan kosakata dasar Tari Andun sebelum menjelaskan narasi lengkapnya.</p>
+                </div>
+
+                <div class="principle-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold">6</span>
+                        </div>
+                        <h5 class="text-white font-medium">Prinsip Segmentasi</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Bagi materi menjadi segmen-segmen kecil yang dapat dikendalikan pengguna. Mahasiswa dapat belajar sesuai kecepatan mereka, dengan jeda untuk refleksi di antara segmen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Inti 3 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">6.3 Integrasi Budaya dalam Arsitektur Modul</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Mengintegrasikan budaya Rejang Lebong ke dalam modul digital bukan sekadar menambahkan gambar atau ilustrasi dekoratif. Integrasi harus dilakukan pada <strong>level arsitektural</strong>—mulai dari struktur narasi, pemilihan contoh, hingga mekanisme umpan balik AI. Berikut adalah lima dimensi integrasi budaya dalam desain modul:
+            </p>
+
+            <div class="space-y-3 my-6">
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">I</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Dimensi Naratif</h5>
+                        <p class="text-gray-400 text-sm font-light">Setiap modul dibuka dengan cerita atau legenda lokal (misalnya Bidadari Tenang) sebagai <em>advance organizer</em> yang mengaktifkan skema kognitif mahasiswa.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">II</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Dimensi Visual</h5>
+                        <p class="text-gray-400 text-sm font-light">Penggunaan ornamen, warna, dan motif khas Rejang (seperti motif kain Besurek atau ukiran tradisional) dalam antarmuka modul untuk membangun identitas visual yang autentik.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">III</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Dimensi Linguistik</h5>
+                        <p class="text-gray-400 text-sm font-light">Kosakata, ungkapan, dan peribahasa Rejang Lebong diterjemahkan ke dalam bahasa Arab dan dijadikan materi pembelajaran, menciptakan jembatan lintas budaya yang bermakna.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">IV</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Dimensi Interaktif</h5>
+                        <p class="text-gray-400 text-sm font-light">Chatbot AI dilatih dengan skenario budaya lokal—misalnya, simulasi percakapan dengan budayawan Rejang tentang makna Tari Andun dalam bahasa Arab.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 rounded-lg flex items-start gap-4 hover:border-luxury-gold/50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                        <span class="text-luxury-gold font-bold">V</span>
+                    </div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Dimensi Evaluatif</h5>
+                        <p class="text-gray-400 text-sm font-light">Soal-soal evaluasi menggunakan konteks budaya lokal. Misalnya, mahasiswa diminta mendeskripsikan gerakan Kulintang dalam bahasa Arab, bukan sekadar menerjemahkan kalimat acak.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blueprint Section -->
+        <section id="blueprint" class="space-y-4 pt-8">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">6.4 Blueprint Modul Digital Interaktif</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Berdasarkan prinsip-prinsip di atas, berikut adalah <strong>blueprint struktural</strong> modul digital interaktif yang dirancang untuk bahan ajar bahasa Arab berbasis AI dengan konteks budaya Rejang Lebong. Blueprint ini terdiri dari <strong>7 blok fungsional</strong> yang saling terintegrasi:
+            </p>
+
+            <!-- Blueprint Wireframe -->
+            <div class="blueprint-wireframe rounded-xl p-6 my-6">
+                <h4 class="text-luxury-gold font-medium mb-6 text-center text-lg flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path></svg>
+                    Arsitektur Modul Digital Berbasis AI
+                </h4>
+                
+                <div class="space-y-3 max-w-2xl mx-auto">
+                    <!-- Blok 1 -->
+                    <div class="module-block connector-line rounded-lg p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">01</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Pembuka Naratif (Narrative Opener)</h5>
+                            <p class="text-gray-400 text-xs">Legenda/cerita lokal sebagai advance organizer + tujuan pembelajaran</p>
+                        </div>
+                    </div>
+
+                    <!-- Blok 2 -->
+                    <div class="module-block connector-line rounded-lg p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">02</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Pre-assessment Adaptif</h5>
+                            <p class="text-gray-400 text-xs">AI mendeteksi level kemampuan awal mahasiswa dan menyesuaikan jalur belajar</p>
+                        </div>
+                    </div>
+
+                    <!-- Blok 3 -->
+                    <div class="module-block connector-line rounded-lg p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">03</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Materi Inti Multimodal</h5>
+                            <p class="text-gray-400 text-xs">Teks Arab + audio narasi + visual budaya + animasi interaktif (Prinsip Mayer)</p>
+                        </div>
+                    </div>
+
+                    <!-- Blok 4 -->
+                    <div class="module-block connector-line rounded-lg p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">04</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Latihan Interaktif dengan AI</h5>
+                            <p class="text-gray-400 text-xs">Chatbot percakapan, kuis adaptif, dan simulasi role-play berbasis konteks budaya</p>
+                        </div>
+                    </div>
+
+                    <!-- Blok 5 -->
+                    <div class="module-block connector-line rounded-lg p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">05</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Refleksi Budaya (Cultural Reflection)</h5>
+                            <p class="text-gray-400 text-xs">Mahasiswa membandingkan budaya Rejang dengan dunia Arab dalam forum diskusi</p>
+                        </div>
+                    </div>
+
+                    <!-- Blok 6 -->
+                    <div class="module-block connector-line rounded-lg p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">06</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Post-assessment & Umpan Balik</h5>
+                            <p class="text-gray-400 text-xs">Evaluasi formatif otomatis dengan analisis kesalahan dan rekomendasi materi lanjutan</p>
+                        </div>
+                    </div>
+
+                    <!-- Blok 7 -->
+                    <div class="module-block rounded-lg p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">07</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium text-sm">Proyek Akhir Berbasis Kearifan Lokal</h5>
+                            <p class="text-gray-400 text-xs">Mahasiswa membuat konten digital (video/podcast/infografis) tentang kesenian Rejang dalam bahasa Arab</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Blueprint ini dirancang agar <strong>modular dan skalabel</strong>—setiap blok dapat dikembangkan secara independen namun tetap terintegrasi dalam satu ekosistem pembelajaran. AI berperan sebagai <em>orchestrator</em> yang mengatur aliran informasi antar blok berdasarkan kebutuhan dan performa mahasiswa secara <em>real-time</em>.
+            </p>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 6</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap desain instruksional Bab 6. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">1. Menurut Richard E. Mayer, prinsip multimedia learning yang menyatakan bahwa kata-kata dan gambar yang saling terkait harus ditempatkan berdekatan dalam layar disebut:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Prinsip Koherensi</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Prinsip Kontiguitas Spasial</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Prinsip Modalitas</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">2. Dalam blueprint modul digital, blok "Pre-assessment Adaptif" berfungsi untuk:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Memberikan nilai akhir kepada mahasiswa.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menyajikan materi inti multimodal.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mendeteksi level kemampuan awal mahasiswa dan menyesuaikan jalur belajar secara personal.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Dimensi integrasi budaya yang melibatkan penggunaan ornamen, warna, dan motif khas Rejang Lebong dalam antarmuka modul disebut:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Dimensi Visual</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Dimensi Naratif</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Dimensi Linguistik</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">4. Mengapa Prinsip Koherensi Mayer sangat penting dalam desain modul digital berbasis AI?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Agar modul terlihat lebih ramai dan menarik secara visual.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Untuk mengurangi beban kognitif eksternal dengan menghilangkan elemen yang tidak relevan dengan tujuan pembelajaran.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena AI tidak dapat memproses elemen visual yang kompleks.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">5. Dalam blueprint modul, blok "Proyek Akhir Berbasis Kearifan Lokal" bertujuan untuk:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menghafal kosakata bahasa Arab secara mekanis.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengerjakan soal pilihan ganda tentang tata bahasa Arab.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mahasiswa membuat konten digital (video/podcast/infografis) tentang kesenian Rejang dalam bahasa Arab sebagai bentuk aplikasi kompetensi.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 6.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="5.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 5
+            </a>
+            <a href="7.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 7
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap desain instruksional multimedia sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami prinsip dasar desain modul, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 6 untuk memahami prinsip Mayer dan blueprint modul dengan lebih baik.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

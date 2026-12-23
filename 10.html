@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 10: Revisi dan Penyempurnaan Prototipe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .version-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .version-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .version-card:hover::before {
+            left: 100%;
+        }
+        .version-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .version-badge {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .revision-timeline {
+            position: relative;
+            padding-left: 2.5rem;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 1.5rem;
+        }
+        .revision-timeline:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .revision-timeline::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+        }
+        .priority-high { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; }
+        .priority-medium { background: rgba(251, 146, 60, 0.15); border: 1px solid rgba(251, 146, 60, 0.3); color: #fdba74; }
+        .priority-low { background: rgba(134, 239, 172, 0.15); border: 1px solid rgba(134, 239, 172, 0.3); color: #86efac; }
+        .matrix-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .matrix-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .matrix-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+        .case-study {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .code-block {
+            background: #0f0f0f;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        .code-keyword { color: #D4AF37; }
+        .code-string { color: #6ee7b7; }
+        .code-comment { color: #6b7280; font-style: italic; }
+        .diff-added { background: rgba(16, 185, 129, 0.1); border-left: 3px solid #10b981; }
+        .diff-removed { background: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444; text-decoration: line-through; }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#studi-kasus" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Studi Kasus</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="11.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 11 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 10: <span class="gold-text">Revisi & Penyempurnaan</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Penyempurnaan Prototipe Berdasarkan Umpan Balik Validator dan Uji Coba Terbatas
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami filosofi siklus revisi iteratif dalam pengembangan bahan ajar berbasis AI.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis umpan balik validator dan uji coba untuk merumuskan prioritas revisi.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menerapkan konsep versioning dalam pengelolaan produk bahan ajar digital.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menyusun Matriks Revisi sebagai dokumen akuntabilitas proses penyempurnaan.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis studi kasus revisi modul "Tari Andun" secara komprehensif.</span></li>
+            </ul>
+        </section>
+
+        <!-- Materi 10.1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">10.1 Filosofi Revisi Iteratif</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Revisi dalam pengembangan bahan ajar bukan sekadar "perbaikan kosmetik", melainkan <strong>proses epistemologis</strong> yang mentransformasi produk dari "cukup baik" menjadi "layak secara akademik, teknologi, dan kultural". Menurut <em>Branch (2009)</em>, revisi iteratif adalah jantung dari model ADDIE—setiap siklus evaluasi menghasilkan masukan yang memperkaya produk berikutnya.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dalam konteks bahan ajar berbasis AI, revisi memiliki dimensi tambahan: <strong>revisi algoritma</strong>. Berbeda dengan bahan ajar cetak yang statis, bahan ajar AI dapat terus belajar dari data interaksi mahasiswa. Setiap revisi bukan hanya memperbaiki konten, tetapi juga <em>fine-tuning</em> model AI agar lebih responsif terhadap konteks budaya Rejang Lebong.
+            </p>
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Produk yang baik bukanlah produk yang sempurna sejak awal—ia adalah produk yang memiliki mekanisme untuk terus menjadi lebih baik melalui siklus umpan balik yang terstruktur."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi 10.2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">10.2 Siklus Revisi Berdasarkan Sumber Umpan Balik</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Umpan balik dalam penelitian ini berasal dari <strong>dua sumber utama</strong> yang memerlukan pendekatan revisi berbeda:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                <div class="version-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Umpan Balik Validator</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Masukan dari 4 kategori ahli (materi, media, budaya, bahasa) yang bersifat <strong>profesional-judgmental</strong>. Fokus pada akurasi, kedalaman, dan kelayakan.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Karakteristik Revisi:</p>
+                        <p class="text-gray-400 text-xs">Substantif, berbasis teori, memerlukan justifikasi akademik, sering kali menyangkut konten inti.</p>
+                    </div>
+                </div>
+
+                <div class="version-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Umpan Balik Pengguna</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        Masukan dari mahasiswa S2 PBA dalam uji coba terbatas yang bersifat <strong>experiential-practical</strong>. Fokus pada usability, engagement, dan relevansi.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Karakteristik Revisi:</p>
+                        <p class="text-gray-400 text-xs">Pragmatis, berbasis pengalaman nyata, menyangkut UX, kecepatan, dan daya tarik materi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 10.3 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">10.3 Versioning: Evolusi Produk dari v0.9 hingga v1.1</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Pengelolaan versi (<em>versioning</em>) adalah praktik penting dalam pengembangan produk digital. Setiap versi merepresentasikan <strong>milestone penyempurnaan</strong> yang terdokumentasi dengan jelas:
+            </p>
+
+            <div class="space-y-4 my-6">
+                <!-- Version 0.9 -->
+                <div class="version-card rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="version-badge px-3 py-1 rounded text-sm">v0.9</span>
+                            <h4 class="text-white font-medium">Prototipe Awal Pasca-Validasi Ahli</h4>
+                        </div>
+                        <span class="text-xs text-gray-500">Setelah Bab 9</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status AI</p>
+                            <p class="text-gray-300">Chatbot dasar, NLP belum di-fine-tune</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status Konten</p>
+                            <p class="text-gray-300">7 modul lengkap, 3 modul dalam pengembangan</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status Budaya</p>
+                            <p class="text-gray-300">Konten Rejang masih perlu pendalaman</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Version 1.0 -->
+                <div class="version-card rounded-xl p-6 border-luxury-gold/50">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="version-badge px-3 py-1 rounded text-sm">v1.0</span>
+                            <h4 class="text-white font-medium">Produk Siap Uji Coba Lapangan</h4>
+                        </div>
+                        <span class="text-xs text-emerald-400">✓ Target Versi</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status AI</p>
+                            <p class="text-gray-300">Chatbot di-fine-tune dengan dataset budaya Rejang</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status Konten</p>
+                            <p class="text-gray-300">10 modul lengkap, semua divalidasi ahli</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status Budaya</p>
+                            <p class="text-gray-300">Ko-creasi dengan budayawan selesai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Version 1.1 -->
+                <div class="version-card rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="version-badge px-3 py-1 rounded text-sm">v1.1</span>
+                            <h4 class="text-white font-medium">Produk Final Pasca-Uji Coba</h4>
+                        </div>
+                        <span class="text-xs text-gray-500">Setelah Bab 12</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status AI</p>
+                            <p class="text-gray-300">Algoritma adaptif berdasarkan data mahasiswa</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status Konten</p>
+                            <p class="text-gray-300">Revisi berdasarkan umpan balik pengguna</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-3">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-1">Status Budaya</p>
+                            <p class="text-gray-300">Konten diperkaya dengan testimoni budayawan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 10.4 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">10.4 Matriks Prioritas Revisi</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Tidak semua masukan validator memiliki bobot yang sama. Pengembang harus menyusun <strong>matriks prioritas</strong> berdasarkan tiga kriteria: (1) dampak terhadap kualitas pembelajaran, (2) urgensi waktu, dan (3) kompleksitas eksekusi. Berikut contoh matriks revisi dari penelitian ini:
+            </p>
+
+            <div class="glass-card rounded-lg overflow-hidden my-6">
+                <div class="overflow-x-auto">
+                    <table class="matrix-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">No</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Masukan Validator</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Sumber</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Prioritas</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr>
+                                <td class="p-4">1</td>
+                                <td class="p-4">Filosofi Tari Andun terlalu dangkal</td>
+                                <td class="p-4 text-gray-400">Ahli Budaya</td>
+                                <td class="p-4"><span class="priority-high px-2 py-1 rounded text-xs">TINGGI</span></td>
+                                <td class="p-4 text-gray-400">Wawancara ulang budayawan + revisi narasi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4">2</td>
+                                <td class="p-4">Chatbot lambat merespons (>5 detik)</td>
+                                <td class="p-4 text-gray-400">Ahli Media</td>
+                                <td class="p-4"><span class="priority-high px-2 py-1 rounded text-xs">TINGGI</span></td>
+                                <td class="p-4 text-gray-400">Optimasi query NLP + caching respons</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4">3</td>
+                                <td class="p-4">Harakat pada kosakata Kulintang kurang konsisten</td>
+                                <td class="p-4 text-gray-400">Ahli Bahasa</td>
+                                <td class="p-4"><span class="priority-medium px-2 py-1 rounded text-xs">SEDANG</span></td>
+                                <td class="p-4 text-gray-400">Review seluruh teks Arab + standarisasi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4">4</td>
+                                <td class="p-4">Tombol navigasi kurang intuitif</td>
+                                <td class="p-4 text-gray-400">Mahasiswa</td>
+                                <td class="p-4"><span class="priority-medium px-2 py-1 rounded text-xs">SEDANG</span></td>
+                                <td class="p-4 text-gray-400">Redesign UI berdasarkan prinsip UX</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4">5</td>
+                                <td class="p-4">Warna latar terlalu gelap untuk membaca lama</td>
+                                <td class="p-4 text-gray-400">Mahasiswa</td>
+                                <td class="p-4"><span class="priority-low px-2 py-1 rounded text-xs">RENDAH</span></td>
+                                <td class="p-4 text-gray-400">Tambah opsi "mode terang"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 10.5 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">10.5 Penanganan Umpan Balik Kontradiktif</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Salah satu tantangan terbesar dalam validasi multidimensi adalah <strong>umpan balik kontradiktif</strong>—ketika dua ahli memberikan rekomendasi yang berlawanan. Misalnya, ahli media menyarankan konten yang lebih ringkas, sementara ahli budaya menginginkan elaborasi mendalam.
+            </p>
+
+            <div class="glass-card p-6 rounded-lg my-6">
+                <h4 class="text-luxury-gold font-medium mb-4">Strategi Resolusi Kontradiksi:</h4>
+                <div class="space-y-3">
+                    <div class="revision-timeline">
+                        <h5 class="text-white font-medium mb-1">1. FGD Triangulasi</h5>
+                        <p class="text-gray-400 text-sm">Mengumpulkan kedua ahli dalam forum diskusi terfokus untuk mencari titik temu berbasis bukti empiris.</p>
+                    </div>
+                    <div class="revision-timeline">
+                        <h5 class="text-white font-medium mb-1">2. Prinsip "Layered Content"</h5>
+                        <p class="text-gray-400 text-sm">Menyediakan konten berlapis: ringkasan untuk pembaca cepat, elaborasi untuk pembaca mendalam (toggle button).</p>
+                    </div>
+                    <div class="revision-timeline">
+                        <h5 class="text-white font-medium mb-1">3. Uji Empiris pada Pengguna</h5>
+                        <p class="text-gray-400 text-sm">Membiarkan data uji coba lapangan yang memutuskan—opsi mana yang lebih efektif secara pedagogis.</p>
+                    </div>
+                    <div class="revision-timeline">
+                        <h5 class="text-white font-medium mb-1">4. Keputusan Berbasis Tujuan Pembelajaran</h5>
+                        <p class="text-gray-400 text-sm">Mengembalikan pada Capaian Pembelajaran (CP) sebagai "hakim tertinggi"—mana yang lebih mendukung CP?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Studi Kasus Section -->
+        <section id="studi-kasus" class="space-y-4 pt-8">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">10.6 Studi Kasus: Revisi Modul "Tari Andun dalam Bahasa Arab"</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Sebagai ilustrasi konkret, berikut adalah <strong>studi kasus lengkap</strong> proses revisi modul "Tari Andun dalam Bahasa Arab" dari v0.9 ke v1.0:
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10">
+                <button class="tab-button active px-4 py-2 text-white font-medium" onclick="openTab(event, 'tab-masalah')">Identifikasi Masalah</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-revisi')">Proses Revisi</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-hasil')">Hasil & Dampak</button>
+            </div>
+
+            <!-- Tab Content: Identifikasi Masalah -->
+            <div id="tab-masalah" class="tab-content active">
+                <div class="case-study rounded-xl p-6 my-6">
+                    <h4 class="text-emerald-400 font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Masalah yang Teridentifikasi pada v0.9
+                    </h4>
+                    
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-red-400 font-bold min-w-[100px]">Ahli Budaya:</span>
+                            <div>
+                                <p class="text-white font-medium">"Deskripsi Tari Andun terlalu teknis—hanya menjelaskan gerakan tanpa makna filosofis."</p>
+                                <p class="text-gray-400 text-xs mt-1">Skor: 2.4/4 (Kurang Valid)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-red-400 font-bold min-w-[100px]">Ahli Media:</span>
+                            <div>
+                                <p class="text-white font-medium">"Chatbot membutuhkan 6.2 detik untuk merespons pertanyaan tentang Tari Andun—terlalu lama."</p>
+                                <p class="text-gray-400 text-xs mt-1">Skor: 2.8/4 (Kurang Valid)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-red-400 font-bold min-w-[100px]">Ahli Bahasa:</span>
+                            <div>
+                                <p class="text-white font-medium">"Kosakata 'tarian' diterjemahkan sebagai 'raqsah' padahal dalam konteks ritual seharusnya 'fan raqsi taqlidi'."</p>
+                                <p class="text-gray-400 text-xs mt-1">Skor: 3.1/4 (Cukup Valid)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-red-400 font-bold min-w-[100px]">Mahasiswa:</span>
+                            <div>
+                                <p class="text-white font-medium">"Saya bingung harus mulai dari mana—navigasi modul tidak jelas."</p>
+                                <p class="text-gray-400 text-xs mt-1">7 dari 15 mahasiswa mengeluhkan UX</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Proses Revisi -->
+            <div id="tab-revisi" class="tab-content">
+                <div class="case-study rounded-xl p-6 my-6">
+                    <h4 class="text-emerald-400 font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Tindakan Revisi yang Dilakukan
+                    </h4>
+                    
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold min-w-[100px]">Revisi 1:</span>
+                            <div>
+                                <p class="text-white font-medium">Wawancara mendalam dengan 3 budayawan Rejang Lebong</p>
+                                <p class="text-gray-400 text-xs mt-1">Durasi: 6 jam | Output: Narasi filosofis 1500 kata tentang Tari Andun</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold min-w-[100px]">Revisi 2:</span>
+                            <div>
+                                <p class="text-white font-medium">Optimasi algoritma NLP chatbot</p>
+                                <p class="text-gray-400 text-xs mt-1">Implementasi caching + pre-loading dataset | Response time: 6.2s → 1.8s</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold min-w-[100px]">Revisi 3:</span>
+                            <div>
+                                <p class="text-white font-medium">Koreksi terminologi bahasa Arab oleh ahli linguistik</p>
+                                <p class="text-gray-400 text-xs mt-1">47 istilah direvisi + penambahan glosarium bilingual</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-emerald-400 font-bold min-w-[100px]">Revisi 4:</span>
+                            <div>
+                                <p class="text-white font-medium">Redesign antarmuka berdasarkan prinsip UX</p>
+                                <p class="text-gray-400 text-xs mt-1">Penambahan breadcrumb navigation + progress indicator + tooltip</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Kode Revisi -->
+                <div class="glass-card p-6 rounded-lg my-6">
+                    <h4 class="text-luxury-gold font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        Contoh Kode: Optimasi Chatbot (Sebelum vs Sesudah)
+                    </h4>
+                    <div class="code-block rounded-lg p-4 overflow-x-auto text-xs">
+                        <pre class="text-gray-300"><span class="code-comment">// SEBELUM REVISI (v0.9) - Lambat</span>
+<span class="code-keyword">function</span> getResponse(userInput) {
+    <span class="code-keyword">const</span> dataset = loadFullDatabase(<span class="code-string">'rejang_arts'</span>); <span class="code-comment">// 500MB</span>
+    <span class="code-keyword">const</span> analysis = nlp.analyze(userInput);
+    <span class="code-keyword">const</span> response = searchDataset(dataset, analysis); <span class="code-comment">// 6.2 detik</span>
+    <span class="code-keyword">return</span> response;
+}
+
+<span class="code-comment">// SESUDAH REVISI (v1.0) - Cepat</span>
+<span class="code-keyword">function</span> getResponse(userInput) {
+    <span class="code-keyword">const</span> cacheKey = generateCacheKey(userInput);
+    <span class="code-keyword">if</span> (cache.has(cacheKey)) {
+        <span class="code-keyword">return</span> cache.get(cacheKey); <span class="code-comment">// Instant jika ada di cache</span>
+    }
+    <span class="code-keyword">const</span> dataset = loadIndexedDataset(<span class="code-string">'rejang_arts'</span>); <span class="code-comment">// Indexed, 50MB</span>
+    <span class="code-keyword">const</span> analysis = nlp.analyze(userInput);
+    <span class="code-keyword">const</span> response = searchIndexed(dataset, analysis); <span class="code-comment">// 1.8 detik</span>
+    cache.set(cacheKey, response);
+    <span class="code-keyword">return</span> response;
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Hasil & Dampak -->
+            <div id="tab-hasil" class="tab-content">
+                <div class="case-study rounded-xl p-6 my-6">
+                    <h4 class="text-emerald-400 font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Hasil Revisi: Perbandingan v0.9 vs v1.0
+                    </h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-luxury-900/50 rounded p-4">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-2">Sebelum Revisi (v0.9)</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-center gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    <span>Skor Ahli Budaya: 2.4/4</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    <span>Response time: 6.2 detik</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    <span>47 istilah tidak akurat</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-red-400">✗</span>
+                                    <span>47% mahasiswa bingung navigasi</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded p-4">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider mb-2">Sesudah Revisi (v1.0)</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-center gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    <span>Skor Ahli Budaya: 3.8/4</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    <span>Response time: 1.8 detik</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    <span>0 istilah tidak akurat</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="text-emerald-400">✓</span>
+                                    <span>93% mahasiswa puas dengan UX</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-emerald-500/20">
+                        <p class="text-emerald-200 italic font-serif text-lg text-center">
+                            "Peningkatan rata-rata skor validasi: <strong class="text-emerald-400">+38%</strong> | Peningkatan engagement mahasiswa: <strong class="text-emerald-400">+62%</strong>"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 10</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap revisi dan penyempurnaan prototipe Bab 10. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">1. Dalam pengembangan bahan ajar berbasis AI, mengapa revisi memiliki dimensi tambahan dibandingkan bahan ajar konvensional?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena AI lebih mahal sehingga perlu lebih sering direvisi.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena validator AI lebih banyak daripada validator bahan ajar cetak.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena selain konten, algoritma AI juga perlu di-fine-tune berdasarkan data interaksi mahasiswa agar lebih responsif terhadap konteks budaya.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena bahan ajar AI tidak pernah bisa selesai.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena revisi bahan ajar AI hanya bersifat teknis, tidak substantif.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">2. Seorang ahli media merekomendasikan penghapusan 30% konten narasi budaya agar modul lebih ringkas. Seorang ahli budaya menolak keras karena narasi tersebut mengandung filosofi penting. Strategi resolusi PALING tepat adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengikuti saran ahli media karena UX lebih penting.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menerapkan prinsip "Layered Content"—menyediakan ringkasan untuk pembaca cepat dan elaborasi mendalam melalui toggle button, sehingga kedua kebutuhan terpenuhi.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengikuti saran ahli budaya karena budaya lebih sakral.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengabaikan keduanya dan membuat konten versi ketiga sendiri.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Meminta dosen pembimbing memutuskan secara sepihak.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Produk berada pada versi v0.9. Apa implikasi dari status versi ini terhadap kesiapan produk untuk uji coba lapangan?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Produk BELUM siap uji coba lapangan—masih memerlukan revisi substantif berdasarkan masukan validator untuk mencapai v1.0 yang menjadi syarat kelayakan uji coba.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Produk sudah final dan siap dipublikasikan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Produk sudah diujicobakan dan sedang dalam tahap revisi akhir.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Versi v0.9 adalah versi beta yang boleh langsung digunakan massal.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Status versi tidak relevan dengan kesiapan produk.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <p class="text-white font-medium mb-4">4. Dalam Matriks Prioritas Revisi, mengapa masukan "Chatbot lambat merespons (>5 detik)" dikategorikan sebagai prioritas TINGGI, padahal hanya masalah teknis?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena ahli media yang memberi masukan adalah profesor senior.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena masalah teknis selalu lebih penting daripada masalah konten.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena revisi teknis lebih murah daripada revisi konten.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena kecepatan respons chatbot berdampak langsung pada pengalaman belajar mahasiswa—kelambatan >5 detik dapat merusak engagement dan membuat mahasiswa frustrasi, sehingga menghambat pencapaian tujuan pembelajaran.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena tidak ada alasan khusus, hanya kebetulan.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">5. Berdasarkan studi kasus revisi modul "Tari Andun", apa dampak paling signifikan dari optimasi algoritma chatbot dari 6.2 detik menjadi 1.8 detik?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menghemat biaya server sebesar 40%.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Membuat chatbot terlihat lebih canggih di mata validator.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Meningkatkan engagement mahasiswa secara signifikan karena pengalaman interaksi yang mulus—mahasiswa tidak frustrasi menunggu respons, sehingga lebih aktif mengeksplorasi materi budaya.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Tidak ada dampak signifikan karena mahasiswa tidak memperhatikan kecepatan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Hanya berdampak pada ahli media yang menilai, bukan pada mahasiswa.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 10.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="9.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 9
+            </a>
+            <a href="11.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 11
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        // Tab functionality
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+                button.classList.add('text-gray-400');
+                button.classList.remove('text-white');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            evt.currentTarget.classList.remove('text-gray-400');
+            evt.currentTarget.classList.add('text-white');
+        }
+
+        // Quiz functionality
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap siklus revisi dan versioning sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep dasar revisi, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 10 untuk memahami siklus revisi iteratif.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

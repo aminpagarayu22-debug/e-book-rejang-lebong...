@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 4: Model Pengembangan - Pengembangan Bahan Ajar Berbasis AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .flow-step {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .flow-step:hover {
+            border-color: #D4AF37;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -10px rgba(212, 175, 55, 0.3);
+        }
+        .flow-step-number {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+        }
+        .flow-connector {
+            position: relative;
+        }
+        .flow-connector::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -12px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid #D4AF37;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            transform: translateY(-50%);
+        }
+        .flow-connector-v::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-top: 10px solid #D4AF37;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            transform: translateX(-50%);
+        }
+        .comparison-table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .comparison-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .comparison-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="5.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 5 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 4: <span class="gold-text">Model Pengembangan</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Model Pengembangan Bahan Ajar Berbasis AI: Modifikasi ADDIE dan 4D untuk Konteks Budaya Rejang Lebong
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Memahami tahapan model pengembangan ADDIE dan 4D secara komprehensif.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Menganalisis keunggulan dan keterbatasan masing-masing model dalam konteks pengembangan bahan ajar digital.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Merumuskan modifikasi model hybrid yang mengintegrasikan AI dan konteks budaya Rejang Lebong.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Menerapkan model yang dimodifikasi dalam kerangka pengembangan bahan ajar di IAIN Curup.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Materi Inti 1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">4.1 Model Pengembangan ADDIE</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Model ADDIE merupakan kerangka kerja instruksional yang dikembangkan oleh <em>Florida State University</em> pada tahun 1970-an untuk keperluan pelatihan militer AS, dan kini menjadi salah satu model paling populer dalam pengembangan bahan ajar. ADDIE merupakan akronim dari lima tahapan sistematis: <strong>Analysis, Design, Development, Implementation, dan Evaluation</strong>.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Menurut <em>Branch (2009)</em>, model ADDIE bersifat <em>generic</em> dan fleksibel, sehingga dapat diadaptasi untuk berbagai konteks pengembangan, termasuk bahan ajar berbasis teknologi. Keunggulan utama ADDIE terletak pada sifatnya yang <em>iteratif</em>—setiap tahapan dapat ditinjau ulang berdasarkan umpan balik dari tahapan berikutnya.
+            </p>
+
+            <!-- Diagram Alur ADDIE -->
+            <div class="glass-card p-6 rounded-lg my-6">
+                <h4 class="text-luxury-gold font-medium mb-6 text-center text-lg">Diagram Alur Model ADDIE</h4>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                    <div class="flow-step flow-connector rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">A</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Analysis</h5>
+                        <p class="text-gray-400 text-xs">Analisis kebutuhan, karakteristik siswa, dan tujuan pembelajaran</p>
+                    </div>
+                    <div class="flow-step flow-connector rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">D</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Design</h5>
+                        <p class="text-gray-400 text-xs">Perancangan struktur, materi, dan strategi pembelajaran</p>
+                    </div>
+                    <div class="flow-step flow-connector rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">D</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Development</h5>
+                        <p class="text-gray-400 text-xs">Produksi bahan ajar, validasi ahli, dan revisi</p>
+                    </div>
+                    <div class="flow-step flow-connector rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">I</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Implementation</h5>
+                        <p class="text-gray-400 text-xs">Uji coba lapangan dan implementasi di kelas</p>
+                    </div>
+                    <div class="flow-step rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">E</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Evaluation</h5>
+                        <p class="text-gray-400 text-xs">Evaluasi formatif dan sumatif untuk perbaikan berkelanjutan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Inti 2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">4.2 Model Pengembangan 4D (Four-D)</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Model 4D dikembangkan oleh <em>Thiagarajan, Semmel, dan Semmel (1974)</em> sebagai alternatif model pengembangan yang lebih ringkas namun tetap sistematis. Model ini terdiri dari empat tahapan utama: <strong>Define, Design, Develop, dan Disseminate</strong>. Model 4D sangat populer di Indonesia karena kesederhanaannya dan fokusnya pada produk akhir yang siap disebarkan.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Menurut <em>Prastowo (2014)</em>, model 4D cocok untuk pengembangan bahan ajar di lingkungan pendidikan formal karena memiliki tahapan yang jelas dan terukur. Namun, model ini kurang menekankan pada evaluasi berkelanjutan dibandingkan ADDIE, sehingga perlu dimodifikasi untuk konteks bahan ajar berbasis AI yang memerlukan iterasi cepat.
+            </p>
+
+            <!-- Diagram Alur 4D -->
+            <div class="glass-card p-6 rounded-lg my-6">
+                <h4 class="text-luxury-gold font-medium mb-6 text-center text-lg">Diagram Alur Model 4D</h4>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <div class="flow-step flow-connector rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">1</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Define</h5>
+                        <p class="text-gray-400 text-xs">Pendefinisian kebutuhan, analisis awal-akhir, dan analisis siswa</p>
+                    </div>
+                    <div class="flow-step flow-connector rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">2</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Design</h5>
+                        <p class="text-gray-400 text-xs">Perancangan prototipe, pemilihan media, dan penyusunan tes</p>
+                    </div>
+                    <div class="flow-step flow-connector rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">3</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Develop</h5>
+                        <p class="text-gray-400 text-xs">Validasi ahli, revisi, dan uji coba terbatas</p>
+                    </div>
+                    <div class="flow-step rounded-lg p-4 text-center">
+                        <div class="flow-step-number w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center text-lg">4</div>
+                        <h5 class="text-white font-medium text-sm mb-1">Disseminate</h5>
+                        <p class="text-gray-400 text-xs">Penyebaran produk ke pengguna akhir dan institusi terkait</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Perbandingan -->
+            <div class="glass-card p-6 rounded-lg my-6 overflow-x-auto">
+                <h4 class="text-luxury-gold font-medium mb-4 text-lg">Perbandingan Model ADDIE dan 4D</h4>
+                <table class="comparison-table w-full text-sm">
+                    <thead>
+                        <tr>
+                            <th class="text-left p-3 text-luxury-goldLight font-medium">Aspek</th>
+                            <th class="text-left p-3 text-luxury-goldLight font-medium">ADDIE</th>
+                            <th class="text-left p-3 text-luxury-goldLight font-medium">4D</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300">
+                        <tr>
+                            <td class="p-3 font-medium text-white">Jumlah Tahapan</td>
+                            <td class="p-3">5 tahapan</td>
+                            <td class="p-3">4 tahapan</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-white">Fokus Evaluasi</td>
+                            <td class="p-3">Formatif & sumatif di setiap tahap</td>
+                            <td class="p-3">Evaluasi terpusat di tahap Develop</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-white">Sifat Iterasi</td>
+                            <td class="p-3">Sangat iteratif (looping)</td>
+                            <td class="p-3">Linear dengan revisi terbatas</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-white">Kecocokan untuk AI</td>
+                            <td class="p-3">Sangat cocok (memerlukan iterasi cepat)</td>
+                            <td class="p-3">Cocok dengan modifikasi</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-white">Kompleksitas</td>
+                            <td class="p-3">Tinggi</td>
+                            <td class="p-3">Sedang</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Materi Inti 3 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">4.3 Modifikasi Model Hybrid: ADDIE-4D-AI untuk Konteks Rejang Lebong</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Berdasarkan analisis terhadap kedua model, penelitian ini mengusulkan <strong>modifikasi model hybrid ADDIE-4D-AI</strong> yang mengintegrasikan keunggulan ADDIE (evaluasi berkelanjutan) dengan efisiensi 4D (fokus pada produk akhir), serta menambahkan dimensi khusus untuk konteks AI dan budaya Rejang Lebong. Modifikasi ini menghasilkan <strong>6 tahapan utama</strong>:
+            </p>
+
+            <!-- Diagram Model Hybrid -->
+            <div class="glass-card p-6 rounded-lg my-6">
+                <h4 class="text-luxury-gold font-medium mb-6 text-center text-lg">Model Hybrid ADDIE-4D-AI yang Dimodifikasi</h4>
+                <div class="space-y-3">
+                    <div class="flow-step flow-connector-v rounded-lg p-4 flex items-center gap-4">
+                        <div class="flow-step-number w-12 h-12 rounded-full flex items-center justify-center text-lg flex-shrink-0">1</div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Define & Analyze (Penggabungan)</h5>
+                            <p class="text-gray-400 text-sm">Analisis kebutuhan mahasiswa S2 PBA, pemetaan kesenjangan, dan identifikasi elemen budaya Rejang Lebong (Tari Andun, Kulintang, Seblang) yang akan diintegrasikan.</p>
+                        </div>
+                    </div>
+                    <div class="flow-step flow-connector-v rounded-lg p-4 flex items-center gap-4">
+                        <div class="flow-step-number w-12 h-12 rounded-full flex items-center justify-center text-lg flex-shrink-0">2</div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Design with Cultural Context</h5>
+                            <p class="text-gray-400 text-sm">Perancangan arsitektur bahan ajar dengan mempertimbangkan konteks budaya lokal, pemilihan teknologi AI (NLP, chatbot), dan penyusunan blueprint materi.</p>
+                        </div>
+                    </div>
+                    <div class="flow-step flow-connector-v rounded-lg p-4 flex items-center gap-4">
+                        <div class="flow-step-number w-12 h-12 rounded-full flex items-center justify-center text-lg flex-shrink-0">3</div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">AI-Powered Development</h5>
+                            <p class="text-gray-400 text-sm">Pengembangan prototipe dengan integrasi AI: pembuatan konten adaptif, chatbot bahasa Arab berbasis budaya lokal, dan sistem umpan balik otomatis.</p>
+                        </div>
+                    </div>
+                    <div class="flow-step flow-connector-v rounded-lg p-4 flex items-center gap-4">
+                        <div class="flow-step-number w-12 h-12 rounded-full flex items-center justify-center text-lg flex-shrink-0">4</div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Multi-Stage Validation</h5>
+                            <p class="text-gray-400 text-sm">Validasi berjenjang: ahli materi bahasa Arab, ahli teknologi AI, budayawan Rejang Lebong, dan uji coba terbatas dengan mahasiswa.</p>
+                        </div>
+                    </div>
+                    <div class="flow-step flow-connector-v rounded-lg p-4 flex items-center gap-4">
+                        <div class="flow-step-number w-12 h-12 rounded-full flex items-center justify-center text-lg flex-shrink-0">5</div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Iterative Implementation</h5>
+                            <p class="text-gray-400 text-sm">Implementasi di kelas dengan siklus iteratif—setiap minggu dilakukan evaluasi formatif dan penyesuaian algoritma AI berdasarkan data pembelajaran.</p>
+                        </div>
+                    </div>
+                    <div class="flow-step rounded-lg p-4 flex items-center gap-4">
+                        <div class="flow-step-number w-12 h-12 rounded-full flex items-center justify-center text-lg flex-shrink-0">6</div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Disseminate & Sustain</h5>
+                            <p class="text-gray-400 text-sm">Penyebaran produk ke Program Pascasarjana IAIN Curup dan lembaga mitra, serta strategi keberlanjutan untuk pemeliharaan dan pembaruan konten berbasis AI.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Model pengembangan yang baik bukanlah model yang paling kompleks, melainkan model yang paling adaptif terhadap konteks penggunaannya. Dalam konteks IAIN Curup, integrasi AI dan budaya lokal menuntut fleksibilitas yang melampaui batas-batas model konvensional."
+                </p>
+                <p class="text-gray-500 text-sm mt-3 text-right">— Paradigma Pengembangan Bahan Ajar Kontekstual</p>
+            </div>
+
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Model hybrid ini memiliki tiga keunggulan utama dibandingkan model konvensional: <strong>(1) iterasi cepat</strong> yang memungkinkan penyesuaian algoritma AI secara real-time; <strong>(2) validasi multidimensi</strong> yang memastikan akurasi linguistik, kecanggihan teknologi, dan keaslian budaya; serta <strong>(3) keberlanjutan</strong> melalui mekanisme pembaruan konten otomatis berbasis data pembelajaran.
+            </p>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 4</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap model pengembangan Bab 4. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">1. Urutan tahapan yang benar dalam model pengembangan ADDIE adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Design, Analysis, Development, Implementation, Evaluation</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Analysis, Design, Development, Implementation, Evaluation</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Analysis, Development, Design, Evaluation, Implementation</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">2. Model pengembangan 4D dikembangkan oleh:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Branch (2009)</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Richards (2001)</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Thiagarajan, Semmel, dan Semmel (1974)</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Mengapa model ADDIE lebih cocok untuk pengembangan bahan ajar berbasis AI dibandingkan model konvensional lainnya?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena bersifat iteratif dan memiliki evaluasi formatif di setiap tahapan, memungkinkan penyesuaian algoritma AI secara cepat.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena hanya memiliki 4 tahapan sehingga lebih sederhana dan cepat diselesaikan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena tidak memerlukan validasi ahli dalam proses pengembangannya.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">4. Dalam model hybrid ADDIE-4D-AI yang dimodifikasi, tahapan "Multi-Stage Validation" melibatkan:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Hanya dosen pengampu mata kuliah bahasa Arab.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Ahli materi bahasa Arab, ahli teknologi AI, budayawan Rejang Lebong, dan mahasiswa.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Hanya programmer yang mengembangkan sistem AI.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">5. Manakah di bawah ini yang BUKAN merupakan keunggulan model hybrid ADDIE-4D-AI?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Iterasi cepat untuk penyesuaian algoritma AI secara real-time.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Validasi multidimensi yang memastikan akurasi linguistik, teknologi, dan budaya.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menghilangkan kebutuhan akan evaluasi formatif karena AI sudah otomatis.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 4.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="3.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 3
+            </a>
+            <a href="5.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 5
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap model pengembangan bahan ajar sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep model pengembangan, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 4 untuk memahami model ADDIE, 4D, dan modifikasi hybrid dengan lebih baik.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

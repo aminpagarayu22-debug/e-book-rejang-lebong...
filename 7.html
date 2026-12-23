@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 7: Pengembangan Prototipe - Pengembangan Bahan Ajar Berbasis AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tech-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.06) 0%, rgba(212, 175, 55, 0.01) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
+            transition: left 0.6s ease;
+        }
+        .tech-card:hover::before {
+            left: 100%;
+        }
+        .tech-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .tech-icon {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+        }
+        .prototype-wireframe {
+            background: 
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 15px 15px;
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+        .wireframe-block {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+        .wireframe-block:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: #D4AF37;
+        }
+        .digitalization-step {
+            position: relative;
+            padding-left: 2.5rem;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 1.5rem;
+        }
+        .digitalization-step:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .digitalization-step::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+        }
+        .code-block {
+            background: #0f0f0f;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        .code-keyword { color: #D4AF37; }
+        .code-string { color: #6ee7b7; }
+        .code-comment { color: #6b7280; font-style: italic; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#prototipe" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Prototipe</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="8.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">UTS →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 7: <span class="gold-text">Pengembangan Prototipe</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Digitalisasi Kesenian Rejang Lebong dalam Materi Ajar Berbasis AI
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Memahami konsep <em>digital heritage</em> dan relevansinya dalam pelestarian kesenian tradisional.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Menguasai tahapan teknis pengembangan prototipe bahan ajar digital berbasis AI.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Mengidentifikasi teknologi AI yang digunakan dalam digitalisasi kesenian (NLP, chatbot, multimedia).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-luxury-gold mt-1">✦</span>
+                    <span>Menganalisis mockup prototipe modul "Tari Andun" sebagai studi kasus implementasi.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Materi Inti 1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">7.1 Konsep Digital Heritage dan Digitalisasi Kesenian</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                <em>Digital heritage</em> (warisan digital) merujuk pada proses pengumpulan, preservasi, dan diseminasi warisan budaya melalui medium digital. Menurut <em>UNESCO (2003)</em>, digital heritage mencakup sumber daya budaya yang diproduksi dalam format digital maupun yang telah dikonversi dari bentuk analog. Dalam konteks kesenian Rejang Lebong, digitalisasi bukan sekadar dokumentasi—melainkan <strong>revitalisasi</strong> yang memungkinkan tradisi untuk "hidup" di era baru.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Cameron dan Robinson (<em>dalam Parry, 2007</em>) mengidentifikasi tiga tingkatan digitalisasi budaya:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                <div class="tech-card rounded-lg p-5 text-center">
+                    <div class="tech-icon w-12 h-12 rounded-full mx-auto mb-3 flex items-center justify-center">
+                        <span class="font-bold text-lg">1</span>
+                    </div>
+                    <h5 class="text-white font-medium mb-2">Digitization</h5>
+                    <p class="text-gray-400 text-xs">Konversi fisik ke digital: foto, video, audio rekaman pertunjukan Tari Andun.</p>
+                </div>
+                <div class="tech-card rounded-lg p-5 text-center">
+                    <div class="tech-icon w-12 h-12 rounded-full mx-auto mb-3 flex items-center justify-center">
+                        <span class="font-bold text-lg">2</span>
+                    </div>
+                    <h5 class="text-white font-medium mb-2">Digital Preservation</h5>
+                    <p class="text-gray-400 text-xs">Pengarsipan dan metadata: katalogisasi elemen kesenian untuk akses jangka panjang.</p>
+                </div>
+                <div class="tech-card rounded-lg p-5 text-center">
+                    <div class="tech-icon w-12 h-12 rounded-full mx-auto mb-3 flex items-center justify-center">
+                        <span class="font-bold text-lg">3</span>
+                    </div>
+                    <h5 class="text-white font-medium mb-2">Digital Transformation</h5>
+                    <p class="text-gray-400 text-xs">Transformasi kreatif: integrasi AI untuk menciptakan pengalaman pembelajaran baru.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Digitalisasi kesenian tradisional bukan tentang mengawetkannya dalam museum virtual, melainkan memberinya napas baru agar tetap relevan bagi generasi yang tumbuh bersama algoritma dan antarmuka digital."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi Inti 2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">7.2 Tahapan Pengembangan Prototipe Bahan Ajar</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Pengembangan prototipe bahan ajar berbasis AI memerlukan pendekatan sistematis yang menggabungkan prinsip desain instruksional, rekayasa perangkat lunak, dan sensitivitas budaya. Berikut adalah <strong>6 tahapan utama</strong> dalam pengembangan prototipe:
+            </p>
+
+            <div class="glass-card p-6 rounded-lg my-6">
+                <div class="space-y-1">
+                    <div class="digitalization-step">
+                        <h5 class="text-white font-medium mb-1">Tahap 1: Pengumpulan Aset Budaya</h5>
+                        <p class="text-gray-400 text-sm">Mengumpulkan foto, video, audio, dan narasi dari budayawan Rejang Lebong. Melakukan wawancara mendalam untuk mendapatkan konteks filosofis yang autentik.</p>
+                    </div>
+                    <div class="digitalization-step">
+                        <h5 class="text-white font-medium mb-1">Tahap 2: Transliterasi dan Terjemahan</h5>
+                        <p class="text-gray-400 text-sm">Mengonversi narasi lisan menjadi teks tertulis, kemudian menerjemahkannya ke dalam bahasa Arab dengan bantuan ahli linguistik dan AI (menggunakan NLP).</p>
+                    </div>
+                    <div class="digitalization-step">
+                        <h5 class="text-white font-medium mb-1">Tahap 3: Desain Antarmuka (UI/UX)</h5>
+                        <p class="text-gray-400 text-sm">Merancang wireframe dan mockup antarmuka modul dengan mempertimbangkan prinsip Mayer dan identitas visual Rejang (motif, warna, ornamen).</p>
+                    </div>
+                    <div class="digitalization-step">
+                        <h5 class="text-white font-medium mb-1">Tahap 4: Pengembangan Konten Multimodal</h5>
+                        <p class="text-gray-400 text-sm">Membuat konten interaktif: video animasi, audio narasi, infografis, dan kuis adaptif yang mengintegrasikan kesenian lokal.</p>
+                    </div>
+                    <div class="digitalization-step">
+                        <h5 class="text-white font-medium mb-1">Tahap 5: Integrasi AI dan Chatbot</h5>
+                        <p class="text-gray-400 text-sm">Melatih chatbot AI dengan dataset budaya lokal untuk simulasi percakapan, koreksi pelafalan, dan umpan balik adaptif.</p>
+                    </div>
+                    <div class="digitalization-step">
+                        <h5 class="text-white font-medium mb-1">Tahap 6: Uji Alpha Internal</h5>
+                        <p class="text-gray-400 text-sm">Melakukan uji coba internal dengan tim pengembang dan dosen pembimbing untuk identifikasi bug, kesalahan konten, dan masalah UX.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Inti 3 -->
+        <section id="prototipe" class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">7.3 Arsitektur Teknis Prototipe</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Prototipe bahan ajar ini dibangun di atas arsitektur teknis yang memadukan teknologi AI mutakhir dengan prinsip pedagogis yang solid. Berikut adalah <strong>stack teknologi</strong> yang digunakan:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="tech-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="tech-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Natural Language Processing (NLP)</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Menggunakan model NLP untuk analisis teks Arab, koreksi tata bahasa, dan generasi konten adaptif. Teknologi ini memungkinkan chatbot memahami konteks budaya lokal.</p>
+                </div>
+
+                <div class="tech-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="tech-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Conversational AI (Chatbot)</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Chatbot berbasis LLM (Large Language Model) yang dilatih dengan dataset budaya Rejang Lebong untuk simulasi percakapan autentik.</p>
+                </div>
+
+                <div class="tech-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="tech-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Multimedia Interaktif</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Integrasi video, audio, animasi, dan infografis menggunakan HTML5, CSS3, dan JavaScript untuk pengalaman belajar yang imersif.</p>
+                </div>
+
+                <div class="tech-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="tech-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Adaptive Learning Engine</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Algoritma machine learning yang menganalisis performa mahasiswa dan menyesuaikan tingkat kesulitan serta jalur pembelajaran secara real-time.</p>
+                </div>
+
+                <div class="tech-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="tech-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Database Budaya Lokal</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Basis data terstruktur yang menyimpan metadata kesenian Rejang Lebong: deskripsi, sejarah, nilai filosofis, dan kosakata Arab terkait.</p>
+                </div>
+
+                <div class="tech-card rounded-lg p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="tech-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Analytics Dashboard</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Dashboard untuk dosen memantau progres mahasiswa, mengidentifikasi kesulitan umum, dan mengevaluasi efektivitas materi.</p>
+                </div>
+            </div>
+
+            <!-- Contoh Kode Pseudocode -->
+            <div class="glass-card p-6 rounded-lg my-6">
+                <h4 class="text-luxury-gold font-medium mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    Contoh Pseudocode: Chatbot AI untuk Simulasi Percakapan Budaya
+                </h4>
+                <div class="code-block rounded-lg p-4 overflow-x-auto">
+                    <pre class="text-gray-300"><span class="code-comment">// Inisialisasi chatbot dengan konteks budaya Rejang Lebong</span>
+<span class="code-keyword">function</span> initializeCulturalChatbot() {
+    <span class="code-keyword">const</span> culturalContext = loadDatabase(<span class="code-string">'rejang_lebong_arts'</span>);
+    <span class="code-keyword">const</span> arabNLP = loadNLPModel(<span class="code-string">'arabic_language'</span>);
+    
+    <span class="code-keyword">return</span> {
+        respond: <span class="code-keyword">function</span>(userInput) {
+            <span class="code-keyword">const</span> intent = arabNLP.analyzeIntent(userInput);
+            <span class="code-keyword">const</span> culturalData = culturalContext.query(intent.topic);
+            
+            <span class="code-keyword">return</span> {
+                response: arabNLP.generateResponse(culturalData),
+                audio: textToSpeech(arabNLP.toArabic(culturalData.description)),
+                visual: loadMedia(culturalData.mediaAssets)
+            };
+        }
+    };
+}</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mockup Prototipe -->
+        <section class="space-y-4 pt-8">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">7.4 Mockup Prototipe: Modul "Tari Andun dalam Bahasa Arab"</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Sebagai ilustrasi konkret, berikut adalah <strong>mockup wireframe</strong> prototipe modul "Tari Andun dalam Bahasa Arab" yang menampilkan antarmuka utama modul:
+            </p>
+
+            <div class="prototype-wireframe rounded-xl p-6 my-6">
+                <h4 class="text-luxury-gold font-medium mb-6 text-center text-lg">Wireframe Antarmuka Modul</h4>
+                
+                <!-- Mockup Layout -->
+                <div class="bg-luxury-900 rounded-lg p-4 border border-luxury-gold/20">
+                    <!-- Header -->
+                    <div class="wireframe-block rounded p-3 mb-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded bg-luxury-gold/30"></div>
+                            <div class="text-xs text-gray-400">Logo IAIN Curup</div>
+                        </div>
+                        <div class="text-xs text-luxury-gold">Modul 3: Tari Andun</div>
+                    </div>
+
+                    <!-- Main Content Area -->
+                    <div class="grid grid-cols-3 gap-3 mb-3">
+                        <!-- Left Sidebar -->
+                        <div class="wireframe-block rounded p-3 col-span-1">
+                            <div class="text-xs text-luxury-gold mb-2">Navigasi Modul</div>
+                            <div class="space-y-2">
+                                <div class="h-6 bg-luxury-gold/20 rounded"></div>
+                                <div class="h-6 bg-luxury-gold/10 rounded"></div>
+                                <div class="h-6 bg-luxury-gold/10 rounded"></div>
+                                <div class="h-6 bg-luxury-gold/10 rounded"></div>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="wireframe-block rounded p-3 col-span-2">
+                            <div class="text-xs text-luxury-gold mb-2">Konten Utama</div>
+                            <div class="h-32 bg-luxury-gold/10 rounded mb-2 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-xs text-gray-500 mb-1">Video Animasi Tari Andun</div>
+                                    <div class="w-12 h-12 rounded-full bg-luxury-gold/30 mx-auto flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-luxury-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="h-4 bg-luxury-gold/20 rounded mb-1"></div>
+                            <div class="h-4 bg-luxury-gold/10 rounded mb-1"></div>
+                            <div class="h-4 bg-luxury-gold/10 rounded"></div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Section -->
+                    <div class="wireframe-block rounded p-3 mb-3">
+                        <div class="text-xs text-luxury-gold mb-2">Chatbot AI - Simulasi Percakapan</div>
+                        <div class="bg-luxury-800 rounded p-2 mb-2">
+                            <div class="text-xs text-gray-400 mb-1">🤖 AI: <span class="font-arabic text-luxury-goldLight">مَا هِيَ حَرَكَةُ الرَّقْصَةِ الأُولَى؟</span></div>
+                            <div class="text-xs text-gray-400">👤 Anda: <span class="font-arabic">الحَرَكَةُ الأُولَى هِيَ الدَّوَرَانُ بِبُطءٍ</span></div>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="flex-1 h-8 bg-luxury-gold/10 rounded"></div>
+                            <div class="w-16 h-8 bg-luxury-gold/30 rounded"></div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Actions -->
+                    <div class="wireframe-block rounded p-3 flex items-center justify-between">
+                        <div class="text-xs text-gray-400">Progress: 65%</div>
+                        <div class="flex gap-2">
+                            <div class="px-3 py-1 bg-luxury-gold/20 rounded text-xs text-luxury-gold">← Sebelumnya</div>
+                            <div class="px-3 py-1 bg-luxury-gold/40 rounded text-xs text-black">Selanjutnya →</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Mockup ini menunjukkan bagaimana elemen-elemen budaya (video Tari Andun), teknologi AI (chatbot), dan prinsip desain instruksional (navigasi terstruktur, progress tracking) diintegrasikan dalam satu antarmuka yang kohesif dan user-friendly.
+            </p>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 7</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap pengembangan prototipe Bab 7. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">1. Menurut UNESCO (2003), tingkatan digitalisasi budaya yang melibatkan konversi fisik ke digital (seperti foto dan video) disebut:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Digital Transformation</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Digitization</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Digital Preservation</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">2. Dalam tahapan pengembangan prototipe, tahap "Transliterasi dan Terjemahan" bertujuan untuk:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Membuat video animasi tentang kesenian lokal.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Merancang antarmuka pengguna (UI/UX) modul digital.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengonversi narasi lisan menjadi teks tertulis dan menerjemahkannya ke bahasa Arab dengan bantuan NLP.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Teknologi AI yang digunakan untuk analisis teks Arab, koreksi tata bahasa, dan generasi konten adaptif dalam prototipe adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Natural Language Processing (NLP)</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Computer Vision</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Robotics Process Automation (RPA)</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">4. Dalam mockup prototipe modul "Tari Andun", komponen yang berfungsi sebagai simulasi percakapan autentik dengan konteks budaya lokal adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Video animasi Tari Andun.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Chatbot AI yang dilatih dengan dataset budaya Rejang Lebong.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Progress tracking bar.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">5. Fungsi utama dari "Adaptive Learning Engine" dalam arsitektur teknis prototipe adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menyimpan metadata kesenian Rejang Lebong.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Membuat video animasi secara otomatis.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menganalisis performa mahasiswa dan menyesuaikan tingkat kesulitan serta jalur pembelajaran secara real-time.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 7.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="6.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 6
+            </a>
+            <a href="8.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke UTS (Bab 8)
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap pengembangan prototipe dan digitalisasi sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep dasar digitalisasi, namun beberapa detail teknis perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 7 untuk memahami arsitektur teknis dan tahapan pengembangan prototipe.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

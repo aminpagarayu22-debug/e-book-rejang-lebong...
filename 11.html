@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 11: Implementasi Bahan Ajar Berbasis AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .roadmap-step {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .roadmap-step:hover::before {
+            left: 100%;
+        }
+        .roadmap-step:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .phase-badge {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+        }
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .role-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+        }
+        .role-card:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            transform: translateY(-3px);
+        }
+        .monitoring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .metric-card {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .metric-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-3px);
+        }
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .troubleshoot-item {
+            border-left: 3px solid;
+            padding-left: 1rem;
+            transition: all 0.3s ease;
+        }
+        .troubleshoot-item:hover {
+            padding-left: 1.5rem;
+        }
+        .troubleshoot-critical { border-color: #ef4444; }
+        .troubleshoot-warning { border-color: #f59e0b; }
+        .troubleshoot-info { border-color: #3b82f6; }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .voice-quote {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+            position: relative;
+        }
+        .voice-quote::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.3);
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#skenario" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Skenario</a></li>
+                    <li><a href="#suara-mahasiswa" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Suara Mahasiswa</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="12.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 12 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 11: <span class="gold-text">Implementasi di Kelas</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Penerapan Bahan Ajar Berbasis AI dalam Pembelajaran Bahasa Arab di Program Pascasarjana
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami tahapan persiapan implementasi bahan ajar berbasis AI di kelas nyata.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis transformasi peran dosen dari pengajar menjadi fasilitator-ekolog.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Merancang skenario implementasi yang responsif terhadap dinamika kelas.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menerapkan strategi monitoring real-time dan troubleshooting selama implementasi.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mendokumentasikan implementasi secara sistematis untuk evaluasi dan publikasi.</span></li>
+            </ul>
+        </section>
+
+        <!-- Materi 11.1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">11.1 Persiapan Implementasi: Pra-Kondisi Kritis</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Implementasi bahan ajar berbasis AI bukan sekadar "membagikan modul kepada mahasiswa". Ia memerlukan <strong>pra-kondisi kritis</strong> yang harus dipenuhi agar proses pembelajaran berjalan optimal. Menurut <em>Fullan (2007)</em>, keberhasilan implementasi inovasi pendidikan sangat ditentukan oleh kesiapan ekosistem—bukan hanya kesiapan produk. Di IAIN Curup, persiapan ini dilakukan selama <strong>2 minggu sebelum implementasi resmi</strong>.
+            </p>
+
+            <!-- Roadmap Persiapan -->
+            <div class="space-y-4 my-6" id="skenario">
+                <div class="roadmap-step rounded-xl p-5 flex items-start gap-4">
+                    <div class="phase-badge w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-lg">P1</div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Kesiapan Infrastruktur Teknologi</h5>
+                        <p class="text-gray-400 text-sm font-light">Pastikan koneksi internet stabil di kelas (minimal 20 Mbps), perangkat mahasiswa kompatibel (smartphone Android 8+ atau laptop), dan server bahan ajar telah di-load test untuk menangani 30+ pengguna simultan. Di IAIN Curup, koordinasi dengan unit IT dilakukan H-14.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step rounded-xl p-5 flex items-start gap-4">
+                    <div class="phase-badge w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-lg">P2</div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Orientasi Mahasiswa (Pre-Training)</h5>
+                        <p class="text-gray-400 text-sm font-light">Sesi 2 jam sebelum implementasi resmi: pengenalan antarmuka, tutorial chatbot, etika penggunaan AI, dan ekspektasi pembelajaran. Termasuk simulasi percakapan pertama dengan chatbot untuk mengurangi kecemasan teknologi (<em>technophobia</em>).</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step rounded-xl p-5 flex items-start gap-4">
+                    <div class="phase-badge w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-lg">P3</div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Penyusunan Kontrak Pembelajaran</h5>
+                        <p class="text-gray-400 text-sm font-light">Kesepakatan antara dosen dan mahasiswa tentang: jadwal akses, mekanisme umpan balik, hak kekayaan intelektual konten yang dihasilkan mahasiswa, konsekuensi akademik, dan etika penggunaan AI (tidak menggunakan AI untuk plagiarisme).</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step rounded-xl p-5 flex items-start gap-4">
+                    <div class="phase-badge w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-lg">P4</div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Plan Kontingensi (Backup Plan)</h5>
+                        <p class="text-gray-400 text-sm font-light">Menyiapkan skenario cadangan: apa yang dilakukan jika server down? Jika AI memberikan respons salah? Jika mahasiswa mengalami kesulitan teknis? Setiap skenario memiliki SOP yang jelas dan telah disimulasikan dengan tim pengembang.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-step rounded-xl p-5 flex items-start gap-4">
+                    <div class="phase-badge w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-lg">P5</div>
+                    <div>
+                        <h5 class="text-white font-medium mb-1">Baseline Assessment</h5>
+                        <p class="text-gray-400 text-sm font-light">Melakukan pre-test untuk mengukur kemampuan awal mahasiswa dalam 4 maharah (istima', kalam, qira'ah, kitabah) dan tingkat literasi digital. Data ini menjadi baseline untuk mengukur efektivitas bahan ajar di Bab 12.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 11.2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">11.2 Transformasi Peran Dosen: Dari "Sage on the Stage" ke "Facilitator-Ecologist"</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dalam ekosistem pembelajaran berbasis AI, peran dosen mengalami <strong>transformasi fundamental</strong>. Dosen tidak lagi menjadi satu-satunya sumber pengetahuan (<em>sage on the stage</em>), melainkan bertransformasi menjadi <em>facilitator-ecologist</em>—pemandu yang mengelola ekosistem belajar yang hidup. Transformasi ini bukan pelemahan peran dosen, melainkan <strong>peningkatan kompleksitas dan kedalaman</strong> peran tersebut.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                <div class="role-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Kurator Konten</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed">
+                        Memvalidasi konten AI, menambahkan konteks yang tidak tertangkap algoritma, dan memastikan keselarasan dengan nilai-nilai keislaman IAIN Curup. Dosen menjadi "filter epistemologis" antara AI dan mahasiswa.
+                    </p>
+                </div>
+
+                <div class="role-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Fasilitator Diskusi</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed">
+                        Mengarahkan refleksi budaya, memoderasi forum diskusi, dan memastikan mahasiswa tidak hanya berinteraksi dengan AI tetapi juga dengan sesama manusia. Interaksi sosial tetap menjadi jantung pembelajaran.
+                    </p>
+                </div>
+
+                <div class="role-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Analis Data Pembelajaran</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed">
+                        Membaca dashboard analytics, mengidentifikasi pola kesulitan mahasiswa, dan melakukan intervensi tepat waktu berdasarkan data—bukan intuisi semata. Dosen menjadi "data-driven educator".
+                    </p>
+                </div>
+
+                <div class="role-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Mentor Emosional</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed">
+                        Memberikan dukungan psikologis ketika mahasiswa frustrasi dengan teknologi, merayakan keberhasilan kecil, dan membangun kepercayaan diri dalam belajar bahasa Arab. AI tidak bisa menggantikan sentuhan manusia ini.
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Dosen di era AI tidak tergantikan—ia bertransformasi. Yang hilang adalah peran dosen sebagai satu-satunya sumber informasi. Yang muncul adalah peran dosen sebagai arsitek pengalaman belajar yang jauh lebih kompleks dan bermakna."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi 11.3 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">11.3 Skenario Implementasi: Satu Pertemuan Ideal (100 Menit)</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Berikut adalah <strong>blueprint skenario implementasi</strong> untuk satu pertemuan 100 menit (2 SKS) pada modul "Tari Andun dalam Bahasa Arab". Skenario ini dirancang dengan prinsip <em>blended learning</em> yang memadukan interaksi AI dan kolaborasi manusia secara seimbang.
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10">
+                <button class="tab-button active px-4 py-2 text-white font-medium" onclick="openTab(event, 'tab-timeline')">Timeline Pertemuan</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-detail')">Detail Aktivitas</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-tips')">Tips untuk Dosen</button>
+            </div>
+
+            <!-- Tab Content: Timeline -->
+            <div id="tab-timeline" class="tab-content active">
+                <div class="scenario-card rounded-xl p-6 my-6">
+                    <h4 class="text-emerald-400 font-medium mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Timeline Pertemuan (100 Menit)
+                    </h4>
+                    
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold min-w-[80px]">0-10'</span>
+                            <div>
+                                <p class="text-white font-medium">Pembukaan & Apersepsi</p>
+                                <p class="text-gray-400">Dosen membuka dengan video singkat Tari Andun, mengaktifkan skema budaya mahasiswa, dan menyampaikan tujuan pembelajaran.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold min-w-[80px]">10-25'</span>
+                            <div>
+                                <p class="text-white font-medium">Eksplorasi Mandiri dengan AI</p>
+                                <p class="text-gray-400">Mahasiswa mengakses modul, berinteraksi dengan chatbot, mempelajari kosakata Tari Andun secara personal sesuai kecepatan masing-masing.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold min-w-[80px]">25-50'</span>
+                            <div>
+                                <p class="text-white font-medium">Diskusi Kolaboratif</p>
+                                <p class="text-gray-400">Kelompok kecil (3-4 orang) mendiskusikan temuan mereka, membandingkan interpretasi, dan menyusun deskripsi Tari Andun dalam bahasa Arab.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold min-w-[80px]">50-75'</span>
+                            <div>
+                                <p class="text-white font-medium">Presentasi & Role-Play</p>
+                                <p class="text-gray-400">Setiap kelompok melakukan role-play sebagai pemandu wisata yang menjelaskan Tari Andun kepada "turis Arab" (diperankan kelompok lain).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold min-w-[80px]">75-90'</span>
+                            <div>
+                                <p class="text-white font-medium">Refleksi & Umpan Balik AI</p>
+                                <p class="text-gray-400">AI memberikan analisis performa individu dan kelas. Dosen memfasilitasi refleksi metakognitif: "Apa yang Anda pelajari tentang diri Anda sebagai pembelajar?"</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-emerald-400 font-bold min-w-[80px]">90-100'</span>
+                            <div>
+                                <p class="text-white font-medium">Penutup & Tugas Lanjutan</p>
+                                <p class="text-gray-400">Dosen merangkum poin kunci, memberikan preview modul berikutnya, dan menugaskan proyek mini: membuat video 1 menit tentang Tari Andun dalam bahasa Arab.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Detail Aktivitas -->
+            <div id="tab-detail" class="tab-content">
+                <div class="scenario-card rounded-xl p-6 my-6">
+                    <h4 class="text-emerald-400 font-medium mb-4">Detail Aktivitas per Fase</h4>
+                    
+                    <div class="space-y-4 text-sm">
+                        <div class="glass-card p-4 rounded-lg">
+                            <h5 class="text-white font-medium mb-2">🎬 Fase 1: Pembukaan & Apersepsi (10 menit)</h5>
+                            <ul class="text-gray-400 space-y-1 text-xs list-disc list-inside">
+                                <li>Dosen menampilkan video 2 menit Tari Andun dengan narasi bahasa Arab sederhana</li>
+                                <li>Pertanyaan pemantik: "مَاذَا رَأَيْتُمْ فِي هَذَا الفِيدْيُو؟" (Apa yang kalian lihat di video ini?)</li>
+                                <li>Mahasiswa merespons secara lisan, dosen mencatat kata kunci di papan tulis</li>
+                                <li>Penyampaian tujuan pembelajaran dan kriteria keberhasilan</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg">
+                            <h5 class="text-white font-medium mb-2">🤖 Fase 2: Eksplorasi Mandiri dengan AI (15 menit)</h5>
+                            <ul class="text-gray-400 space-y-1 text-xs list-disc list-inside">
+                                <li>Mahasiswa login ke platform bahan ajar dengan akun masing-masing</li>
+                                <li>Mengerjakan pre-assessment adaptif (5 menit) → AI menentukan jalur belajar</li>
+                                <li>Mengeksplorasi modul "Tari Andun" sesuai jalur yang direkomendasikan</li>
+                                <li>Berinteraksi dengan chatbot untuk latihan pelafalan kosakata</li>
+                                <li>Dosen berkeliling memantau dan membantu yang mengalami kendala teknis</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg">
+                            <h5 class="text-white font-medium mb-2">👥 Fase 3: Diskusi Kolaboratif (25 menit)</h5>
+                            <ul class="text-gray-400 space-y-1 text-xs list-disc list-inside">
+                                <li>Kelompok kecil (3-4 orang) dibentuk secara heterogen (berdasarkan hasil pre-assessment)</li>
+                                <li>Setiap kelompok mendiskusikan: "Bagaimana menjelaskan filosofi Tari Andun kepada orang Arab?"</li>
+                                <li>Menggunakan worksheet digital yang disediakan di platform</li>
+                                <li>Menyusun deskripsi 100 kata tentang Tari Andun dalam bahasa Arab</li>
+                                <li>Dosen berkeliling sebagai fasilitator, bukan instruktur</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg">
+                            <h5 class="text-white font-medium mb-2">🎭 Fase 4: Presentasi & Role-Play (25 menit)</h5>
+                            <ul class="text-gray-400 space-y-1 text-xs list-disc list-inside">
+                                <li>Setiap kelompok melakukan role-play sebagai pemandu wisata di Rejang Lebong</li>
+                                <li>Kelompok lain berperan sebagai turis Arab yang bertanya tentang Tari Andun</li>
+                                <li>AI merekam dan menganalisis pelafalan, tata bahasa, dan kelancaran berbicara</li>
+                                <li>Dosen memberikan umpan balik konstruktif setelah setiap presentasi</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg">
+                            <h5 class="text-white font-medium mb-2">📊 Fase 5: Refleksi & Umpan Balik AI (15 menit)</h5>
+                            <ul class="text-gray-400 space-y-1 text-xs list-disc list-inside">
+                                <li>Dashboard AI menampilkan analisis performa kelas secara real-time</li>
+                                <li>Mahasiswa melihat skor individual dan rekomendasi perbaikan</li>
+                                <li>Sesi refleksi metakognitif: "Apa yang paling sulit? Apa yang paling menyenangkan?"</li>
+                                <li>Dosen mengidentifikasi pola kesalahan umum untuk materi berikutnya</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-lg">
+                            <h5 class="text-white font-medium mb-2">🎯 Fase 6: Penutup & Tugas Lanjutan (10 menit)</h5>
+                            <ul class="text-gray-400 space-y-1 text-xs list-disc list-inside">
+                                <li>Rangkuman poin kunci oleh dosen (bukan AI—ini momen manusia)</li>
+                                <li>Preview modul berikutnya: "Kulintang dalam Bahasa Arab"</li>
+                                <li>Penugasan proyek mini: video 1 menit tentang Tari Andun dalam bahasa Arab</li>
+                                <li>Doa penutup dan salam</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Tips Dosen -->
+            <div id="tab-tips" class="tab-content">
+                <div class="scenario-card rounded-xl p-6 my-6">
+                    <h4 class="text-emerald-400 font-medium mb-4">💡 Tips Praktis untuk Dosen</h4>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold">01</span>
+                            <div>
+                                <p class="text-white font-medium">Datang 30 Menit Lebih Awal</p>
+                                <p class="text-gray-400">Untuk mengecek koneksi internet, memastikan server berjalan, dan menyiapkan backup plan jika ada masalah teknis mendadak.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold">02</span>
+                            <div>
+                                <p class="text-white font-medium">Jangan Panik Jika AI Error</p>
+                                <p class="text-gray-400">Jadikan momen error sebagai peluang pembelajaran: "Ini contoh nyata bahwa teknologi tidak sempurna. Bagaimana kita tetap belajar?"</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold">03</span>
+                            <div>
+                                <p class="text-white font-medium">Perhatikan yang "Sunyi"</p>
+                                <p class="text-gray-400">Mahasiswa yang tidak aktif di forum atau chatbot bukan berarti tidak belajar. Lakukan pendekatan personal di sela-sela kegiatan.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 pb-3 border-b border-emerald-500/20">
+                            <span class="text-emerald-400 font-bold">04</span>
+                            <div>
+                                <p class="text-white font-medium">Rayakan Keberhasilan Kecil</p>
+                                <p class="text-gray-400">Ketika mahasiswa berhasil menyusun kalimat Arab yang benar tentang Tari Andun, berikan apresiasi tulus. Ini membangun kepercayaan diri.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-emerald-400 font-bold">05</span>
+                            <div>
+                                <p class="text-white font-medium">Dokumentasikan Setiap Pertemuan</p>
+                                <p class="text-gray-400">Jurnal harian 5 menit setelah kelas sangat berharga untuk evaluasi dan publikasi. Catat: apa yang berhasil, apa yang perlu diperbaiki, insight apa yang muncul.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 11.4 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">11.4 Monitoring Real-Time dan Troubleshooting</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Selama implementasi, dosen harus melakukan <strong>monitoring real-time</strong> melalui dashboard analytics. Berikut adalah metrik kunci yang harus dipantau dan protokol troubleshooting untuk setiap skenario masalah:
+            </p>
+
+            <div class="monitoring-grid my-6">
+                <div class="metric-card">
+                    <div class="metric-value">87%</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Engagement Rate</div>
+                    <div class="text-xs text-gray-500 mt-2">Mahasiswa aktif berinteraksi dengan modul</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">1.8s</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Avg. Response Time</div>
+                    <div class="text-xs text-gray-500 mt-2">Kecepatan respons chatbot AI</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">78%</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Quiz Accuracy</div>
+                    <div class="text-xs text-gray-500 mt-2">Rata-rata ketepatan jawaban kuis</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">12</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Flagged Issues</div>
+                    <div class="text-xs text-gray-500 mt-2">Masalah yang perlu intervensi dosen</div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-6">
+                <h4 class="text-luxury-gold font-medium mb-4">Protokol Troubleshooting Berdasarkan Tingkat Kritis:</h4>
+                <div class="space-y-4">
+                    <div class="troubleshoot-item troubleshoot-critical pl-4">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-red-400 font-bold text-xs uppercase tracking-wider">🔴 KRITIS</span>
+                        </div>
+                        <p class="text-white font-medium text-sm">Chatbot memberikan jawaban salah secara kultural</p>
+                        <p class="text-gray-400 text-xs mt-1">→ Dosen langsung mengintervensi, menjelaskan konteks yang benar, menandai untuk revisi dataset AI, dan meminta maaf kepada mahasiswa atas kesalahan sistem.</p>
+                    </div>
+                    <div class="troubleshoot-item troubleshoot-critical pl-4">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-red-400 font-bold text-xs uppercase tracking-wider">🔴 KRITIS</span>
+                        </div>
+                        <p class="text-white font-medium text-sm">Server down atau koneksi internet mati total</p>
+                        <p class="text-gray-400 text-xs mt-1">→ Aktifkan Plan Kontingensi: gunakan materi offline (PDF), lanjutkan diskusi kelompok tanpa AI, jadwalkan ulang sesi AI untuk minggu berikutnya.</p>
+                    </div>
+                    <div class="troubleshoot-item troubleshoot-warning pl-4">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-yellow-400 font-bold text-xs uppercase tracking-wider">🟡 PERINGATAN</span>
+                        </div>
+                        <p class="text-white font-medium text-sm">Mahasiswa frustrasi dengan teknologi</p>
+                        <p class="text-gray-400 text-xs mt-1">→ Dosen melakukan pendekatan personal, memberikan tutorial tambahan, menyesuaikan ekspektasi, dan jika perlu memberikan alternatif tugas non-digital.</p>
+                    </div>
+                    <div class="troubleshoot-item troubleshoot-warning pl-4">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-yellow-400 font-bold text-xs uppercase tracking-wider">🟡 PERINGATAN</span>
+                        </div>
+                        <p class="text-white font-medium text-sm">Kesenjangan kemampuan antar mahasiswa terlalu lebar</p>
+                        <p class="text-gray-400 text-xs mt-1">→ AI menyesuaikan jalur belajar (adaptive learning), dosen memberikan pendampingan tambahan untuk yang tertinggal dan pengayaan untuk yang mahir.</p>
+                    </div>
+                    <div class="troubleshoot-item troubleshoot-info pl-4">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-blue-400 font-bold text-xs uppercase tracking-wider">🔵 INFORMASI</span>
+                        </div>
+                        <p class="text-white font-medium text-sm">Response time chatbot melambat (>3 detik)</p>
+                        <p class="text-gray-400 text-xs mt-1">→ Tim IT melakukan optimasi server, dosen menginformasikan mahasiswa tentang keterlambatan, dan jika perlu menggunakan mode "low-bandwidth" pada modul.</p>
+                    </div>
+                    <div class="troubleshoot-item troubleshoot-info pl-4">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-blue-400 font-bold text-xs uppercase tracking-wider">🔵 INFORMASI</span>
+                        </div>
+                        <p class="text-white font-medium text-sm">Beberapa mahasiswa tidak menyelesaikan kuis</p>
+                        <p class="text-gray-400 text-xs mt-1">→ Analisis pola: apakah berhenti di titik tertentu? Apakah ada kesulitan teknis? Lakukan intervensi personal dan revisi modul jika diperlukan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 11.5 -->
+        <section id="suara-mahasiswa" class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">11.5 Suara Mahasiswa: Refleksi Implementasi</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Setelah 4 pertemuan implementasi, mahasiswa S2 PBA IAIN Curup memberikan refleksi mereka. Berikut adalah beberapa testimoni yang mewakili pengalaman belajar mereka:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="voice-quote p-5 rounded-lg">
+                    <p class="text-gray-300 text-sm font-light leading-relaxed pl-6">
+                        "Awalnya saya takut dengan AI, tapi setelah mencoba chatbot, saya merasa seperti mengobrol dengan teman yang sabar. Saya bisa bertanya berulang kali tanpa merasa malu."
+                    </p>
+                    <p class="text-luxury-gold text-xs mt-3 pl-6 font-medium">— Mahasiswa A, Guru MTs</p>
+                </div>
+                <div class="voice-quote p-5 rounded-lg">
+                    <p class="text-gray-300 text-sm font-light leading-relaxed pl-6">
+                        "Belajar bahasa Arab lewat Tari Andun terasa dekat di hati. Saya tidak hanya belajar bahasa, tapi juga semakin mencintai budaya sendiri."
+                    </p>
+                    <p class="text-luxury-gold text-xs mt-3 pl-6 font-medium">— Mahasiswa B, Guru MA</p>
+                </div>
+                <div class="voice-quote p-5 rounded-lg">
+                    <p class="text-gray-300 text-sm font-light leading-relaxed pl-6">
+                        "Yang paling berkesan adalah role-play sebagai pemandu wisata. Saya merasa bangga bisa menjelaskan budaya Rejang dalam bahasa Arab."
+                    </p>
+                    <p class="text-luxury-gold text-xs mt-3 pl-6 font-medium">— Mahasiswa C, Dosen Honorer</p>
+                </div>
+                <div class="voice-quote p-5 rounded-lg">
+                    <p class="text-gray-300 text-sm font-light leading-relaxed pl-6">
+                        "Kadang chatbot memberikan jawaban yang aneh, tapi justru itu membuat kami kritis. Kami belajar untuk tidak menelan mentah-mentah informasi dari AI."
+                    </p>
+                    <p class="text-luxury-gold text-xs mt-3 pl-6 font-medium">— Mahasiswa D, Pengawas Madrasah</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Implementasi yang baik bukan hanya tentang menyampaikan materi—ia adalah tentang menciptakan pengalaman belajar yang transformatif, di mana teknologi dan kemanusiaan berkolaborasi untuk melahirkan pembelajar yang tidak hanya cerdas secara linguistik, tetapi juga kaya secara kultural dan kritis secara digital."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi 11.6 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">11.6 Dokumentasi Implementasi: Fondasi Penelitian yang Valid</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Setiap pertemuan implementasi harus didokumentasikan secara sistematis untuk keperluan evaluasi dan publikasi akademik. Dokumentasi yang komprehensif menjadi fondasi penelitian yang valid dan dapat dipertanggungjawabkan. Berikut adalah 4 pilar dokumentasi yang diterapkan:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="glass-card p-5 rounded-lg hover:border-luxury-gold/50 transition-colors">
+                    <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                        <span class="text-luxury-gold">📋</span> Jurnal Harian Dosen
+                    </h5>
+                    <p class="text-gray-400 text-sm font-light">Catatan reflektif 5-10 menit setelah kelas tentang dinamika kelas, keberhasilan, tantangan, dan insight yang muncul. Format: deskripsi + refleksi + rencana tindak lanjut.</p>
+                </div>
+                <div class="glass-card p-5 rounded-lg hover:border-luxury-gold/50 transition-colors">
+                    <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                        <span class="text-luxury-gold">📊</span> Data Kuantitatif
+                    </h5>
+                    <p class="text-gray-400 text-sm font-light">Log aktivitas mahasiswa, skor kuis, waktu pengerjaan, pola kesalahan, metrik engagement dari dashboard AI. Diekspor setiap akhir minggu untuk analisis.</p>
+                </div>
+                <div class="glass-card p-5 rounded-lg hover:border-luxury-gold/50 transition-colors">
+                    <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                        <span class="text-luxury-gold">💬</span> Data Kualitatif
+                    </h5>
+                    <p class="text-gray-400 text-sm font-light">Transkrip diskusi, testimoni mahasiswa, screenshot interaksi chatbot, catatan observasi partisipan. Dianalisis dengan teknik reduksi data dan triangulasi.</p>
+                </div>
+                <div class="glass-card p-5 rounded-lg hover:border-luxury-gold/50 transition-colors">
+                    <h5 class="text-white font-medium mb-2 flex items-center gap-2">
+                        <span class="text-luxury-gold">📸</span> Dokumentasi Visual
+                    </h5>
+                    <p class="text-gray-400 text-sm font-light">Foto kegiatan, video role-play, screenshot antarmuka, artefak proyek mahasiswa (dengan izin tertulis). Menjadi bukti empiris yang kuat dalam publikasi.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-emerald-400">
+                <p class="text-emerald-200 italic font-serif text-lg">
+                    "Data dokumentasi dari 4 pertemuan implementasi menunjukkan peningkatan signifikan: engagement rate naik dari 65% (pertemuan 1) menjadi 92% (pertemuan 4), dan quiz accuracy meningkat dari 68% menjadi 83%."
+                </p>
+                <p class="text-gray-500 text-sm mt-3 text-right">— Data Preliminer Implementasi, 2026</p>
+            </div>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 11</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap implementasi bahan ajar Bab 11. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">1. Mengapa "Plan Kontingensi (Backup Plan)" menjadi pra-kondisi kritis dalam implementasi bahan ajar berbasis AI?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena AI pasti akan gagal di suatu titik.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena mahasiswa tidak bisa diandalkan menggunakan teknologi.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena teknologi memiliki inherent uncertainty—server bisa down, AI bisa memberikan respons salah, mahasiswa bisa mengalami kesulitan teknis—sehingga setiap skenario masalah memerlukan SOP yang jelas agar pembelajaran tidak terhenti.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena dosen tidak percaya pada teknologi AI.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena Plan Kontingensi hanya formalitas administratif.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">2. Dalam skenario implementasi, mengapa fase "Eksplorasi Mandiri dengan AI" (menit 10-25) ditempatkan SEBELUM "Diskusi Kolaboratif" (menit 25-50)?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena mahasiswa lebih suka bekerja sendiri daripada berkelompok.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena eksplorasi mandiri membangun fondasi pengetahuan individual yang diperlukan untuk diskusi kolaboratif yang bermakna—tanpa fondasi ini, diskusi akan dangkal dan tidak produktif.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena dosen ingin menghindari interaksi sosial antar mahasiswa.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena urutan tidak penting, yang penting durasinya cukup.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Karena AI tidak bisa digunakan dalam setting kelompok.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Seorang dosen melihat di dashboard bahwa 30% mahasiswa tidak menyelesaikan kuis modul "Tari Andun". Tindakan PALING tepat yang harus dilakukan dosen adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menganalisis pola: apakah mahasiswa berhenti di titik tertentu? Apakah ada kesulitan teknis? Kemudian melakukan intervensi personal kepada yang bermasalah dan merevisi modul jika diperlukan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Memberi nilai nol kepada yang tidak menyelesaikan sebagai hukuman.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengabaikan karena 70% sudah menyelesaikan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menghapus modul karena terlalu sulit.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menyalahkan mahasiswa yang tidak menyelesaikan.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <p class="text-white font-medium mb-4">4. Apa perbedaan mendasar antara peran dosen dalam pembelajaran konvensional dengan peran dosen dalam pembelajaran berbasis AI?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Dosen dalam pembelajaran AI tidak diperlukan sama sekali.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Dosen dalam pembelajaran AI hanya bertugas mengawasi mahasiswa menggunakan teknologi.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Peran dosen tidak berubah, hanya medianya yang berbeda.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Dosen bertransformasi dari "sage on the stage" (satu-satunya sumber pengetahuan) menjadi "facilitator-ecologist" (pengelola ekosistem belajar) yang mengkurasikan konten, memfasilitasi diskusi, menganalisis data, dan menjadi mentor emosional.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Dosen dalam pembelajaran AI menjadi lebih tidak penting.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">5. Berdasarkan data dokumentasi 4 pertemuan implementasi, engagement rate meningkat dari 65% menjadi 92%. Interpretasi PALING tepat dari data ini adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mahasiswa menjadi lebih patuh karena takut nilai jelek.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Data tidak valid karena hanya berdasarkan self-reporting mahasiswa.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Bahan ajar semakin efektif seiring waktu karena adanya siklus iteratif—dosen melakukan perbaikan berdasarkan umpan balik setiap pertemuan, mahasiswa semakin terbiasa dengan ekosistem AI, dan konten semakin kontekstual dengan kebutuhan mereka.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Peningkatan hanya kebetulan dan tidak signifikan secara statistik.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Engagement rate tidak relevan dengan kualitas pembelajaran.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 11.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="10.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 10
+            </a>
+            <a href="12.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 12
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        // Tab functionality
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+                button.classList.add('text-gray-400');
+                button.classList.remove('text-white');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            evt.currentTarget.classList.remove('text-gray-400');
+            evt.currentTarget.classList.add('text-white');
+        }
+
+        // Quiz functionality
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap implementasi bahan ajar sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep dasar implementasi, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 11 untuk memahami skenario implementasi dan peran dosen.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

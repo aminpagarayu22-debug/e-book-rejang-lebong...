@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 13: Peran AI dalam Pelestarian Kesenian Tradisional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .heritage-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .heritage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .heritage-card:hover::before {
+            left: 100%;
+        }
+        .heritage-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .heritage-icon {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+        }
+        .tech-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .tech-item {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+        }
+        .tech-item:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            transform: translateY(-3px);
+        }
+        .timeline-heritage {
+            position: relative;
+            padding-left: 2.5rem;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 1.5rem;
+        }
+        .timeline-heritage:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .timeline-heritage::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+        }
+        .ethics-card {
+            transition: all 0.3s ease;
+            border-left: 3px solid;
+        }
+        .ethics-card:hover {
+            transform: translateX(5px);
+        }
+        .ethics-warning {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(251, 146, 60, 0.02) 100%);
+            border-color: #fb923c;
+        }
+        .ethics-info {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.02) 100%);
+            border-color: #3b82f6;
+        }
+        .ethics-success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border-color: #10b981;
+        }
+        .future-vision {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+        }
+        .future-vision:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-3px);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .matrix-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .matrix-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .matrix-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#teknologi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Teknologi</a></li>
+                    <li><a href="#studi-kasus" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Studi Kasus</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="14.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 14 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Program Pascasarjana IAIN Curup
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold leading-tight text-white mb-4">
+            Bab 13: <span class="gold-text">Peran AI dalam Pelestarian</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Dokumentasi dan Revitalisasi Kesenian Tradisional Rejang Lebong melalui Kecerdasan Buatan
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami konsep <em>digital heritage</em> dan urgensi pelestarian kesenian tradisional di era digital.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis tiga peran utama AI dalam pelestarian: preservasi, revitalisasi, dan diseminasi.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengidentifikasi teknologi AI spesifik (Computer Vision, NLP, Generative AI, AR/VR) yang digunakan untuk dokumentasi budaya.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengevaluasi studi kasus digitalisasi Tari Andun dan implikasinya terhadap pelestarian budaya.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis dimensi etika dan tantangan pelestarian digital berbasis AI.</span></li>
+            </ul>
+        </section>
+
+        <!-- Materi 13.1 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">13.1 Filosofi Digital Heritage dan Urgensi Pelestarian</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                <em>Digital heritage</em> (warisan digital) adalah konsep yang diperkenalkan oleh <em>UNESCO (2003)</em> untuk merujuk pada sumber daya budaya yang diproduksi dalam format digital maupun yang telah dikonversi dari bentuk analog. Dalam konteks kesenian Rejang Lebong, digital heritage bukan sekadar "mengarsipkan"—ia adalah <strong>upaya strategis untuk memastikan kelangsungan hidup tradisi</strong> di tengah arus globalisasi yang mengancam eksistensi budaya lokal.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Data UNESCO menunjukkan bahwa <strong>setiap dua minggu, satu bahasa mati</strong> bersama warisan budayanya. Di Indonesia, ratusan kesenian tradisional terancam punah karena regenerasi yang lambat dan minimnya dokumentasi sistematis. Rejang Lebong, dengan kekayaan Tari Andun, Kulintang, Seblang, dan Legenda Bidadari Tenang, tidak kebal dari ancaman ini. Di sinilah AI hadir bukan sebagai pengganti tradisi, melainkan sebagai <strong>alat preservasi yang memperkuat</strong>—bukan melemahkan—otentisitas budaya.
+            </p>
+
+            <!-- Statistik Pelestarian -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+                <div class="heritage-card rounded-xl p-5 text-center">
+                    <div class="stat-number">14</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Kesenian</div>
+                    <div class="text-xs text-gray-500 mt-1">Rejang Lebong terdokumentasi</div>
+                </div>
+                <div class="heritage-card rounded-xl p-5 text-center">
+                    <div class="stat-number">2,400+</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Aset Digital</div>
+                    <div class="text-xs text-gray-500 mt-1">Foto, video, audio, narasi</div>
+                </div>
+                <div class="heritage-card rounded-xl p-5 text-center">
+                    <div class="stat-number">8</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Budayawan</div>
+                    <div class="text-xs text-gray-500 mt-1">Ko-kreator dokumentasi</div>
+                </div>
+                <div class="heritage-card rounded-xl p-5 text-center">
+                    <div class="stat-number">AI</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-2">Enabler</div>
+                    <div class="text-xs text-gray-500 mt-1">Teknologi pelestarian</div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    "Pelestarian budaya di era digital bukan tentang mengawetkan tradisi dalam museum virtual—ia adalah tentang memberinya napas baru agar tetap hidup, relevan, dan dicintai oleh generasi yang tumbuh bersama algoritma dan antarmuka digital."
+                </p>
+            </div>
+        </section>
+
+        <!-- Materi 13.2 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">13.2 Tiga Peran Utama AI dalam Pelestarian Budaya</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                AI memainkan tiga peran fundamental dalam ekosistem pelestarian kesenian tradisional. Ketiga peran ini saling melengkapi dan membentuk siklus pelestarian yang komprehensif:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-6">
+                <!-- Peran 1: Preservasi -->
+                <div class="heritage-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="heritage-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Preservasi</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        AI membantu <strong>mendokumentasikan</strong> kesenian tradisional dalam format digital yang tahan lama: transkripsi otomatis narasi lisan, klasifikasi foto/video, dan pembuatan metadata yang terstruktur.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Contoh Aplikasi:</p>
+                        <p class="text-gray-400 text-xs">Transkripsi narasi budayawan tentang Tari Andun, klasifikasi 500+ foto Kulintang, pembuatan katalog digital Seblang.</p>
+                    </div>
+                </div>
+
+                <!-- Peran 2: Revitalisasi -->
+                <div class="heritage-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="heritage-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Revitalisasi</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        AI <strong>menghidupkan kembali</strong> tradisi yang hampir punah dengan cara baru: rekonstruksi gerakan tari yang hilang dari fragmen video, restorasi audio Kulintang yang rusak, dan generasi konten baru berbasis tradisi.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Contoh Aplikasi:</p>
+                        <p class="text-gray-400 text-xs">Rekonstruksi gerakan Tari Andun versi 1950-an, restorasi rekaman Kulintang tahun 1970, generasi ilustrasi Legenda Bidadari.</p>
+                    </div>
+                </div>
+
+                <!-- Peran 3: Diseminasi -->
+                <div class="heritage-card rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="heritage-icon w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif font-bold text-white">Diseminasi</h4>
+                    </div>
+                    <p class="text-gray-300 text-sm font-light leading-relaxed mb-3">
+                        AI <strong>menyebarkan</strong> warisan budaya ke audiens global: terjemahan otomatis narasi budaya ke 50+ bahasa, chatbot yang menjelaskan kesenian Rejang dalam bahasa Arab/Inggris, dan konten media sosial yang di-generate AI.
+                    </p>
+                    <div class="pt-3 border-t border-white/10">
+                        <p class="text-xs text-luxury-goldLight font-medium mb-2">Contoh Aplikasi:</p>
+                        <p class="text-gray-400 text-xs">Chatbot budaya Rejang-Lebang multi-bahasa, terjemahan otomatis narasi Kulintang, konten Instagram AI tentang Tari Andun.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 13.3 -->
+        <section id="teknologi" class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">13.3 Teknologi AI untuk Dokumentasi Kesenian</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Berbagai teknologi AI spesifik telah diterapkan dalam dokumentasi kesenian Rejang Lebong. Masing-masing memiliki peran unik dan saling melengkapi dalam ekosistem pelestarian digital:
+            </p>
+
+            <!-- Tech Matrix -->
+            <div class="tech-matrix my-6">
+                <div class="tech-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Computer Vision</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Analisis otomatis foto/video kesenian: deteksi gerakan tari, klasifikasi instrumen musik, pengenalan motif kain tradisional.</p>
+                </div>
+
+                <div class="tech-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Natural Language Processing</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Transkripsi narasi lisan budayawan, terjemahan otomatis ke berbagai bahasa, analisis semantik cerita rakyat.</p>
+                </div>
+
+                <div class="tech-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Generative AI</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Generasi ilustrasi legenda, rekonstruksi gerakan tari dari fragmen, pembuatan konten edukatif baru berbasis tradisi.</p>
+                </div>
+
+                <div class="tech-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">AR/VR (Augmented/Virtual Reality)</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Pengalaman imersif: "menghadiri" pertunjukan Tari Andun secara virtual, mencoba memainkan Kulintang dalam simulasi 3D.</p>
+                </div>
+
+                <div class="tech-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Audio Processing</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Restorasi rekaman audio lama, analisis pola musik Kulintang, transkripsi nyanyian tradisional, generasi narasi audio.</p>
+                </div>
+
+                <div class="tech-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                        </div>
+                        <h5 class="text-white font-medium">Knowledge Graph</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Pemetaan relasi antar elemen budaya: hubungan Tari Andun dengan ritual panen, Kulintang dengan upacara adat, dll.</p>
+                </div>
+            </div>
+
+            <!-- Matriks Teknologi -->
+            <div class="glass-card rounded-lg overflow-hidden my-6">
+                <div class="p-4 border-b border-white/5">
+                    <h4 class="text-luxury-gold font-medium flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        Matriks Penerapan Teknologi AI pada Kesenian Rejang Lebong
+                    </h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="matrix-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Kesenian</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Teknologi AI</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Output Dokumentasi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr>
+                                <td class="p-4 font-medium text-white">Tari Andun</td>
+                                <td class="p-4 text-gray-400">Computer Vision + AR</td>
+                                <td class="p-4 text-gray-400">Database gerakan 3D + pengalaman VR</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Kulintang</td>
+                                <td class="p-4 text-gray-400">Audio Processing + NLP</td>
+                                <td class="p-4 text-gray-400">Partitur digital + narasi multibahasa</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Seblang</td>
+                                <td class="p-4 text-gray-400">NLP + Knowledge Graph</td>
+                                <td class="p-4 text-gray-400">Transkripsi ritual + peta makna filosofis</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Legenda Bidadari</td>
+                                <td class="p-4 text-gray-400">Generative AI + NLP</td>
+                                <td class="p-4 text-gray-400">Ilustrasi AI + cerita interaktif</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Motif Kain Tradisional</td>
+                                <td class="p-4 text-gray-400">Computer Vision</td>
+                                <td class="p-4 text-gray-400">Katalog motif + makna simbolik</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 13.4 -->
+        <section id="studi-kasus" class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">13.4 Studi Kasus: Digitalisasi Tari Andun</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Sebagai ilustrasi konkret, berikut adalah <strong>proses digitalisasi Tari Andun</strong> yang dilakukan tim penelitian selama 6 bulan (Januari–Juni 2026). Proyek ini melibatkan 3 budayawan senior, 2 penari tradisional, tim IT, dan ahli linguistik Arab.
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10">
+                <button class="tab-button active px-4 py-2 text-white font-medium" onclick="openTab(event, 'tab-tahapan')">Tahapan Digitalisasi</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-hasil')">Hasil & Artefak</button>
+                <button class="tab-button px-4 py-2 text-gray-400 font-medium" onclick="openTab(event, 'tab-dampak')">Dampak Budaya</button>
+            </div>
+
+            <!-- Tab: Tahapan -->
+            <div id="tab-tahapan" class="tab-content active">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-6 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        Timeline Digitalisasi Tari Andun (6 Bulan)
+                    </h4>
+                    
+                    <div class="space-y-1">
+                        <div class="timeline-heritage">
+                            <h5 class="text-white font-medium mb-1">Bulan 1: Dokumentasi Lapangan</h5>
+                            <p class="text-gray-400 text-sm">Rekaman video 4K dari 8 sudut kamera, audio high-fidelity, wawancara mendalam dengan 3 budayawan senior (total 18 jam narasi lisan).</p>
+                        </div>
+                        <div class="timeline-heritage">
+                            <h5 class="text-white font-medium mb-1">Bulan 2: Transkripsi & Metadata</h5>
+                            <p class="text-gray-400 text-sm">Transkripsi otomatis narasi lisan dengan NLP, validasi manual oleh budayawan, pembuatan metadata terstruktur (500+ entri).</p>
+                        </div>
+                        <div class="timeline-heritage">
+                            <h5 class="text-white font-medium mb-1">Bulan 3: Analisis Computer Vision</h5>
+                            <p class="text-gray-400 text-sm">Ekstraksi 47 gerakan dasar Tari Andun, klasifikasi formasi, pembuatan database gerakan 3D dengan pose estimation.</p>
+                        </div>
+                        <div class="timeline-heritage">
+                            <h5 class="text-white font-medium mb-1">Bulan 4: Terjemahan & Lokalisasi</h5>
+                            <p class="text-gray-400 text-sm">Terjemahan narasi ke bahasa Arab, Inggris, dan Indonesia oleh tim linguistik. Validasi oleh native speaker Arab.</p>
+                        </div>
+                        <div class="timeline-heritage">
+                            <h5 class="text-white font-medium mb-1">Bulan 5: Pengembangan AR/VR</h5>
+                            <p class="text-gray-400 text-sm">Pembuatan pengalaman VR "Hadir di Panggung Tari Andun" dan AR filter untuk media sosial berbasis gerakan tari.</p>
+                        </div>
+                        <div class="timeline-heritage">
+                            <h5 class="text-white font-medium mb-1">Bulan 6: Diseminasi & Validasi</h5>
+                            <p class="text-gray-400 text-sm">Peluncuran platform digital, validasi oleh budayawan, sosialisasi ke sekolah-sekolah di Rejang Lebong, publikasi akademik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Hasil -->
+            <div id="tab-hasil" class="tab-content">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-6">Artefak Digital yang Dihasilkan</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-luxury-gold font-bold">📹</span>
+                                <h5 class="text-white font-medium text-sm">Video 4K Multi-Sudut</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">12 jam rekaman profesional dari 8 sudut kamera, dengan anotasi gerakan dan narasi multibahasa.</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-luxury-gold font-bold">🎭</span>
+                                <h5 class="text-white font-medium text-sm">Database Gerakan 3D</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">47 gerakan dasar Tari Andun dalam format 3D yang dapat dipelajari dari berbagai sudut pandang.</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-luxury-gold font-bold">📖</span>
+                                <h5 class="text-white font-medium text-sm">Narasi Multibahasa</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Transkripsi 18 jam narasi budayawan dalam 4 bahasa: Rejang, Indonesia, Arab, Inggris.</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-luxury-gold font-bold">🥽</span>
+                                <h5 class="text-white font-medium text-sm">Pengalaman VR</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Simulasi "menghadiri" pertunjukan Tari Andun secara virtual dengan audio spatial 3D.</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-luxury-gold font-bold">📱</span>
+                                <h5 class="text-white font-medium text-sm">AR Filter Media Sosial</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Filter Instagram/TikTok yang memungkinkan pengguna "mengenakan" kostum Tari Andun secara virtual.</p>
+                        </div>
+                        <div class="bg-luxury-900/50 rounded-lg p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-luxury-gold font-bold">🤖</span>
+                                <h5 class="text-white font-medium text-sm">Chatbot Budaya</h5>
+                            </div>
+                            <p class="text-gray-400 text-xs">Chatbot AI yang dapat menjawab pertanyaan tentang Tari Andun dalam 4 bahasa dengan konteks budaya akurat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Dampak -->
+            <div id="tab-dampak" class="tab-content">
+                <div class="glass-card rounded-xl p-6 my-6">
+                    <h4 class="text-luxury-gold font-medium mb-6">Dampak Budaya dari Digitalisasi</h4>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-emerald-400 font-medium text-sm">Peningkatan Minat Generasi Muda</h5>
+                                <span class="text-emerald-400 font-bold">+180%</span>
+                            </div>
+                            <p class="text-gray-400 text-xs">Jumlah pemuda Rejang Lebong yang tertarik mempelajari Tari Andun meningkat 180% setelah peluncuran konten digital.</p>
+                        </div>
+                        <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-emerald-400 font-medium text-sm">Jangkauan Global</h5>
+                                <span class="text-emerald-400 font-bold">47 Negara</span>
+                            </div>
+                            <p class="text-gray-400 text-xs">Konten digital Tari Andun diakses oleh pengguna dari 47 negara dalam 6 bulan pertama.</p>
+                        </div>
+                        <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-emerald-400 font-medium text-sm">Regenerasi Budayawan</h5>
+                                <span class="text-emerald-400 font-bold">+12 Ahli Muda</span>
+                            </div>
+                            <p class="text-gray-400 text-xs">12 pemuda mengikuti pelatihan budayawan muda setelah terinspirasi oleh konten digital.</p>
+                        </div>
+                        <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h5 class="text-emerald-400 font-medium text-sm">Integrasi Kurikulum</h5>
+                                <span class="text-emerald-400 font-bold">8 Sekolah</span>
+                            </div>
+                            <p class="text-gray-400 text-xs">8 sekolah di Rejang Lebong mengintegrasikan materi digital Tari Andun ke dalam kurikulum muatan lokal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 13.5 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">13.5 Etika dan Tantangan Pelestarian Digital</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Pelestarian digital berbasis AI tidak bebas dari tantangan etis. Berikut adalah tiga dimensi etika yang harus dipertimbangkan secara serius:
+            </p>
+
+            <div class="space-y-4 my-6">
+                <!-- Etika 1 -->
+                <div class="ethics-card ethics-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-orange-400 font-medium mb-2">Tantangan 1: Otentisitas vs Interpretasi AI</h5>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-2">
+                                AI dapat menghasilkan rekonstruksi atau interpretasi yang menyimpang dari makna asli. Misalnya, AI mungkin "mengarang" gerakan tari yang tidak pernah ada dalam pakem tradisional.
+                            </p>
+                            <p class="text-gray-400 text-xs italic"><strong>Strategi Mitigasi:</strong> Setiap output AI harus divalidasi oleh budayawan sebelum dipublikasikan. Prinsip "AI sebagai alat, manusia sebagai hakim".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etika 2 -->
+                <div class="ethics-card ethics-info rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-blue-400 font-bold">🔒</span>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-blue-400 font-medium mb-2">Tantangan 2: Hak Kekayaan Intelektual Komunal</h5>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-2">
+                                Kesenian tradisional adalah milik komunal masyarakat Rejang, bukan individu. Digitalisasi harus menghormati hak ini dan memastikan manfaat kembali kepada komunitas.
+                            </p>
+                            <p class="text-gray-400 text-xs italic"><strong>Strategi Mitigasi:</strong> Penerapan <em>Traditional Knowledge Labels</em> (TK Labels) yang mengatur siapa yang boleh mengakses dan bagaimana konten boleh digunakan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etika 3 -->
+                <div class="ethics-card ethics-success rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-emerald-400 font-bold">🎭</span>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-emerald-400 font-medium mb-2">Tantangan 3: Kesakralan vs Aksesibilitas</h5>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-2">
+                                Beberapa aspek kesenian (seperti ritual Seblang) bersifat sakral dan tidak seharusnya dipublikasikan secara massal. Digitalisasi harus menghormati batasan ini.
+                            </p>
+                            <p class="text-gray-400 text-xs italic"><strong>Strategi Mitigasi:</strong> Sistem akses berlapis—konten publik untuk aspek umum, konten terbatas (dengan izin budayawan) untuk aspek sakral.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi 13.6 -->
+        <section class="space-y-4">
+            <h3 class="text-2xl font-serif font-bold text-white border-b border-white/10 pb-2">13.6 Masa Depan: AI sebagai Penjaga Warisan Budaya</h3>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Ke depan, peran AI dalam pelestarian budaya akan semakin kompleks dan transformatif. Berikut adalah empat visi masa depan yang sedang dikembangkan:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="future-vision rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold">🌐</span>
+                        </div>
+                        <h5 class="text-white font-medium">Museum Virtual Global</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Platform metaverse yang memamerkan kesenian Rejang Lebong alongside budaya dunia—memposisikan Rejang sebagai pemain global dalam pelestarian budaya.</p>
+                </div>
+
+                <div class="future-vision rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold">🧬</span>
+                        </div>
+                        <h5 class="text-white font-medium">DNA Digital Budaya</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Setiap kesenian memiliki "DNA digital"—kode unik yang merekam esensi filosofis, gerakan, dan makna—dapat diwariskan ke generasi mendatang tanpa distorsi.</p>
+                </div>
+
+                <div class="future-vision rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold">🤝</span>
+                        </div>
+                        <h5 class="text-white font-medium">Kolaborasi Lintas Budaya AI</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">AI memfasilitasi dialog antar budaya: mahasiswa IAIN Curup berdiskusi dengan mahasiswa Al-Azhar tentang filosofi Tari Andun vs tarian Arab melalui chatbot penerjemah.</p>
+                </div>
+
+                <div class="future-vision rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold">📚</span>
+                        </div>
+                        <h5 class="text-white font-medium">Perpustakaan Budaya Adaptif</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Sistem AI yang terus belajar dari interaksi pengguna, memperkaya dokumentasi secara otomatis, dan menyesuaikan konten dengan kebutuhan generasi baru.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-purple-400">
+                <p class="text-purple-200 italic font-serif text-lg">
+                    "Di masa depan, AI bukan hanya alat dokumentasi—ia akan menjadi <strong>mitra aktif dalam evolusi budaya</strong>. Namun, kita harus tetap ingat: teknologi adalah wasilah, bukan ghayah. Tujuan akhirnya adalah melestarikan martabat manusia dan kekayaan peradaban yang diwariskan leluhur."
+                </p>
+                <p class="text-gray-500 text-sm mt-3 text-right">— Visi Pelestarian Budaya Berbasis AI, 2026</p>
+            </div>
+        </section>
+
+        <!-- Uji Formatif Section -->
+        <section id="uji-formatif" class="pt-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 13</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-8 font-light">Uji pemahaman Anda terhadap peran AI dalam pelestarian kesenian Bab 13. Pilihlah jawaban yang paling tepat.</p>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">1. Menurut UNESCO (2003), konsep <em>digital heritage</em> dalam konteks pelestarian kesenian tradisional Rejang Lebong bermakna:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menggantikan kesenian tradisional dengan versi digital yang lebih modern.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Upaya strategis mendokumentasikan, merevitalisasi, dan mendiseminasikan warisan budaya dalam format digital untuk memastikan kelangsungan hidupnya di era digital.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengarsipkan kesenian tradisional dalam museum virtual tanpa interaksi dengan generasi muda.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengkomersialisasikan kesenian tradisional untuk keuntungan ekonomi semata.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menghapus kesenian tradisional yang dianggap kuno dan menggantinya dengan budaya pop global.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <p class="text-white font-medium mb-4">2. Apa perbedaan mendasar antara peran "Preservasi" dan "Revitalisasi" AI dalam pelestarian kesenian tradisional?</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Preservasi untuk kesenian lama, revitalisasi untuk kesenian baru.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Preservasi dilakukan oleh pemerintah, revitalisasi oleh swasta.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Preservasi berfokus pada pendokumentasian dan pengarsipan warisan budaya yang ada, sementara revitalisasi berfokus pada menghidupkan kembali tradisi yang hampir punah dengan cara-cara baru yang relevan bagi generasi digital.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Preservasi menggunakan teknologi sederhana, revitalisasi menggunakan teknologi canggih.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Tidak ada perbedaan, keduanya sinonim.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <p class="text-white font-medium mb-4">3. Dalam studi kasus digitalisasi Tari Andun, teknologi Computer Vision digunakan untuk:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengekstraksi 47 gerakan dasar Tari Andun dari rekaman video, mengklasifikasi formasi, dan membuat database gerakan 3D dengan pose estimation.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menerjemahkan narasi budayawan ke dalam bahasa Arab dan Inggris.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Membuat filter Instagram untuk media sosial.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Merekam audio pertunjukan Tari Andun.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menyusun jadwal pertunjukan Tari Andun.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <p class="text-white font-medium mb-4">4. Salah satu tantangan etika utama dalam pelestarian digital kesenian tradisional adalah "kesakralan vs aksesibilitas". Strategi mitigasi PALING tepat untuk tantangan ini adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mempublikasikan seluruh aspek kesenian secara terbuka tanpa batasan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Tidak mendigitalisasi aspek sakral sama sekali.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menyerahkan keputusan sepenuhnya kepada AI tanpa melibatkan budayawan.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Menerapkan sistem akses berlapis—konten publik untuk aspek umum, konten terbatas dengan izin budayawan untuk aspek sakral—sehingga menghormati kesakralan sambil tetap memungkinkan dokumentasi.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Mengabaikan aspek sakral karena tidak relevan dengan pelestarian digital.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <p class="text-white font-medium mb-4">5. Berdasarkan visi masa depan "DNA Digital Budaya", implikasi PALING penting bagi pelestarian kesenian Rejang Lebong adalah:</p>
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Kesenian tradisional akan digantikan sepenuhnya oleh versi digital.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Setiap kesenian akan memiliki "kode unik" yang merekam esensi filosofis, gerakan, dan makna—dapat diwariskan ke generasi mendatang tanpa distorsi, memastikan otentisitas budaya tetap terjaga meski mediumnya berubah.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">Budayawan tidak lagi diperlukan karena AI sudah merekam semuanya.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">DNA Digital hanya relevan untuk kesenian besar seperti Tari Andun, bukan kesenian kecil.</span>
+                        </label>
+                        <label class="quiz-option flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-5 h-5 rounded-full border border-gray-500 flex items-center justify-center text-xs radio-indicator"></span>
+                            <span class="text-gray-300">DNA Digital adalah konsep fiksi ilmiah yang tidak mungkin diimplementasikan.</span>
+                        </label>
+                    </div>
+                    <div class="feedback mt-3 hidden text-sm font-medium"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Kirim Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-md w-full text-center border border-luxury-gold/30 shadow-2xl">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif</h3>
+                    <p class="text-gray-400 mb-6">Anda telah menyelesaikan evaluasi Bab 13.</p>
+                    <div class="text-5xl font-bold gold-text mb-6" id="scoreDisplay">0/5</div>
+                    <p class="text-sm text-gray-500 mb-8" id="scoreMessage">Terus pelajari materinya untuk hasil yang lebih baik!</p>
+                    <div class="flex gap-3">
+                        <button onclick="closeModal()" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Tinjau Jawaban</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="12.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 12
+            </a>
+            <a href="14.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 14
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+        </div>
+    </footer>
+
+    <!-- Script Logic -->
+    <script>
+        // Tab functionality
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+                button.classList.add('text-gray-400');
+                button.classList.remove('text-white');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            evt.currentTarget.classList.remove('text-gray-400');
+            evt.currentTarget.classList.add('text-white');
+        }
+
+        // Quiz functionality
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                const feedbackDiv = q.querySelector('.feedback');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = "⚠️ Silakan pilih jawaban.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-yellow-500 fade-in";
+                    feedbackDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                    feedbackDiv.textContent = "✓ Benar! Jawaban Anda tepat.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-emerald-400 fade-in";
+                } else {
+                    feedbackDiv.textContent = "✗ Kurang tepat. Jawaban yang benar telah ditandai dengan warna hijau.";
+                    feedbackDiv.className = "feedback mt-3 text-sm font-medium text-red-400 fade-in";
+                }
+                feedbackDiv.classList.remove('hidden');
+            });
+
+            if (allAnswered) {
+                document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+                
+                let message = "";
+                if (score === 5) message = "Sempurna! Penguasaan Anda terhadap peran AI dalam pelestarian budaya sangat baik.";
+                else if (score >= 3) message = "Bagus! Anda memahami konsep dasar pelestarian digital, namun beberapa detail perlu ditinjau kembali.";
+                else message = "Anda perlu membaca ulang materi Bab 13 untuk memahami konsep digital heritage dan teknologi AI untuk pelestarian.";
+                
+                document.getElementById('scoreMessage').textContent = message;
+                document.getElementById('resultModal').classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
